@@ -95,11 +95,13 @@ def novelty(snapshot: Snapshot | None, acc: str, rng: tuple[int, int] | None, te
     if any(r["term_id"] == term_id and r["ec_id"] == ec_id and str(r.get("reference_id")) == str(pmid)
            and _jaccard(rng, (r["start"], r["end"])) >= 0.8 for r in close):
         return {"class": "duplicate", **result}
+    # DisProt may hold both states for one region (they depend on conditions), so agreeing with
+    # any existing region is new evidence; only opposing all of them is a conflict.
+    if any(r["term_id"] == term_id for r in close):
+        return {"class": "new_evidence", **result}
     if group == "state" and term_id in CONFLICTING_STATES and any(
             r["term_id"] in CONFLICTING_STATES and r["term_id"] != term_id for r in close):
         return {"class": "conflict", **result}
-    if any(r["term_id"] == term_id for r in close):
-        return {"class": "new_evidence", **result}
     if close:
         return {"class": "new_term_on_region", **result}
     return {"class": "new_region", **result}
@@ -144,22 +146,26 @@ def postprocess(work: Path, run_meta: dict, snapshot: Snapshot | None = None, vo
                            "anchors_checked": 0, "anchors_passed": 0, "pdb": None, "notes": []}
             rng = tuple(check["range"]) if check["range"] else None
             # Re-map in code, independently of what the agent reported.
-            if mapping and not a.get("pdb_missing_residues"):
+            if mapping and not a.get("pdb_missing_residues") and isinstance(entry, dict) and entry.get("sequence"):
+                pdb_ids = [x["id"] for x in a.get("cross_refs") or [] if x.get("db") == "PDB"]
                 try:
                     redo = mapping.map_range(
                         a["acc"], stated["start"], stated["end"], stated["frame"],
-                        named_residues=[f"{r['residue']}{r['position']}" for r in a.get("named_residues") or []],
-                        offset=a.get("construct_offset"))
+                        named_residues=a.get("named_residues") or [], offset=a.get("construct_offset"),
+                        pdb_id=pdb_ids[0] if stated["frame"] == "pdb_author" and pdb_ids else None, entry=entry)
                     coordinates.update({k: redo.get(k, coordinates.get(k)) for k in
                                         ("status", "method", "offset", "anchors_checked", "anchors_passed")})
                     coordinates["notes"] = list(redo.get("notes") or [])
                     new = (redo["start"], redo["end"]) if redo.get("status") in ("ok", "mapped") else None
-                    if new != rng:
-                        warnings.append(f"code mapping gives {new[0]}-{new[1] if new else ''}" if new else "code could not confirm the residue numbering")
-                        if new is None:
-                            blocking.append("residue numbering not confirmed by code: a curator must check it")
-                        rng = new
-                except Exception as exc:  # noqa: BLE001
+                    if new is None:
+                        blocking.append("residue numbering not confirmed by code: a curator must check it")
+                    else:  # code confirmed the numbering, whatever the agent did
+                        blocking = [m for m in blocking if not m.startswith(("numbering frame is", "residue numbering not confirmed"))]
+                    if new is not None and new != rng:
+                        warnings.append(f"code maps the stated range to {new[0]}-{new[1]}, not "
+                                        f"{rng[0]}-{rng[1]}" if rng else f"code maps the stated range to {new[0]}-{new[1]}")
+                    rng = new
+                except Exception as exc:  # noqa: BLE001 - recorded on the draft
                     warnings.append(f"code mapping failed: {exc}")
             if a.get("pdb_missing_residues"):
                 coordinates["pdb"] = a["pdb_missing_residues"]

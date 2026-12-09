@@ -67,6 +67,28 @@ against the paper). Do not use any tools. If you do not know the paper, give ver
 "needs_full_text" with no annotations."""
 
 
+def is_deepseek_peak(when: dt.datetime) -> bool:
+    """DeepSeek charges double 01:00-04:00 and 06:00-10:00 UTC, Monday to Friday."""
+    when = when.astimezone(dt.timezone.utc)
+    return when.weekday() < 5 and (1 <= when.hour < 4 or 6 <= when.hour < 10)
+
+
+def provider_cost(provider: str, model: str, usage: dict, started: dt.datetime) -> dict:
+    """Cost of a third-party run from its token counts and the provider's list price."""
+    from disprot_curation.triage.pricing import PRICES, PRICES_AS_OF
+
+    entry = PRICES.get(model)
+    if not entry:
+        return {"total_cost_usd": None, "price_basis": f"no listed price for {model}"}
+    rate = "peak" if provider == "deepseek" and is_deepseek_peak(started) else "off_peak" if "off_peak" in entry else "list"
+    table = entry[rate]
+    miss = int(usage.get("input_tokens") or 0) + int(usage.get("cache_creation_input_tokens") or 0)
+    hit = int(usage.get("cache_read_input_tokens") or 0)
+    out = int(usage.get("output_tokens") or 0)
+    cost = (miss * table["input_cache_miss"] + hit * table["input_cache_hit"] + out * table["output"]) / 1e6
+    return {"total_cost_usd": round(cost, 4), "price_basis": f"{entry['source']}, {rate} rate as of {PRICES_AS_OF}"}
+
+
 def find_claude() -> str:
     """The `claude` command: on PATH, or bundled with the VS Code extension."""
     found = shutil.which("claude")
@@ -101,7 +123,9 @@ def agent_env(provider: str, model: str, isolated_config: Path | None) -> dict:
 
 
 def claude_command(claude: str, prompt: str, model: str, closed_book: bool) -> list[str]:
-    schema = json.dumps(json.loads(SCHEMA.read_text()))
+    # Claude Code validates --json-schema with a draft-07 validator: drop the 2020-12 header.
+    schema = {k: v for k, v in json.loads(SCHEMA.read_text()).items() if k not in ("$schema", "$id")}
+    schema = json.dumps(schema)
     cmd = [claude, "-p", prompt, "--output-format", "json", "--json-schema", schema,
            "--model", model, "--no-session-persistence", "--strict-mcp-config",
            "--setting-sources", "project", "--disable-slash-commands"]
@@ -167,6 +191,12 @@ def run_paper(pmid: str, run_id: str, provider: str, model: str, claude: str, cl
     for key in ("total_cost_usd", "duration_ms", "num_turns", "usage", "session_id", "subtype", "is_error"):
         if key in result:
             meta[key] = result[key]
+    if provider == "claude":
+        meta["billing"] = "Claude login (subscription or token); total_cost_usd is Claude Code's API-price equivalent"
+    elif "total_cost_usd" in meta:
+        # Claude Code prices every model at Anthropic's rates; replace with the provider's list price.
+        meta["claude_code_cost_usd"] = meta.pop("total_cost_usd")
+        meta.update(provider_cost(provider, model, meta.get("usage") or {}, started))
     structured = result.get("structured_output")
     if isinstance(structured, dict):
         (work / "output.json").write_text(json.dumps(structured, indent=2, ensure_ascii=False) + "\n")

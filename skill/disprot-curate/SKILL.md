@@ -27,8 +27,9 @@ Before starting, read `references/annotation_guide.md` (DisProt's rules, short) 
 
 ## Where things are
 
-- **Working folder** (the current directory): `main.txt` (the paper text), `paper.json` (its
-  metadata), and the `output.json` you write.
+- **Working folder**: holds `main.txt` (the paper text), `paper.json` (its metadata) and the
+  `output.json` you write. In a headless run it is the current directory. In an interactive
+  session in this project, use `data/runs/manual/<PMID>/` and `cd` into it before running scripts.
 - `main.txt` is split by marker lines: `--- Section: <Type> | <heading> ---` for Europe PMC text,
   where `<Type>` is the DisProt statement type (Results, Methods, Figure, ...), or
   `--- Page N ---` for a PDF.
@@ -39,8 +40,9 @@ Before starting, read `references/annotation_guide.md` (DisProt's rules, short) 
 
 ### 1. Load the paper
 
-If `main.txt` is missing: `<skill>/scripts/run fetch_paper --pmid <PMID>` (add `--pdf <file>` if
-you were given a PDF). Read `paper.json`, then read **all** of `main.txt` (in parts if it is long).
+If `main.txt` is missing: `<skill>/scripts/run fetch_paper --pmid <PMID> --out <working folder>`
+(add `--pdf <file>` if you were given a PDF; a PDF saved as `data/papers/inbox/<PMID>.pdf` is
+found automatically). Read `paper.json`, then read **all** of `main.txt` (in parts if it is long).
 
 - `text_source: "abstract_only"`: annotate only what the abstract itself states with protein,
   region and method. If that is not enough, the verdict is `needs_full_text`.
