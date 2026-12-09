@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gavinf97/disprot-curation-copilot/skill/disprot-curate/references/skill_output.schema.json",
+  "title": "disprot-curate output for one paper",
+  "description": "What the curation agent returns for one paper. Code then checks every quote, maps coordinates, validates terms and compares with DisProt before anyone sees it (agent/postprocess.py).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pmid", "verdict", "verdict_reason", "text_source", "proteins", "annotations", "notes"],
+  "properties": {
+    "pmid": {"type": "string", "description": "PubMed id of the paper."},
+    "verdict": {
+      "type": "string",
+      "enum": ["curatable", "not_curatable", "needs_full_text"],
+      "description": "curatable: at least one annotation. not_curatable: the paper has no experimental evidence of disorder or a disorder function DisProt would accept. needs_full_text: only the abstract was available and it is not enough."
+    },
+    "verdict_reason": {"type": "string", "description": "One or two sentences on why."},
+    "text_source": {"type": "string", "enum": ["europepmc_xml", "pdf", "abstract_only", "none"]},
+    "proteins": {
+      "type": "array",
+      "description": "Every protein the paper gives experimental disorder evidence for, resolved to UniProt.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["acc", "name", "organism", "evidence_quote"],
+        "properties": {
+          "acc": {"type": "string", "description": "UniProt accession, Swiss-Prot preferred."},
+          "name": {"type": "string"},
+          "organism": {"type": "string"},
+          "construct": {"type": "string", "description": "The construct used, in the paper's words (fragment, tags, mutations), if any."},
+          "evidence_quote": {"type": "string", "description": "Verbatim words from the paper naming the protein and organism."}
+        }
+      }
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["acc", "as_stated", "term_id", "term_name", "term_namespace", "term_ontology",
+                     "ec_id", "ec_name", "statement", "confidence"],
+        "properties": {
+          "acc": {"type": "string"},
+          "as_stated": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["start", "end", "frame"],
+            "description": "The region exactly as the paper gives it, before any mapping.",
+            "properties": {
+              "start": {"type": "integer"},
+              "end": {"type": "integer"},
+              "frame": {
+                "type": "string",
+                "enum": ["uniprot", "construct", "pdb_author", "mature", "unknown"],
+                "description": "Which numbering the paper's residue numbers are in."
+              },
+              "text": {"type": "string", "description": "The paper's words giving the range, e.g. 'residues 12-25 of the N-terminal fragment'."}
+            }
+          },
+          "named_residues": {
+            "type": "array",
+            "description": "Residues the paper names with their number in the same frame (e.g. Tyr34 -> {residue: 'Y', position: 34}). Used to check the mapping.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["residue", "position"],
+              "properties": {"residue": {"type": "string"}, "position": {"type": "integer"}}
+            }
+          },
+          "construct_offset": {"type": "integer", "description": "UniProt position minus paper position, only if the paper states it or a construct start is given."},
+          "mapped": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Result of scripts/map_coordinates.py, copied as printed.",
+            "properties": {
+              "start": {"type": "integer"},
+              "end": {"type": "integer"},
+              "method": {"type": "string"},
+              "status": {"type": "string"}
+            }
+          },
+          "pdb_missing_residues": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "For missing-residue evidence: the PDB entry and chain. Coordinates then come from scripts/pdb_missing.py, not from reading the paper.",
+            "properties": {"pdb_id": {"type": "string"}, "chain": {"type": "string"}}
+          },
+          "term_id": {"type": "string", "description": "IDPO or GO id, from scripts/search_terms.py."},
+          "term_name": {"type": "string"},
+          "term_namespace": {
+            "type": "string",
+            "enum": ["Structural state", "Structural transition", "Disorder function",
+                     "Molecular function", "Biological process", "Cellular component"]
+          },
+          "term_ontology": {"type": "string", "enum": ["IDPO", "GO"]},
+          "ec_id": {"type": "string", "description": "ECO evidence id for the experimental method."},
+          "ec_name": {"type": "string"},
+          "statement": {
+            "type": "array",
+            "description": "Verbatim passages from the paper that support the annotation, each with the section it comes from. 'Curator statement' is for a short note in your own words and is marked as model-written.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type", "text"],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["Results", "Abstract", "Discussion", "Figure", "Methods", "Introduction",
+                           "Supplementary material", "Title", "Conclusion", "Table", "Article", "Curator statement"]
+                },
+                "text": {"type": "string"}
+              }
+            }
+          },
+          "cross_refs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["db", "id"],
+              "properties": {"db": {"type": "string", "enum": ["PDB", "BMRB", "EMDB", "SASBDB", "PCDDB", "ELM", "IntAct", "DisProt"]}, "id": {"type": "string"}}
+            }
+          },
+          "interaction_partner": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["db", "id"],
+              "properties": {"db": {"type": "string"}, "id": {"type": "string"}}
+            }
+          },
+          "ambiguity": {
+            "type": "array",
+            "items": {"type": "string", "enum": ["AMBSEQ", "AMBLIT", "AMBEXP"]},
+            "description": "AMBSEQ: non-native or fragment construct makes the region uncertain. AMBLIT: the authors are unsure about disorder. AMBEXP: the evidence is ambiguous."
+          },
+          "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+          "note": {"type": "string", "description": "For the reviewing curator: what is uncertain."}
+        }
+      }
+    },
+    "notes": {"type": "string", "description": "Anything the curator should know about this paper as a whole."}
+  }
+}

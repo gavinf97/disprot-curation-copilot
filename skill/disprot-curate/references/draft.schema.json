@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gavinf97/disprot-curation-copilot/skill/disprot-curate/references/draft.schema.json",
+  "title": "AI-drafted DisProt annotation, after code checks",
+  "description": "One proposed DisProt region, as stored in data/runs/<run>/<pmid>/drafts.jsonl and shown in the review app. `region` uses DisProt's own field names. Everything else is provenance, checks and review state. Written by agent/postprocess.py; the model never writes the checks or novelty fields itself.",
+  "type": "object",
+  "required": ["schema", "draft_id", "run_id", "paper", "protein", "region", "provenance", "checks", "novelty", "review"],
+  "properties": {
+    "schema": {"const": "disprot-draft/0.1"},
+    "draft_id": {"type": "string", "description": "<run_id>/<pmid>/<n>"},
+    "run_id": {"type": "string"},
+    "paper": {
+      "type": "object",
+      "required": ["pmid"],
+      "properties": {
+        "pmid": {"type": "string"},
+        "pmcid": {"type": ["string", "null"]},
+        "doi": {"type": ["string", "null"]},
+        "title": {"type": ["string", "null"]},
+        "text_source": {"type": "string"},
+        "text_files": {"type": "array", "items": {"type": "string"}},
+        "text_sha256": {"type": ["string", "null"]}
+      }
+    },
+    "protein": {
+      "type": "object",
+      "required": ["acc"],
+      "properties": {
+        "acc": {"type": "string"},
+        "name": {"type": ["string", "null"]},
+        "organism": {"type": ["string", "null"]},
+        "disprot_id": {"type": ["string", "null"]},
+        "uniprot_length": {"type": ["integer", "null"]},
+        "sequence_md5": {"type": ["string", "null"]}
+      }
+    },
+    "region": {
+      "type": "object",
+      "description": "DisProt field names, ready for export.",
+      "required": ["start", "end", "term_id", "term_name", "term_namespace", "term_ontology", "disprot_namespace",
+                   "ec_id", "ec_name", "ec_ontology", "reference_source", "reference_id", "statement"],
+      "properties": {
+        "start": {"type": "integer", "minimum": 1},
+        "end": {"type": "integer", "minimum": 1},
+        "term_id": {"type": "string"},
+        "term_name": {"type": "string"},
+        "term_namespace": {"type": "string"},
+        "term_ontology": {"type": "string"},
+        "disprot_namespace": {"type": "string"},
+        "ec_id": {"type": "string"},
+        "ec_name": {"type": "string"},
+        "ec_ontology": {"type": "string"},
+        "reference_source": {"const": "pmid"},
+        "reference_id": {"type": "string"},
+        "statement": {"type": "array", "items": {"type": "object", "required": ["type", "text"]}},
+        "cross_refs": {"type": "array"},
+        "interaction_partner": {"type": "array"},
+        "confidence": {"type": "array", "items": {"type": "object", "required": ["tag"]}}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source", "model", "harness", "skill_version"],
+      "properties": {
+        "source": {"const": "agent_skill"},
+        "model": {"type": "string"},
+        "harness": {"type": "string"},
+        "skill_version": {"type": "string"},
+        "skill_sha256": {"type": "string"},
+        "agent_confidence": {"type": "string"},
+        "agent_note": {"type": ["string", "null"]},
+        "as_stated": {"type": "object"},
+        "named_residues": {"type": "array"},
+        "created_at": {"type": "string"}
+      }
+    },
+    "checks": {
+      "type": "object",
+      "description": "Code-run checks. `blocking` lists the problems that stop the draft from being accepted until a curator resolves them.",
+      "required": ["quotes", "coordinates", "terms", "blocking", "warnings"],
+      "properties": {
+        "quotes": {"type": "array", "items": {"type": "object", "required": ["text", "found"]}},
+        "coordinates": {
+          "type": "object",
+          "properties": {
+            "status": {"type": "string", "enum": ["ok", "mapped", "ambiguous", "failed"]},
+            "method": {"type": "string"},
+            "offset": {"type": ["integer", "null"]},
+            "anchors_checked": {"type": "integer"},
+            "anchors_passed": {"type": "integer"},
+            "pdb": {"type": ["object", "null"]},
+            "notes": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "terms": {"type": "object"},
+        "blocking": {"type": "array", "items": {"type": "string"}},
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "novelty": {
+      "type": "object",
+      "required": ["class"],
+      "properties": {
+        "class": {"type": "string", "enum": ["new_protein", "new_region", "new_term_on_region", "new_evidence", "duplicate", "conflict", "unknown"]},
+        "existing_region_ids": {"type": "array", "items": {"type": "string"}},
+        "best_overlap": {"type": ["number", "null"]},
+        "snapshot": {"type": "string"}
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": ["state"],
+      "properties": {
+        "state": {"type": "string", "enum": ["proposed", "accepted", "edited", "rejected"]},
+        "curator": {"type": ["object", "null"]},
+        "at": {"type": ["string", "null"]},
+        "edits": {"type": "array"},
+        "reject_reason": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

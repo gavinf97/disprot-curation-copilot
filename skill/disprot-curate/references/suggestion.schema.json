@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gavinf97/disprot-curation-copilot/skill/disprot-curate/references/suggestion.schema.json",
+  "title": "Review suggestion on an existing DisProt region (review-existing mode)",
+  "description": "Produced by audit/compare.py from a blind agent run on the same paper. Never applied automatically: the lead curator applies or dismisses each one in DisProt's own interface. region_sha256 makes a suggestion stale if the human region changes.",
+  "type": "object",
+  "required": ["schema", "suggestion_id", "run_id", "target", "kind", "rationale", "evidence", "severity", "decision"],
+  "properties": {
+    "schema": {"const": "disprot-suggestion/0.1"},
+    "suggestion_id": {"type": "string"},
+    "run_id": {"type": "string"},
+    "pmid": {"type": "string"},
+    "target": {
+      "type": "object",
+      "required": ["acc"],
+      "description": "The human region the suggestion is about. region_id is null for missing_region suggestions.",
+      "properties": {
+        "acc": {"type": "string"},
+        "disprot_id": {"type": ["string", "null"]},
+        "region_id": {"type": ["string", "null"]},
+        "version": {"type": ["integer", "null"]},
+        "region_sha256": {"type": ["string", "null"]},
+        "curator_id": {"type": ["string", "null"]},
+        "validated": {"type": ["boolean", "null"]}
+      }
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["confirm", "boundary", "term", "evidence", "missing_statement", "missing_xref", "missing_region", "possible_error"]
+    },
+    "field": {"type": ["string", "null"]},
+    "current": {},
+    "proposed": {},
+    "proposed_draft_id": {"type": ["string", "null"], "description": "The agent draft behind this suggestion."},
+    "rationale": {"type": "string"},
+    "evidence": {"type": "array", "items": {"type": "object", "required": ["text", "found"]}},
+    "severity": {"type": "string", "enum": ["info", "minor", "major"]},
+    "decision": {
+      "type": "object",
+      "required": ["state"],
+      "properties": {
+        "state": {"type": "string", "enum": ["open", "applied_by_curator", "dismissed"]},
+        "by": {"type": ["string", "null"]},
+        "at": {"type": ["string", "null"]},
+        "note": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

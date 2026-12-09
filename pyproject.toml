@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "disprot-curation"
+version = "0.1.0"
+description = "AI-assisted literature triage and annotation drafting for DisProt, with a curator review interface. Never writes to DisProt."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+# No MongoDB driver, on purpose: see docs/safety.md and tests/test_safety.py.
+dependencies = [
+  "requests>=2.31",
+  "jsonschema>=4.21",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "python-multipart>=0.0.9",
+  "pymupdf>=1.24",
+  "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+disprot-curation = "disprot_curation.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+disprot_curation = ["snapshot/schema.sql", "review/static/**/*", "review/templates/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "network: needs internet access to public APIs (skipped unless DISPROT_CURATION_NETWORK_TESTS=1)",
+]

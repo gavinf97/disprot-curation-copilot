@@ -1,0 +1,41 @@
+# ---------------------------------------------------------------------------------------------
+# This repository is PUBLIC. Nothing below may ever be committed:
+#  - data/: snapshots of DisProt (including unreleased curator work), papers, PDFs, runs;
+#  - private/: notes for the DisProt team that are not public (security findings, internal
+#    counts), and the lead curator's datasets;
+#  - .env: the lab database address and API keys.
+# tests/test_safety.py fails if git tracks anything under data/ or private/, or an .env file.
+# ---------------------------------------------------------------------------------------------
+data/*
+!data/README.md
+private/*
+!private/README.md
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+.venv/
+venv/
+
+# Node (PDF.js is vendored as built files under review/static/vendor, not installed)
+node_modules/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
