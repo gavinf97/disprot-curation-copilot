@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Runs one of this skill's scripts with the project's Python environment.
+#   scripts/run <script> [args...]      e.g. scripts/run check_quotes --text main.txt output.json
+# Uses $DISPROT_PY if set, else the repository's .venv, else python3.
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+root="$(cd "$here/../../.." && pwd -P)"
+py="${DISPROT_PY:-}"
+if [ -z "$py" ] && [ -x "$root/.venv/bin/python" ]; then py="$root/.venv/bin/python"; fi
+py="${py:-python3}"
+if [ $# -lt 1 ]; then
+  echo '{"error": "usage: scripts/run <script> [args...]"}'; exit 2
+fi
+name="${1%.py}"; shift
+case "$name" in
+  */*|.*|_*) echo "{\"error\": \"not a script name: $name\"}"; exit 2 ;;
+esac
+if [ ! -f "$here/$name.py" ]; then
+  echo "{\"error\": \"no such script: $name\"}"; exit 2
+fi
+exec "$py" "$here/$name.py" "$@"

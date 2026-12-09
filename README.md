@@ -77,5 +77,6 @@ Then:
 ## Licence
 
 Code: MIT. DisProt data are CC BY 4.0 and are not stored in this repository; the snapshot is
-built locally from the public API. The curation guidelines followed by the agent are those of
-Quaglia et al., *Database* 2024, [doi:10.1093/database/baae009](https://doi.org/10.1093/database/baae009).
+built locally from the public API. The agent follows DisProt's published curation guidelines:
+Quaglia et al., "Best practices for the manual curation of intrinsically disordered proteins in
+DisProt", *Database* 2024, [doi:10.1093/database/baae009](https://doi.org/10.1093/database/baae009).

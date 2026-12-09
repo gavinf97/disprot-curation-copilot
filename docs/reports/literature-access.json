@@ -1,0 +1,420 @@
+{
+  "generated_at": "2026-12-09T23:50:39+00:00",
+  "source": {
+    "snapshot": "public",
+    "release": "current",
+    "downloaded_at": "2026-12-09T23:15:27+00:00",
+    "europepmc": "REST searchPOST, resultType=core"
+  },
+  "tiers": {
+    "oa_fulltext": "Open access, full text in Europe PMC (may be text-mined)",
+    "free_in_pmc": "Free to read in Europe PMC or PMC, no open licence",
+    "free_elsewhere": "Free to read at the publisher or another site",
+    "subscription": "Subscription only",
+    "not_found": "Not found in Europe PMC"
+  },
+  "papers": 4313,
+  "regions": 14211,
+  "by_tier": {
+    "oa_fulltext": {
+      "papers": 1018,
+      "share_papers": 0.236,
+      "regions": 3663,
+      "share_regions": 0.2578
+    },
+    "free_in_pmc": {
+      "papers": 1363,
+      "share_papers": 0.316,
+      "regions": 4380,
+      "share_regions": 0.3082
+    },
+    "free_elsewhere": {
+      "papers": 522,
+      "share_papers": 0.121,
+      "regions": 1879,
+      "share_regions": 0.1322
+    },
+    "subscription": {
+      "papers": 1406,
+      "share_papers": 0.326,
+      "regions": 4277,
+      "share_regions": 0.301
+    },
+    "not_found": {
+      "papers": 4,
+      "share_papers": 0.0009,
+      "regions": 12,
+      "share_regions": 0.0008
+    }
+  },
+  "by_year": {
+    "2000-2009": {
+      "free_in_pmc": 423,
+      "subscription": 674,
+      "free_elsewhere": 274,
+      "oa_fulltext": 51
+    },
+    "2010-2014": {
+      "oa_fulltext": 243,
+      "subscription": 207,
+      "free_in_pmc": 458,
+      "free_elsewhere": 66
+    },
+    "2015-2019": {
+      "subscription": 215,
+      "free_elsewhere": 64,
+      "oa_fulltext": 406,
+      "free_in_pmc": 330
+    },
+    "2020 on": {
+      "free_in_pmc": 84,
+      "free_elsewhere": 38,
+      "oa_fulltext": 316,
+      "subscription": 76
+    },
+    "before 2000": {
+      "free_in_pmc": 68,
+      "subscription": 234,
+      "free_elsewhere": 80,
+      "oa_fulltext": 2
+    },
+    "unknown": {
+      "not_found": 4
+    }
+  },
+  "by_publisher": {
+    "Elsevier": {
+      "free_elsewhere": 181,
+      "subscription": 575,
+      "free_in_pmc": 301,
+      "oa_fulltext": 103
+    },
+    "Springer Nature": {
+      "subscription": 251,
+      "free_elsewhere": 41,
+      "free_in_pmc": 135,
+      "oa_fulltext": 357
+    },
+    "Elsevier (ASBMB journals)": {
+      "subscription": 64,
+      "free_elsewhere": 166,
+      "free_in_pmc": 209,
+      "oa_fulltext": 34
+    },
+    "American Chemical Society": {
+      "subscription": 253,
+      "free_in_pmc": 75,
+      "free_elsewhere": 8,
+      "oa_fulltext": 30
+    },
+    "PNAS": {
+      "free_in_pmc": 239,
+      "free_elsewhere": 1,
+      "subscription": 6,
+      "oa_fulltext": 19
+    },
+    "Wiley": {
+      "subscription": 78,
+      "free_elsewhere": 52,
+      "free_in_pmc": 82,
+      "oa_fulltext": 26
+    },
+    "Oxford University Press": {
+      "subscription": 8,
+      "free_in_pmc": 49,
+      "free_elsewhere": 12,
+      "oa_fulltext": 94
+    },
+    "Science (AAAS)": {
+      "subscription": 59,
+      "free_in_pmc": 38,
+      "free_elsewhere": 12,
+      "oa_fulltext": 22
+    },
+    "PLOS": {
+      "oa_fulltext": 131
+    },
+    "IUCr": {
+      "subscription": 24,
+      "free_elsewhere": 2,
+      "free_in_pmc": 36,
+      "oa_fulltext": 34
+    },
+    "American Society for Microbiology": {
+      "free_in_pmc": 72,
+      "subscription": 1,
+      "oa_fulltext": 4
+    },
+    "other": {
+      "free_elsewhere": 12,
+      "subscription": 34,
+      "free_in_pmc": 15,
+      "oa_fulltext": 15
+    },
+    "eLife": {
+      "oa_fulltext": 45
+    },
+    "Portland Press": {
+      "free_in_pmc": 13,
+      "subscription": 17,
+      "free_elsewhere": 8,
+      "oa_fulltext": 3
+    },
+    "Wiley (FEBS)": {
+      "free_in_pmc": 37,
+      "oa_fulltext": 1
+    },
+    "MDPI": {
+      "oa_fulltext": 36
+    },
+    "Cold Spring Harbor (incl. bioRxiv)": {
+      "free_in_pmc": 19,
+      "oa_fulltext": 9,
+      "free_elsewhere": 3
+    },
+    "American Society of Plant Biologists": {
+      "subscription": 13,
+      "free_elsewhere": 7
+    },
+    "Taylor & Francis": {
+      "subscription": 2,
+      "free_elsewhere": 2,
+      "free_in_pmc": 10,
+      "oa_fulltext": 4
+    },
+    "Springer Nature (BMC)": {
+      "oa_fulltext": 16
+    },
+    "EMBO Press": {
+      "free_in_pmc": 6,
+      "oa_fulltext": 9
+    },
+    "RNA Society (CSHL Press)": {
+      "free_in_pmc": 10,
+      "oa_fulltext": 3
+    },
+    "Royal Society of Chemistry": {
+      "subscription": 9,
+      "free_in_pmc": 1,
+      "oa_fulltext": 1
+    },
+    "Rockefeller University Press": {
+      "oa_fulltext": 10
+    },
+    "Frontiers": {
+      "oa_fulltext": 9
+    },
+    "AACR": {
+      "subscription": 3,
+      "free_elsewhere": 5
+    },
+    "Biophysical Society (Cell Press)": {
+      "free_in_pmc": 8
+    },
+    "unknown (no DOI)": {
+      "subscription": 3,
+      "not_found": 4
+    },
+    "American Society for Cell Biology": {
+      "free_in_pmc": 2,
+      "free_elsewhere": 2,
+      "oa_fulltext": 3
+    },
+    "Company of Biologists": {
+      "free_elsewhere": 4,
+      "subscription": 1,
+      "free_in_pmc": 2
+    },
+    "American Society of Hematology": {
+      "free_elsewhere": 3,
+      "subscription": 1,
+      "free_in_pmc": 1
+    },
+    "Microbiology Society": {
+      "subscription": 1,
+      "free_elsewhere": 1
+    },
+    "Endocrine Society": {
+      "free_in_pmc": 2
+    },
+    "De Gruyter": {
+      "subscription": 2
+    },
+    "American Association of Immunologists": {
+      "free_in_pmc": 1
+    },
+    "Pleiades (Springer)": {
+      "subscription": 1
+    }
+  },
+  "top_journals": {
+    "The Journal of biological chemistry": {
+      "subscription": 64,
+      "free_elsewhere": 180,
+      "free_in_pmc": 210,
+      "oa_fulltext": 52
+    },
+    "Journal of molecular biology": {
+      "subscription": 196,
+      "free_elsewhere": 18,
+      "oa_fulltext": 8,
+      "free_in_pmc": 69
+    },
+    "Biochemistry": {
+      "subscription": 202,
+      "free_in_pmc": 50,
+      "free_elsewhere": 7,
+      "oa_fulltext": 13
+    },
+    "Proceedings of the National Academy of Sciences of the United States of America": {
+      "free_in_pmc": 239,
+      "free_elsewhere": 1,
+      "subscription": 6,
+      "oa_fulltext": 19
+    },
+    "Structure (London, England : 1993)": {
+      "subscription": 67,
+      "free_elsewhere": 52,
+      "oa_fulltext": 18,
+      "free_in_pmc": 65
+    },
+    "Nature": {
+      "subscription": 75,
+      "free_elsewhere": 14,
+      "free_in_pmc": 36,
+      "oa_fulltext": 35
+    },
+    "Nature communications": {
+      "oa_fulltext": 132,
+      "free_in_pmc": 2,
+      "free_elsewhere": 3,
+      "subscription": 2
+    },
+    "Molecular cell": {
+      "subscription": 56,
+      "free_elsewhere": 28,
+      "free_in_pmc": 37,
+      "oa_fulltext": 9
+    },
+    "Cell": {
+      "free_elsewhere": 17,
+      "subscription": 48,
+      "free_in_pmc": 35,
+      "oa_fulltext": 10
+    },
+    "Science (New York, N.Y.)": {
+      "subscription": 56,
+      "free_in_pmc": 37,
+      "free_elsewhere": 10,
+      "oa_fulltext": 3
+    },
+    "The EMBO journal": {
+      "free_in_pmc": 96,
+      "oa_fulltext": 10
+    },
+    "Nucleic acids research": {
+      "free_in_pmc": 6,
+      "oa_fulltext": 90,
+      "free_elsewhere": 2
+    },
+    "Nature structural & molecular biology": {
+      "free_in_pmc": 23,
+      "subscription": 36,
+      "oa_fulltext": 33,
+      "free_elsewhere": 5
+    },
+    "Protein science : a publication of the Protein Society": {
+      "free_in_pmc": 88,
+      "oa_fulltext": 8
+    },
+    "Biomolecular NMR assignments": {
+      "subscription": 36,
+      "free_elsewhere": 10,
+      "oa_fulltext": 33,
+      "free_in_pmc": 13
+    },
+    "PloS one": {
+      "oa_fulltext": 90
+    },
+    "Scientific reports": {
+      "oa_fulltext": 73
+    },
+    "Biochemical and biophysical research communications": {
+      "subscription": 48,
+      "free_elsewhere": 6,
+      "oa_fulltext": 1,
+      "free_in_pmc": 4
+    },
+    "Proteins": {
+      "subscription": 30,
+      "free_elsewhere": 9,
+      "oa_fulltext": 5,
+      "free_in_pmc": 10
+    },
+    "FEBS letters": {
+      "free_elsewhere": 29,
+      "subscription": 21
+    },
+    "Acta crystallographica. Section D, Biological crystallography": {
+      "subscription": 23,
+      "free_elsewhere": 2,
+      "oa_fulltext": 11,
+      "free_in_pmc": 10
+    },
+    "Journal of virology": {
+      "free_in_pmc": 45
+    },
+    "eLife": {
+      "oa_fulltext": 45
+    },
+    "Nature structural biology": {
+      "subscription": 42
+    },
+    "The Biochemical journal": {
+      "free_in_pmc": 13,
+      "free_elsewhere": 8,
+      "subscription": 16,
+      "oa_fulltext": 2
+    },
+    "The FEBS journal": {
+      "free_elsewhere": 18,
+      "subscription": 10,
+      "free_in_pmc": 5,
+      "oa_fulltext": 3
+    },
+    "Biophysical journal": {
+      "free_in_pmc": 32,
+      "oa_fulltext": 2
+    },
+    "Genes & development": {
+      "free_in_pmc": 19,
+      "oa_fulltext": 9,
+      "free_elsewhere": 3
+    },
+    "Journal of the American Chemical Society": {
+      "subscription": 13,
+      "free_in_pmc": 13,
+      "oa_fulltext": 5
+    },
+    "Journal of medicinal chemistry": {
+      "subscription": 19,
+      "oa_fulltext": 5,
+      "free_in_pmc": 3,
+      "free_elsewhere": 1
+    }
+  },
+  "oa_licences": {
+    "cc by": 697,
+    "not stated": 130,
+    "cc by-nc": 108,
+    "cc by-nc-nd": 65,
+    "cc by-nc-sa": 17,
+    "cc0": 1
+  },
+  "reviews_by_tier": {
+    "free_in_pmc": 4,
+    "subscription": 12,
+    "oa_fulltext": 2,
+    "free_elsewhere": 1
+  }
+}

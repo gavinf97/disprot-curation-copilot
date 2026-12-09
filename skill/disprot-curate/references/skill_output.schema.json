@@ -117,7 +117,7 @@
               "type": "object",
               "additionalProperties": false,
               "required": ["db", "id"],
-              "properties": {"db": {"type": "string", "enum": ["PDB", "BMRB", "EMDB", "SASBDB", "PCDDB", "ELM", "IntAct", "DisProt"]}, "id": {"type": "string"}}
+              "properties": {"db": {"type": "string", "enum": ["PDB", "BMRB", "EMDB", "SASBDB", "PCDDB", "PhasePro", "AmyPro", "ELM", "IntAct"]}, "id": {"type": "string"}}
             }
           },
           "interaction_partner": {

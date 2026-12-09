@@ -1,0 +1,86 @@
+# Questions and suggested fixes for the DisProt team
+
+*Written for the DisProt curators and developers. Figures come from the public DisProt release
+(snapshot downloaded 9 December 2026) unless stated otherwise. Items that concern the
+infrastructure are shared with the team directly, not here.*
+
+## 1. Hand-off of AI-assisted annotations
+
+1. Is the external-submission intake (`/api/v2/external-submission`) still in use, and could it
+   receive AI-drafted regions after a curator has reviewed them here? What payload does it accept
+   today?
+2. Where should AI provenance live on a region (tool, model, run, reviewing curator), so that it
+   survives validation and CAID can filter or stratify on it?
+3. Could the project get a dev instance URL and an API key limited to dev, to test a round trip
+   before anything goes near production?
+4. For the review-existing mode: when a curator accepts a suggestion, should it reach DisProt as
+   an amendment through the same intake, or does the curator apply it in the DisProt interface?
+
+## 2. Curation rules the agent needs pinned down
+
+1. **Missing residues in structures (ECO:0006220, ECO:0006224).** Is there a minimum resolution
+   or segment length beyond the 10-residue rule? Must the authors say the segment is disordered,
+   or is absence from the model enough? With several chains, is a segment annotated when it is
+   missing in one chain, or only in all of them?
+2. **Statements.** Which statement types may be used, and is a statement from a figure legend or
+   table acceptable on its own? Is there a maximum length?
+3. **Isoforms.** When a paper studies a non-canonical isoform, is the annotation mapped to the
+   canonical sequence or to the isoform accession?
+4. **Function regions shorter than 5 residues.** The guidelines widen them (an ATG8-interacting
+   motif at 14-17 became 13-18). Is there a preferred way to widen: one residue on each side, or
+   only up to 5?
+5. **Reviews and papers that re-analyse published data.** Curatable or not?
+
+## 3. Vocabulary
+
+1. DisProt lists IDPO:0000061 to IDPO:0000065 (condensate assembler, driver, co-driver,
+   regulator, client) as available on the curation interface, but the IDPO release of
+   2026-11-03 marks them obsolete. No public region uses them yet. Which source is authoritative
+   for new annotations?
+2. 61 non-obsolete public regions use legacy term ids without the `IDPO:` prefix (for example
+   `00076`, "Disorder"), and 61 use legacy evidence ids without the `ECO:` prefix (for example
+   `00120`, "Nuclear magnetic resonance"). Could they be remapped to current ids?
+3. The legacy "Interaction partner" namespace still holds 8 public regions. Is it retired?
+
+## 4. Data in the public release
+
+| Observation | Count |
+|---|---:|
+| Non-obsolete regions | 14,234 |
+| of which not validated | 6,768 |
+| of which without a statement | 1,811 |
+| Region ids used by two regions | 132 ids (264 regions) |
+| Regions whose reference source is `mobidb` / `doi` | 20 / 3 |
+
+Cross-reference database names are not uniform: `PDB` and `pdb`; `imex`, `imex ` and ` imex`
+(with spaces); `uniprot`; `undefined`; and identifiers in the database field (`PMC2756293`,
+`PMID`, `PMCID`). A fixed list of database names would make cross-references easier to use and
+to check.
+
+The duplicated region ids matter for anyone joining on `region_id`: this project keys regions
+by entry and position instead.
+
+## 5. Public API and downloads
+
+1. `https://disprot.org/api` returns an error (HTTP 500), although the routes under it work.
+2. The OpenAPI file is not valid JSON, and its list of releases stops at 2022_03.
+3. `/list_ids` returns 2,023 ids, fewer than the entries in the current release.
+4. The GAF export carries a fixed 2022 date.
+5. The 2026_06 release notes give two different sets of counts.
+
+## 6. DisTriage (SIBiLS)
+
+1. The DisTriage page says the prototype "should be delivered in 2027", while DisProt's notes
+   describe it as released. Which is current?
+2. DisTriage's own README says that from 3 August to 26 October 2026 the service ran the wrong
+   model and every score was capped at 0.5. Were papers from those weeks used for curation, and
+   will they be re-scored?
+3. Can the job API (score a given list of PMIDs) be reached from outside the SIB network?
+
+## 7. Access for this project
+
+1. This project reads DisProt only through a local snapshot and never writes. A read-only
+   database user, or a nightly dump of the needed collections, would make that guarantee
+   independent of our code. Which do you prefer?
+2. Are changes planned to curator login (Google, ORCID), or to merging the curator and public
+   interfaces, that would affect a hand-off?
