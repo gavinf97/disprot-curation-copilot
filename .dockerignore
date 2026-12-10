@@ -1,0 +1,9 @@
+# Only what the image needs: the package and its metadata. Never data, notes or secrets.
+*
+!pyproject.toml
+!README.md
+!LICENSE
+!src/
+src/**/__pycache__
+src/**/*.py[cod]
+src/**/*.egg-info

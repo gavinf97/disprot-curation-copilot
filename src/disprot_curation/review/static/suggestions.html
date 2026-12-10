@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggestions · DisProt review</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<script type="module" src="/static/js/suggestions.js"></script>
+</head>
+<body data-page="suggestions">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/queue">DisProt <span>review</span></a>
+  <nav class="pages" aria-label="Pages">
+    <a href="/queue" data-page="queue">Queue</a>
+    <a href="/triage" data-page="triage">Triage</a>
+    <a href="/suggestions" data-page="suggestions">Suggestions</a>
+    <a href="/settings" data-page="settings">Settings</a>
+  </nav>
+  <span class="who" id="who"></span>
+  <button type="button" class="btn" id="export-open">Export</button>
+</header>
+<main id="main" class="page">
+  <h1>Suggestions</h1>
+  <p class="notice"><strong>This app changes nothing in DisProt.</strong> Make the change yourself in DisProt's curation interface, then mark the suggestion “Applied in DisProt” here. Dismiss it, with a note, if you disagree.</p>
+  <form class="filters" id="filters">
+    <div class="field"><label for="run">Run</label><select id="run"><option value="">All runs</option></select></div>
+    <div class="field"><label for="state">State</label><select id="state"><option value="open">Open</option><option value="applied_by_curator">Applied in DisProt</option><option value="dismissed">Dismissed</option><option value="">All</option></select></div>
+  </form>
+  <p class="count" id="count" role="status"></p>
+  <div id="list" class="stack-cards"></div>
+</main>
+<footer class="foot">Runs on this computer only. Nothing is sent to DisProt: hand-off is an export file.</footer>
+<div id="status" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

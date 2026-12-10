@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gavinf97/disprot-curation-copilot/src/disprot_curation/handoff/external_submission.schema.json",
+  "title": "DisProt external submission from the curation copilot",
+  "description": "One region per record, in the shape of DisProt's external_submissions collection, plus `ai_provenance`. Written by handoff/export.py for drafts a curator accepted or edited in the review app. Never sent anywhere by the copilot: the DisProt team imports the file. `ext_submit_id` is the first 24 hex digits of sha256(draft_id), so exporting the same draft again gives the same id.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ext_submit_id", "acc", "region", "comment", "creation_date", "user", "ai_provenance"],
+  "properties": {
+    "ext_submit_id": {"type": "string", "pattern": "^[0-9a-f]{24}$"},
+    "acc": {
+      "type": "string",
+      "description": "UniProt accession, with an isoform suffix when there is one.",
+      "pattern": "^([OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9]([A-Z][A-Z0-9]{2}[0-9]){1,2})(-[0-9]+)?$"
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end", "term_id", "term_name", "term_namespace", "term_ontology", "disprot_namespace",
+                   "ec_id", "ec_name", "ec_ontology", "ec_go", "reference_id", "reference_source", "reference_html",
+                   "statement", "cross_refs", "interaction_partner", "sequence_construct", "term_def",
+                   "term_comment", "term_is_obsolete", "term_not_annotate"],
+      "properties": {
+        "start": {"type": "integer", "minimum": 1},
+        "end": {"type": "integer", "minimum": 1},
+        "term_id": {"type": "string", "pattern": "^(IDPO|GO):[0-9]{7}$"},
+        "term_name": {"type": "string", "minLength": 1},
+        "term_namespace": {
+          "enum": ["Structural state", "Structural transition", "Disorder function",
+                   "Molecular function", "Biological process", "Cellular component"]
+        },
+        "term_ontology": {"enum": ["IDPO", "GO"]},
+        "disprot_namespace": {"enum": ["Structural state", "Structural transition", "Disorder function"]},
+        "ec_id": {"type": "string", "pattern": "^ECO:[0-9]{7}$"},
+        "ec_name": {"type": "string", "minLength": 1},
+        "ec_ontology": {"const": "ECO"},
+        "ec_go": {"type": ["string", "null"], "description": "GO evidence code of the ECO term, when DisProt gives one."},
+        "reference_id": {"type": "string", "pattern": "^[0-9]{1,9}$"},
+        "reference_source": {"const": "pmid"},
+        "reference_html": {"type": ["string", "null"], "description": "Title, authors in <i>, journal and year, as DisProt shows a reference."},
+        "statement": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "text"],
+            "properties": {
+              "type": {
+                "enum": ["Results", "Abstract", "Discussion", "Figure", "Methods", "Introduction",
+                         "Supplementary material", "Title", "Conclusion", "Table", "Article", "Curator statement"]
+              },
+              "text": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "cross_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["db", "id"],
+            "properties": {"db": {"type": "string", "minLength": 1}, "id": {"type": "string", "minLength": 1}}
+          }
+        },
+        "interaction_partner": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["db", "id", "partner_start", "partner_end", "operator"],
+            "properties": {
+              "db": {"type": "string", "minLength": 1},
+              "id": {"type": "string", "minLength": 1},
+              "partner_start": {"type": ["integer", "null"]},
+              "partner_end": {"type": ["integer", "null"]},
+              "operator": {"type": ["string", "null"]}
+            }
+          }
+        },
+        "sequence_construct": {"type": ["string", "null"]},
+        "term_def": {"type": ["string", "null"]},
+        "term_comment": {"type": ["string", "null"]},
+        "term_is_obsolete": {"type": ["boolean", "null"]},
+        "term_not_annotate": {"type": ["boolean", "null"]}
+      }
+    },
+    "comment": {"type": "string", "minLength": 1, "maxLength": 1000},
+    "creation_date": {"type": "string", "format": "date-time"},
+    "user": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The curator who exported the file, from data/review/curator.json.",
+      "required": ["curator_id", "curator_name", "curator_orcid"],
+      "properties": {
+        "curator_id": {"type": ["string", "null"]},
+        "curator_name": {"type": "string", "minLength": 1},
+        "curator_orcid": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9X]$"}
+      }
+    },
+    "ai_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tool", "tool_version", "model", "run_id", "draft_id", "skill_version", "quotes_verified",
+                   "coordinates_status", "reviewed_by", "reviewed_at", "review_state", "edited_fields",
+                   "overridden_checks", "novelty"],
+      "properties": {
+        "tool": {"const": "disprot-curation-copilot"},
+        "tool_version": {"type": "string"},
+        "model": {"type": ["string", "null"], "description": "The model that drafted the region."},
+        "run_id": {"type": "string"},
+        "draft_id": {"type": "string"},
+        "skill_version": {"type": ["string", "null"]},
+        "quotes_verified": {"type": "boolean", "description": "Every quoted statement was found word for word in the saved paper text, by code, at export."},
+        "coordinates_status": {
+          "type": ["string", "null"],
+          "description": "The code check of the residue mapping (ok, mapped, ambiguous, failed), or edited_by_curator when the curator changed start or end."
+        },
+        "reviewed_by": {"type": "string", "minLength": 1},
+        "reviewed_at": {"type": "string"},
+        "review_state": {"enum": ["accepted", "edited"]},
+        "edited_fields": {"type": "array", "items": {"type": "string"}},
+        "overridden_checks": {
+          "type": "array",
+          "description": "Blocking checks the curator overrode, each with the curator's note.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["problem", "note"],
+            "properties": {"problem": {"type": "string"}, "note": {"type": "string", "minLength": 1}}
+          }
+        },
+        "novelty": {"type": ["string", "null"], "description": "How the draft compared with DisProt when it was drafted."}
+      }
+    }
+  }
+}

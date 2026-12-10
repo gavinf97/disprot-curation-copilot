@@ -30,7 +30,7 @@ disprot-curation = "disprot_curation.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-disprot_curation = ["snapshot/schema.sql", "review/static/**/*", "review/templates/**/*"]
+disprot_curation = ["snapshot/schema.sql", "review/static/**/*", "handoff/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

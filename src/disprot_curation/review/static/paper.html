@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper · DisProt review</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/vendor/pdfjs/text_layer.css">
+<script type="module" src="/static/js/paper.js"></script>
+</head>
+<body data-page="paper">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/queue">DisProt <span>review</span></a>
+  <nav class="pages" aria-label="Pages">
+    <a href="/queue" data-page="queue">Queue</a>
+    <a href="/triage" data-page="triage">Triage</a>
+    <a href="/suggestions" data-page="suggestions">Suggestions</a>
+    <a href="/settings" data-page="settings">Settings</a>
+  </nav>
+  <span class="who" id="who"></span>
+  <button type="button" class="btn" id="export-open">Export</button>
+</header>
+<main id="main" class="paper-page">
+  <div id="paper-head" class="paper-head"><p class="muted">Loading…</p></div>
+  <div class="split">
+    <section class="viewer-pane" aria-label="The paper">
+      <div class="viewer-bar">
+        <strong id="viewer-kind">Paper</strong>
+        <button type="button" class="btn small" id="viewer-toggle" hidden>Show saved text</button>
+        <label class="sr-only" for="viewer-jump">Go to</label>
+        <select id="viewer-jump" disabled><option value="">Go to…</option></select>
+        <span id="viewer-status" class="viewer-status" role="status" aria-live="polite"></span>
+      </div>
+      <div id="viewer" class="viewer" tabindex="0" aria-label="Paper text"></div>
+    </section>
+    <section class="cards-pane" aria-label="Drafts">
+      <div id="cards" class="stack-cards"></div>
+    </section>
+  </div>
+</main>
+<footer class="foot">Runs on this computer only. Nothing is sent to DisProt: hand-off is an export file.</footer>
+<div id="status" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

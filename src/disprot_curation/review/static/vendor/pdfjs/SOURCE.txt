@@ -1,0 +1,19 @@
+PDF.js, vendored for the review app's paper viewer. Served from this folder only; no CDN.
+
+Package:   pdfjs-dist 6.5.438 (npm, registry.npmjs.org), released 2026-11-01
+Licence:   Apache-2.0 (LICENSE). Bundled decoders and fonts keep their own licences:
+           wasm/LICENSE_*, standard_fonts/LICENSE_FOXIT, standard_fonts/LICENSE_LIBERATION, iccs/LICENSE.
+Copied unchanged from the package:
+  build/pdf.min.mjs           -> pdf.min.mjs
+                                 sha256 3a88402882cfa3e7e72c2c9b5149f52f0f88baf1c5b62aa11a41abdbc2072440
+  build/pdf.worker.min.mjs    -> pdf.worker.min.mjs
+                                 sha256 1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa
+  wasm/{openjpeg,jbig2}.wasm, wasm/*_nowasm_fallback.js, wasm/qcms_bg.wasm (image and colour decoders)
+  standard_fonts/*            (for PDFs that do not embed the 14 standard fonts)
+  iccs/*                      (CMYK colour profile)
+Written here, adapted from web/pdf_viewer.css of the same release:
+  text_layer.css              (the .textLayer rules only, un-nested)
+Left out: cmaps/ (CJK fonts), legacy/, web/ viewer, source maps, scripting (quickjs).
+
+To update: npm pack pdfjs-dist@<version> in a temporary folder, copy the same files, update this
+note and the hashes, and check the text layer rules in web/pdf_viewer.css for changes.

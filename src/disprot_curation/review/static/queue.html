@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queue · DisProt review</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<script type="module" src="/static/js/queue.js"></script>
+</head>
+<body data-page="queue">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/queue">DisProt <span>review</span></a>
+  <nav class="pages" aria-label="Pages">
+    <a href="/queue" data-page="queue">Queue</a>
+    <a href="/triage" data-page="triage">Triage</a>
+    <a href="/suggestions" data-page="suggestions">Suggestions</a>
+    <a href="/settings" data-page="settings">Settings</a>
+  </nav>
+  <span class="who" id="who"></span>
+  <button type="button" class="btn" id="export-open">Export</button>
+</header>
+<main id="main" class="page">
+  <h1>Queue</h1>
+  <p class="lede">Papers from the triage queue and the agent runs on this computer. Open a run to review its drafts.</p>
+  <div class="chips" id="stages" role="group" aria-label="Filter by stage"></div>
+  <form class="filters" id="filters" role="search">
+    <div class="field"><label for="q">PMID or title</label><input id="q" type="search" autocomplete="off"></div>
+    <div class="field"><label for="stage">Stage</label><select id="stage"><option value="">All stages</option></select></div>
+    <div class="check"><input id="drafts-only" type="checkbox"><label for="drafts-only">Only papers with drafts</label></div>
+    <button class="btn" type="submit">Search</button>
+  </form>
+  <p class="count" id="count" role="status"></p>
+  <table class="list">
+    <thead><tr><th scope="col">PMID</th><th scope="col">Title</th><th scope="col">Stage</th><th scope="col" class="num">DisTriage</th><th scope="col">Model label</th><th scope="col">Drafts</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<footer class="foot">Runs on this computer only. Nothing is sent to DisProt: hand-off is an export file.</footer>
+<div id="status" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

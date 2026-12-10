@@ -1,0 +1,41 @@
+# The review app, locked down. Start:  docker compose up --build   then open http://127.0.0.1:8765
+#
+# - The port is published on 127.0.0.1 only: there is no login, so other computers must not reach it.
+#   Another host port: DISPROT_REVIEW_PORT=9000 docker compose up
+# - ./data is the only writable place (snapshot, runs, review log, exports). The rest is read-only.
+# - Files in ./data are written as your own user: set DISPROT_UID and DISPROT_GID if yours are not 1000
+#   (`id -u`, `id -g`).
+# - The app never connects anywhere. As a second guard the container cannot resolve host names.
+# - If the container stops at once with "exec ... operation not permitted", this computer's Docker
+#   cannot run containers with no-new-privileges (seen with some kernels): start it with
+#   DISPROT_NO_NEW_PRIVILEGES=false docker compose up
+services:
+  review:
+    build: .
+    image: disprot-curation-review
+    command: ["python", "-m", "disprot_curation.review.app", "--host", "0.0.0.0", "--port", "8765",
+              "--browser-port", "${DISPROT_REVIEW_PORT:-8765}"]
+    ports:
+      - "127.0.0.1:${DISPROT_REVIEW_PORT:-8765}:8765"
+    volumes:
+      - ./data:/app/data
+    user: "${DISPROT_UID:-1000}:${DISPROT_GID:-1000}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:${DISPROT_NO_NEW_PRIVILEGES:-true}"
+    dns:
+      - 127.0.0.1
+    environment:
+      DISPROT_CURATION_DATA: /app/data
+      DISPROT_CURATION_OFFLINE: "1"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.build_opener(u.ProxyHandler({})).open('http://127.0.0.1:8765/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    restart: unless-stopped

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triage · DisProt review</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<script type="module" src="/static/js/triage.js"></script>
+</head>
+<body data-page="triage">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/queue">DisProt <span>review</span></a>
+  <nav class="pages" aria-label="Pages">
+    <a href="/queue" data-page="queue">Queue</a>
+    <a href="/triage" data-page="triage">Triage</a>
+    <a href="/suggestions" data-page="suggestions">Suggestions</a>
+    <a href="/settings" data-page="settings">Settings</a>
+  </nav>
+  <span class="who" id="who"></span>
+  <button type="button" class="btn" id="export-open">Export</button>
+</header>
+<main id="main" class="page">
+  <h1>Triage</h1>
+  <p class="lede">The model's label for each new paper, with its one-line reason. Accept it or override it. A score marked ⚠ comes from a DisTriage week whose scores are not valid.</p>
+  <form class="filters" id="filters" role="search">
+    <div class="field"><label for="q">PMID or title</label><input id="q" type="search" autocomplete="off"></div>
+    <div class="field"><label for="label">Model label</label><select id="label"><option value="">All labels</option></select></div>
+    <div class="field"><label for="decision">Your decision</label><select id="decision"><option value="">All</option><option value="open">Not decided</option><option value="decided">Decided</option></select></div>
+    <button class="btn" type="submit">Search</button>
+  </form>
+  <p class="count" id="count" role="status"></p>
+  <table class="list">
+    <thead><tr><th scope="col">PMID</th><th scope="col">Title</th><th scope="col" class="num">DisTriage</th><th scope="col">Model label and reason</th><th scope="col">Your decision</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<footer class="foot">Runs on this computer only. Nothing is sent to DisProt: hand-off is an export file.</footer>
+<div id="status" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

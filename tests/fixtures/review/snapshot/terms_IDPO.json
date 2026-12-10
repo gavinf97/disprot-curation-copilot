@@ -1,0 +1,5 @@
+{"term_namespace": "Structural state", "term_ontology": "IDPO", "term_id": "IDPO:0000002", "term_name": "disorder", "accessible_by_curators": true, "accessible_on_curation_interface": true}
+{"term_namespace": "Structural transition", "term_ontology": "IDPO", "term_id": "IDPO:0000011", "term_name": "disorder to order", "accessible_by_curators": true, "accessible_on_curation_interface": true}
+{"term_namespace": "Disorder function", "term_ontology": "IDPO", "term_id": "IDPO:0000033", "term_name": "flexible linker", "accessible_by_curators": true, "accessible_on_curation_interface": true}
+{"term_namespace": "Structural state", "term_ontology": "IDPO", "term_id": "IDPO:0000999", "term_name": "synthetic hidden state", "accessible_by_curators": false, "accessible_on_curation_interface": false}
+{"term_namespace": "Structural state", "term_ontology": "IDPO", "term_id": "00076", "term_name": "disorder (legacy id)", "accessible_by_curators": true, "accessible_on_curation_interface": true}

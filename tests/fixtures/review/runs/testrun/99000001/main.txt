@@ -1,0 +1,16 @@
+--- Page 1 ---
+--- Section: Title ---
+A synthetic paper for testing the review app
+
+--- Section: Abstract ---
+The N-terminal region of synthetic protein one is intrinsically disor-
+dered: residues 1–40 show sharp peaks with little dispersion.
+
+--- Section: Results ---
+Residues 41-80 gave “random coil” chemical shifts in the HSQC spectrum, and the ﬁnal
+assignment conﬁrmed this.
+--- Page 2 ---
+The far-UV CD spectrum of synthetic protein two (residues 10-30) had a minimum near 200 nm.
+
+--- Section: Discussion ---
+Together these data show that both proteins contain long disordered segments.

@@ -1,0 +1,11 @@
+{
+  "pmid": "99000001",
+  "pmcid": null,
+  "doi": "10.0000/synthetic.99000001",
+  "title": "A synthetic paper for testing the review app",
+  "authors": "Doe J, Roe R",
+  "journal": "J Synth Biol",
+  "year": 2099,
+  "licence": "CC BY",
+  "note": "Synthetic test data."
+}

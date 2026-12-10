@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · DisProt review</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<script type="module" src="/static/js/settings.js"></script>
+</head>
+<body data-page="settings">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/queue">DisProt <span>review</span></a>
+  <nav class="pages" aria-label="Pages">
+    <a href="/queue" data-page="queue">Queue</a>
+    <a href="/triage" data-page="triage">Triage</a>
+    <a href="/suggestions" data-page="suggestions">Suggestions</a>
+    <a href="/settings" data-page="settings">Settings</a>
+  </nav>
+  <span class="who" id="who"></span>
+  <button type="button" class="btn" id="export-open">Export</button>
+</header>
+<main id="main" class="page narrow">
+  <h1>Settings</h1>
+  <h2>Who is reviewing</h2>
+  <p>Your name signs each decision in the review log and goes into exported files. It is kept on this computer in <code>data/review/curator.json</code>.</p>
+  <form id="curator-form" class="stack">
+    <div class="field"><label for="name">Name (required)</label><input id="name" name="name" type="text" required maxlength="200" autocomplete="name"></div>
+    <div class="field"><label for="orcid">ORCID</label><input id="orcid" name="orcid" type="text" placeholder="0000-0002-1825-0097" maxlength="40" spellcheck="false"></div>
+    <div class="field"><label for="curator_id">DisProt curator id</label><input id="curator_id" name="curator_id" type="text" maxlength="64" spellcheck="false"></div>
+    <p id="curator-error" class="error-text" role="alert"></p>
+    <div class="row"><button class="btn primary" type="submit">Save</button></div>
+  </form>
+  <h2>This app</h2>
+  <dl class="about" id="about"></dl>
+  <p class="muted">There is no login: the app listens on 127.0.0.1, so only this computer can open it. It sends nothing to DisProt or anywhere else.</p>
+</main>
+<footer class="foot">Runs on this computer only. Nothing is sent to DisProt: hand-off is an export file.</footer>
+<div id="status" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
