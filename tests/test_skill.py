@@ -252,6 +252,7 @@ def test_ncbi_copy_is_used_when_europe_pmc_fails(monkeypatch, tmp_path):
     article = JATS[JATS.index("<article>"):]
     monkeypatch.setattr(fetch, "epmc_record", lambda pmid: {"pmcid": "PMC1", "isOpenAccess": "Y", "title": "T"})
     monkeypatch.setattr(fetch, "inbox_pdf", lambda pmid: None)
+    monkeypatch.setattr(fetch, "paper_pdb_entries", lambda pmid, warnings: [])
     monkeypatch.setattr(fetch, "fulltext_xml", down)
     monkeypatch.setattr(fetch, "ncbi_pmc_xml", lambda pmcid: f"<pmc-articleset>{article}</pmc-articleset>")
     meta = fetch.prepare("123", tmp_path / "a")
@@ -262,6 +263,25 @@ def test_ncbi_copy_is_used_when_europe_pmc_fails(monkeypatch, tmp_path):
     monkeypatch.setattr(fetch, "ncbi_pmc_xml", lambda pmcid: None)
     meta = fetch.prepare("123", tmp_path / "b")
     assert meta["text_source"] == "abstract_only" and "NCBI PMC has no full text" in meta["warnings"][0]
+
+
+def test_paper_json_lists_the_papers_own_pdb_entries(monkeypatch, tmp_path):
+    from disprot_curation.papers import fetch
+    from disprot_curation.triage import structure
+
+    monkeypatch.setattr(fetch, "epmc_record", lambda pmid: {"pmcid": "PMC1", "isOpenAccess": "Y", "title": "T"})
+    monkeypatch.setattr(fetch, "inbox_pdf", lambda pmid: None)
+    monkeypatch.setattr(fetch, "fulltext_xml", lambda pmcid: JATS)
+    monkeypatch.setattr(structure, "pdb_ids_for_pmid", lambda pmid: ["6iqe"])
+    assert fetch.prepare("123", tmp_path / "a")["pdb_entries"] == ["6iqe"]  # the text names no entry
+
+    def down(pmid):
+        raise structure.net.FetchError("PDBe answered HTTP 503")
+
+    monkeypatch.setattr(structure, "pdb_ids_for_pmid", down)
+    meta = fetch.prepare("123", tmp_path / "b")  # PDBe down: the paper still goes ahead
+    assert meta["pdb_entries"] is None and meta["text_source"] == "europepmc_xml"
+    assert any("PDBe could not list" in w for w in meta["warnings"])
 
 
 def test_a_paid_batch_stops_at_its_spending_cap(monkeypatch, capsys):

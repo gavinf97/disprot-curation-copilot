@@ -133,8 +133,10 @@ the residue numbers from the text. Run
 
     <skill>/scripts/run pdb_missing --pdb <PDB id> --acc <ACC> [--chain C]
 
-Use only the structures the paper itself reports (its own depositions; the PDB ids are usually
-in Methods, a data-availability note or Table 1), not structures it cites. Annotate every
+Use only the structures the paper itself reports (its own depositions), not structures it cites.
+`paper.json` lists them in `pdb_entries`: the entries whose primary citation is this paper,
+from PDBe. Use them even when the text never names them (the ids are often missing from the
+text); add any other entry the paper says it deposited. Annotate every
 unobserved segment of at least 10 residues (`short: false`), whether or not the authors discuss
 it: DisProt curators annotate almost all of them. For the statement, prefer the paper's sentence
 that names the missing or disordered residues (for example "missing regions: 107-114, 230-241")
@@ -167,7 +169,7 @@ it is marked as model-written.
 ### 7. Cross-references, confidence, ambiguity
 
 - `cross_refs`: ids the authors deposited for this experiment and wrote in the paper (PDB, BMRB,
-  EMDB, SASBDB, PCDDB). Never guess an id.
+  EMDB, SASBDB, PCDDB), and the entries in `pdb_entries`. Never guess an id.
 - `confidence`: `high` = explicit statement, direct method, clear residues; `medium` = one of
   these weaker; `low` = indirect.
 - `ambiguity`: `AMBSEQ` (construct or numbering uncertain), `AMBLIT` (the authors hedge, e.g.

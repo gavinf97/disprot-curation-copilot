@@ -9,8 +9,8 @@ Sources, in order:
      hidden text left out. The PDF is also copied beside the text for the review app.
   3. The abstract only, from Europe PMC.
 
-Writes into the output folder: main.txt, paper.json (metadata, licence, text source, checksum)
-and paper.pdf when there is one. If main.txt already exists it is kept unless --force.
+Writes into the output folder: main.txt, paper.json (metadata, licence, text source, checksum,
+and the PDB entries PDBe lists for the paper) and paper.pdf when there is one. If main.txt already exists it is kept unless --force.
 
     python -m disprot_curation.papers.fetch --pmid 12345678 --out data/runs/manual/12345678
 """
@@ -253,6 +253,18 @@ def abstract_only_text(record: dict) -> str:
 
 # --- Putting it together ---------------------------------------------------------------------
 
+def paper_pdb_entries(pmid: str, warnings: list[str]) -> list[str] | None:
+    """PDB entries whose primary citation is this paper (PDBe search index, cached); None if
+    PDBe failed. They help with missing residues but are not needed, so a failure only warns."""
+    from disprot_curation.triage.structure import pdb_ids_for_pmid
+
+    try:
+        return pdb_ids_for_pmid(pmid)
+    except Exception as exc:
+        warnings.append(f"PDBe could not list this paper's structures ({type(exc).__name__}: {exc}).")
+        return None
+
+
 def inbox_pdf(pmid: str) -> Path | None:
     path = config.papers_dir() / "inbox" / f"{pmid}.pdf"
     return path if path.exists() else None
@@ -307,6 +319,7 @@ def prepare(pmid: str, out: Path, pdf: Path | None = None, force: bool = False) 
         text = ""
         warnings.append("No text found: Europe PMC does not know this PMID and no PDF was given.")
     text_path.write_text(text, encoding="utf-8")
+    pdb_entries = paper_pdb_entries(pmid, warnings)
 
     journal = ((record.get("journalInfo") or {}).get("journal") or {}).get("title")
     meta = {
@@ -323,6 +336,8 @@ def prepare(pmid: str, out: Path, pdf: Path | None = None, force: bool = False) 
         "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
         "characters": len(text),
         "pdf_file": pdf_file,
+        # The paper's own structures: texts often omit the ids (None: PDBe could not be asked).
+        "pdb_entries": pdb_entries,
         # Full text that is not open access may be read only by the curator's own Claude session.
         "third_party_models_allowed": source in ("abstract_only", "none") or is_oa,
         "warnings": warnings,
