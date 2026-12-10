@@ -270,6 +270,45 @@ def inbox_pdf(pmid: str) -> Path | None:
     return path if path.exists() else None
 
 
+def _bibliographic(pmid: str, record: dict) -> dict:
+    """The paper's identifiers and citation, from its Europe PMC record."""
+    journal = ((record.get("journalInfo") or {}).get("journal") or {}).get("title")
+    return {
+        "pmid": str(pmid),
+        "pmcid": record.get("pmcid"),
+        "doi": record.get("doi"),
+        "title": re.sub(r"<[^>]+>", "", record.get("title") or "") or None,
+        "journal": journal,
+        "year": int(record["pubYear"]) if str(record.get("pubYear", "")).isdigit() else None,
+    }
+
+
+def prepare_closed_book(pmid: str, out: Path) -> dict:
+    """Write paper.json for a closed-book run: the citation only, with no text and no PDB entries.
+
+    A closed-book run gives the model the title, journal and year, so it needs nothing else: a
+    paper whose full text cannot be served still gets its closed-book run."""
+    out.mkdir(parents=True, exist_ok=True)
+    record = epmc_record(pmid) or {}
+    meta = {
+        **_bibliographic(pmid, record),
+        "is_open_access": record.get("isOpenAccess") == "Y",
+        "license": record.get("license"),
+        "text_source": "none",
+        "text_file": None,
+        "text_sha256": None,
+        "characters": 0,
+        "pdf_file": None,
+        "pdb_entries": None,
+        "third_party_models_allowed": True,  # nothing from the paper beyond its citation reaches the model
+        "closed_book": True,
+        "warnings": [] if record else ["Europe PMC does not know this PMID: the model gets the PMID only."],
+        "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+    }
+    (out / "paper.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
+    return meta
+
+
 def prepare(pmid: str, out: Path, pdf: Path | None = None, force: bool = False) -> dict:
     """Write main.txt, paper.json (and paper.pdf) into `out`; return the paper.json content."""
     out.mkdir(parents=True, exist_ok=True)
@@ -321,14 +360,8 @@ def prepare(pmid: str, out: Path, pdf: Path | None = None, force: bool = False) 
     text_path.write_text(text, encoding="utf-8")
     pdb_entries = paper_pdb_entries(pmid, warnings)
 
-    journal = ((record.get("journalInfo") or {}).get("journal") or {}).get("title")
     meta = {
-        "pmid": str(pmid),
-        "pmcid": pmcid,
-        "doi": record.get("doi"),
-        "title": re.sub(r"<[^>]+>", "", record.get("title") or "") or None,
-        "journal": journal,
-        "year": int(record["pubYear"]) if str(record.get("pubYear", "")).isdigit() else None,
+        **_bibliographic(pmid, record),
         "is_open_access": is_oa,
         "license": record.get("license"),
         "text_source": source,

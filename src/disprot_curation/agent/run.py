@@ -2,7 +2,8 @@
 
 Each paper gets its own folder, data/runs/<run_id>/<pmid>/, holding the paper text, the agent's
 output, the checked drafts and run.json (model, cost, time, tokens). Runs resume: a paper with
-a finished run.json is skipped unless --force.
+a finished run.json is skipped unless --force. A batch stops when the provider refuses the
+account (HTTP 401, 402, 403 or 429), since every later paper would fail the same way.
 
 Providers:
   claude    the curator's own Claude Code login (subscription, or a token from
@@ -36,7 +37,7 @@ from pathlib import Path
 
 from disprot_curation import config
 from disprot_curation.agent.postprocess import SKILL_DIR, postprocess, skill_sha256
-from disprot_curation.papers.fetch import prepare
+from disprot_curation.papers.fetch import prepare, prepare_closed_book
 
 SCHEMA = SKILL_DIR / "references" / "skill_output.schema.json"
 RUN_SCRIPT = SKILL_DIR / "scripts" / "run"
@@ -73,6 +74,15 @@ against the paper). Do not use any tools. If you do not know the paper, give ver
 
 
 DEFAULT_MAX_USD = 2.0  # per run, for paid providers; raise it with --max-usd for a large batch
+
+# Provider answers after which every later paper would fail the same way: the batch stops, and the
+# same command run again later does only the papers that did not finish.
+ACCOUNT_ERRORS = {
+    401: "the API key was refused",
+    402: "the account has no credit left",
+    403: "the account may not use this model",
+    429: "a rate or usage limit was reached (some providers also answer 429 for an empty balance)",
+}
 
 
 def is_deepseek_peak(when: dt.datetime) -> bool:
@@ -164,13 +174,14 @@ def run_paper(pmid: str, run_id: str, provider: str, model: str, claude: str, cl
             "mode": "closed_book" if closed_book else "normal", "started_at": started.isoformat(timespec="seconds")}
 
     try:
-        paper = prepare(pmid, work, force=force)
+        # A closed-book run uses only the citation: fetching the text would only add ways to fail.
+        paper = prepare_closed_book(pmid, work) if closed_book else prepare(pmid, work, force=force)
     except Exception as exc:  # Europe PMC down, a bad record...: this paper fails, the batch goes on
         meta.update(exit_status="fetch_error", note=f"{type(exc).__name__}: {exc}"[:500])
         run_json.write_text(json.dumps(meta, indent=2) + "\n")
         return meta
     if closed_book:
-        (work / "main.txt").unlink(missing_ok=True)
+        (work / "main.txt").unlink(missing_ok=True)  # left by an earlier run in this folder: quotes must not verify
     elif provider != "claude" and not paper.get("third_party_models_allowed"):
         meta.update(exit_status="skipped_licence", note="Full text is not open access: only a Claude run may read it.")
         run_json.write_text(json.dumps(meta, indent=2) + "\n")
@@ -203,7 +214,8 @@ def run_paper(pmid: str, run_id: str, provider: str, model: str, claude: str, cl
     except (ValueError, IndexError):
         result = {}
     (work / "agent_result.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
-    for key in ("total_cost_usd", "duration_ms", "num_turns", "usage", "session_id", "subtype", "is_error"):
+    for key in ("total_cost_usd", "duration_ms", "num_turns", "usage", "session_id", "subtype", "is_error",
+                "terminal_reason", "api_error_status"):
         if key in result:
             meta[key] = result[key]
     if provider == "claude":
@@ -295,6 +307,12 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({k: meta.get(k) for k in ("pmid", "exit_status", "verdict", "drafts", "blocked",
                                                      "quotes_found", "quotes_checked", "num_turns",
                                                      "total_cost_usd", "wall_seconds", "resumed")}), flush=True)
+        status = meta.get("api_error_status")
+        if status in ACCOUNT_ERRORS and meta.get("exit_status") != "ok":
+            totals["stopped"] = (f"{args.provider} answered HTTP {status} at {pmid}: {ACCOUNT_ERRORS[status]}. "
+                                 "The remaining papers were not started; run the same command again once "
+                                 "this is fixed, and only unfinished papers will run.")
+            break
     print(json.dumps(totals))
     return 0
 

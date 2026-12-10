@@ -301,3 +301,51 @@ def test_a_paid_batch_stops_at_its_spending_cap(monkeypatch, capsys):
     calls.clear()
     run.main(["--run-id", "b", "--provider", "claude", "--model", "opus", *five, "--confirm"])
     assert len(calls) == 5  # a subscription run has no money cap unless one is given
+
+
+def test_a_batch_stops_when_the_provider_refuses_the_account(monkeypatch, capsys):
+    calls = []
+
+    def paper(pmid, *rest):
+        calls.append(pmid)
+        if pmid == "2":  # what DeepSeek answered when its balance ran out during a dev run
+            return {"pmid": pmid, "exit_status": "no_output", "api_error_status": 402, "total_cost_usd": 0.0}
+        return {"pmid": pmid, "exit_status": "ok", "total_cost_usd": 0.01}
+
+    monkeypatch.setattr(run, "find_claude", lambda: "claude")
+    monkeypatch.setattr(run, "run_paper", paper)
+    five = [arg for p in "12345" for arg in ("--pmid", p)]
+    assert run.main(["--run-id", "b", "--provider", "deepseek", "--model", "deepseek-v4-flash", *five,
+                     "--confirm"]) == 0
+    assert calls == ["1", "2"]  # papers 3 to 5 would fail the same way: not started
+    totals = json.loads(capsys.readouterr().out.splitlines()[-1])
+    assert "HTTP 402" in totals["stopped"] and "no credit" in totals["stopped"]
+
+
+def test_a_closed_book_run_fetches_only_the_citation(monkeypatch, tmp_path):
+    from disprot_curation.papers import fetch
+
+    def never(*args, **kwargs):
+        raise AssertionError("a closed-book run must not fetch text or structures")
+
+    monkeypatch.setattr(fetch, "epmc_record", lambda pmid: {
+        "pmcid": "PMC1", "isOpenAccess": "N", "title": "A <i>disordered</i> tail", "pubYear": "2019",
+        "journalInfo": {"journal": {"title": "J Mol Biol"}}})
+    for name in ("fulltext_xml", "ncbi_pmc_xml", "paper_pdb_entries", "inbox_pdf"):
+        monkeypatch.setattr(fetch, name, never)
+    meta = fetch.prepare_closed_book("123", tmp_path / "a")
+    assert meta["text_source"] == "none" and meta["closed_book"] and meta["pdb_entries"] is None
+    assert (meta["title"], meta["journal"], meta["year"]) == ("A disordered tail", "J Mol Biol", 2019)
+    assert not (tmp_path / "a" / "main.txt").exists()
+    assert json.loads((tmp_path / "a" / "paper.json").read_text()) == meta
+
+    # The runner takes this path: a paper whose full text Europe PMC cannot serve still runs.
+    monkeypatch.setattr(run.config, "runs_dir", lambda: tmp_path)
+    monkeypatch.setattr(run, "prepare", never)
+
+    def search_down(pmid, work):
+        raise RuntimeError("HTTP 500 from the search")
+
+    monkeypatch.setattr(run, "prepare_closed_book", search_down)
+    meta = run.run_paper("123", "closed", "deepseek", "deepseek-v4-flash", "claude", True, 60, False)
+    assert meta["exit_status"] == "fetch_error" and "search" in meta["note"]

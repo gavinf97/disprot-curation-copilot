@@ -28,7 +28,10 @@ licences forbid bulk downloading.
     disprot-curation agent-run --run-id my-batch --pmids-file my_pmids.txt --confirm
 
 Each paper runs in its own folder, `data/runs/my-batch/<PMID>/`, and a stopped batch resumes
-where it left off. In this mode the agent:
+where it left off: run the same command again and only the papers that did not finish run. A
+batch stops by itself when the provider refuses the account (HTTP 401, 402, 403 or 429: a key
+refused, no credit left, a rate limit), since every later paper would fail the same way. In this
+mode the agent:
 
 - reads only that folder and the skill;
 - runs only the skill's own scripts;
