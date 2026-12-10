@@ -10,7 +10,10 @@ infrastructure are shared with the team directly, not here.*
    receive AI-drafted regions after a curator has reviewed them here? What payload does it accept
    today?
 2. Where should AI provenance live on a region (tool, model, run, reviewing curator), so that it
-   survives validation and CAID can filter or stratify on it?
+   survives validation and CAID can filter or stratify on it? The export
+   ([review-app.md](../review-app.md)) currently adds a top-level `ai_provenance` block and a
+   `user` block for the reviewing curator to each submission, and an `ext_submit_id` made from
+   the draft id. Would the intake accept these, or should they go elsewhere?
 3. Could the project get a dev instance URL and an API key limited to dev, to test a round trip
    before anything goes near production?
 4. For the review-existing mode: when a curator accepts a suggestion, should it reach DisProt as
