@@ -503,3 +503,19 @@ def test_dp01149r019_missing_residues_come_from_sifts():
     out = map_range("Q14457", 141, 156, "pdb_author", named_residues=["T141", "E156"], pdb_id="5EFM")
     assert (out["status"], out["start"], out["end"], out["anchors_passed"]) == ("mapped", 141, 156, 2)
     assert mapping.map_range("Q14457", 141, 156, "uniprot", named_residues=["T141"])["status"] == "ok"
+
+
+def test_merge_entries_groups_stretches_across_entries():
+    """Kif7 (PMID 22281744): two entries, stretches a few residues apart. DisProt has one region per
+    stretch: 261-273 (missing in both) and 230-241 (the common part, 233-241, is under 10)."""
+    def entry(pdb, segs):
+        return {"pdb_id": pdb, "status": "ok", "all_chains": {"unobserved": [
+            {"start": s, "end": e, "length": e - s + 1, "short": e - s + 1 < 10} for s, e in segs]}}
+
+    merged = sifts.merge_entries([entry("4a14", [(107, 114), (230, 241), (260, 273)]),
+                                  entry("2xt3", [(233, 242), (261, 273)]),
+                                  {"pdb_id": "9zzz", "status": "not_mapped", "all_chains": None}])
+    assert [m["entries"] for m in merged] == [["2xt3", "4a14"], ["2xt3", "4a14"]]  # 107-114 is short everywhere
+    first, second = merged
+    assert first["common"] == {"start": 233, "end": 241, "length": 9} and first["use"] is None and first["note"]
+    assert second["use"] == {"start": 261, "end": 273, "length": 13}

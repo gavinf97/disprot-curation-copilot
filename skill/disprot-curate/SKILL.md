@@ -35,6 +35,10 @@ Before starting, read `references/annotation_guide.md` (DisProt's rules, short) 
   `--- Page N ---` for a PDF.
 - **Scripts** are run as `<skill>/scripts/run <name> [options]`, where `<skill>` is the folder that
   holds this SKILL.md. Each prints one JSON object. `--help` shows the options.
+- In a headless run only that form is allowed: write `<skill>` out in full, one script per
+  command, with no shell variables, pipes, `&&`, `cd`, `curl` or `python`. Anything else is
+  refused and wastes a turn. Files outside the working folder and the skill folder cannot be
+  read; the scripts fetch what you need (UniProt, SIFTS, Europe PMC).
 
 ## Steps
 
@@ -136,8 +140,13 @@ that names the missing or disordered residues (for example "missing regions: 107
 or describes what the model contains; if there is none, quote the sentence that reports the
 structure and say in `note` that the authors do not discuss the segment. Put
 `pdb_missing_residues: {"pdb_id", "chain"}`, `as_stated` with the segment and `frame: "uniprot"`,
-and `mapped` with the same numbers, `method: "SIFTS"` and `status: "ok"`. If several of the
-paper's entries show the same segment, make one annotation and list every entry in `cross_refs`.
+and `mapped` with the same numbers, `method: "SIFTS"` and `status: "ok"`.
+
+If the paper deposits several entries of the protein, run the script once with all of them
+(`--pdb 4A14 2XT3 --acc <ACC>`). Each item of `merged` is one stretch, however its boundaries
+differ between entries: make **one** annotation for it. If `use` is set, annotate those residues
+and list every entry of the group in `cross_refs`. If `use` is null, annotate the segment of the
+entry the paper describes and cross-reference that entry only.
 If `chains_agree` is false, use the chain the paper describes and name it. If the status is
 `not_mapped`, the entry is not this protein in SIFTS: leave the region out and say so in
 `notes`. Never lengthen a short segment.

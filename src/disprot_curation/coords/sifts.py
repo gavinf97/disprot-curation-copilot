@@ -207,6 +207,45 @@ def missing_residues(pdb_id: str, acc: str, chain: str | None = None, min_length
     return out
 
 
+def merge_entries(results: list[dict], min_length: int = 10) -> list[dict]:
+    """Groups the unobserved stretches of several entries of one protein (missing_residues results).
+
+    A paper often deposits several structures of the same protein, whose missing stretches differ
+    by a few residues. DisProt makes one region per stretch, cross-referencing every entry. Each
+    group gives `common`, the residues unobserved in all its entries (per entry: observed in no
+    chain), and `use`: `common` if it is at least min_length long, else None (then use the entry
+    the paper describes). Stretches are grouped when they overlap; a group's short segments count.
+    """
+    segs = []
+    for res in results:
+        if res.get("status") != "ok" or not res.get("all_chains"):
+            continue
+        for seg in res["all_chains"]["unobserved"]:
+            segs.append((seg["start"], seg["end"], res["pdb_id"]))
+    groups: list[dict] = []
+    for start, end, pdb in sorted(segs):
+        if groups and start <= groups[-1]["span"][1]:
+            g = groups[-1]
+            g["span"][1] = max(g["span"][1], end)
+            g["by_entry"].append({"pdb_id": pdb, "start": start, "end": end})
+        else:
+            groups.append({"span": [start, end], "by_entry": [{"pdb_id": pdb, "start": start, "end": end}]})
+    out = []
+    for g in groups:
+        entries = sorted({e["pdb_id"] for e in g["by_entry"]})
+        lo = max(e["start"] for e in g["by_entry"])
+        hi = min(e["end"] for e in g["by_entry"])
+        common = {"start": lo, "end": hi, "length": hi - lo + 1} if hi >= lo else None
+        long_enough = [e for e in g["by_entry"] if e["end"] - e["start"] + 1 >= min_length]
+        if not long_enough:
+            continue  # every entry's version is short: not a region
+        use = common if common and common["length"] >= min_length else None
+        out.append({"entries": entries, "by_entry": g["by_entry"], "common": common, "use": use,
+                    "note": None if use else "The residues missing in every entry are fewer than "
+                                             f"{min_length}: use the segment of the entry the paper describes."})
+    return out
+
+
 def _describe(segs: list[list[int]], construct: list[list[int]], min_length: int) -> list[dict]:
     first, last = construct[0][0], construct[-1][1]
     out = []
