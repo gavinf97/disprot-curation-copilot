@@ -42,3 +42,35 @@ def test_canonical_isoform_suffix_is_the_same_protein(tmp_path):
     assert [r["start"] for r in snap.regions_for_acc("P04637-2")] == [100]
     assert snap.protein("DP3")["acc"] == "P04637-2"
     assert Snapshot.acc_variants(" P04637 ") == ["P04637", "P04637-1"]
+
+
+class _Response:
+    def __init__(self, data: dict):
+        self.data = data
+
+    def raise_for_status(self) -> None:
+        pass
+
+    def json(self) -> dict:
+        return self.data
+
+
+class _UniProt:
+    """Answers like UniProt: P04637 is active, O97193 deleted, Q9BJX6 merged into Q8I295."""
+
+    def get(self, url, params=None, headers=None, timeout=None):
+        if url.endswith("/accessions"):  # the batch call returns active entries only
+            asked = params["accessions"].split(",")
+            return _Response({"results": [{"primaryAccession": a} for a in asked if a == "P04637"]})
+        return _Response({"O97193": {"entryType": "Inactive", "inactiveReason": {"inactiveReasonType": "DELETED"}},
+                          "Q9BJX6": {"primaryAccession": "Q8I295"}}[url.rsplit("/", 1)[1]])
+
+
+def test_uniprot_status_lists_deleted_and_merged_accessions(tmp_path):
+    from disprot_curation.snapshot import uniprot_status
+
+    snap = _snapshot(tmp_path, [_entry("DP1", "P04637", 1), _entry("DP2", "O97193", 1), _entry("DP3", "Q9BJX6-1", 1)])
+    n, rows = uniprot_status.check(snap, _UniProt())
+    assert n == 3
+    assert [(r["disprot_id"], r["uniprot_status"], r["now_under"], r["regions"]) for r in rows] == [
+        ("DP2", "DELETED", "", 1), ("DP3", "MERGED", "Q8I295", 1)]

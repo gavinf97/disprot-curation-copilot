@@ -16,6 +16,7 @@ COMMANDS: dict[str, tuple[str, str]] = {
     "snapshot-public": ("disprot_curation.snapshot.public_api", "Download a public DisProt release (disprot.org API)"),
     "snapshot-build": ("disprot_curation.snapshot.build", "Build a local read-only SQLite snapshot from downloaded files"),
     "snapshot-export": ("disprot_curation.snapshot.export_moros", "Maintainers only: read-only export of curator data (dry run unless --run)"),
+    "uniprot-status": ("disprot_curation.snapshot.uniprot_status", "List public DisProt entries whose UniProt accession is no longer active"),
     "ontologies": ("disprot_curation.ontology", "Download the IDPO, ECO and GO ontology files"),
     # Intake and triage
     "intake-distriage": ("disprot_curation.intake.distriage", "Add DisTriage weekly lists to the local paper queue"),

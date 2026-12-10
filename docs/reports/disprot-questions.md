@@ -36,6 +36,18 @@ infrastructure are shared with the team directly, not here.*
    motif at 14-17 became 13-18). Is there a preferred way to widen: one residue on each side, or
    only up to 5?
 5. **Reviews and papers that re-analyse published data.** Curatable or not?
+6. **Complexes.** In a structure of a complex, which chains are annotated: only the protein the
+   paper is about, or every chain with a long unmodelled stretch? On the development split the
+   agent annotated every chain, and DisProt had annotated one protein per paper (for example
+   EZH1, not the other PRC2 subunits).
+7. **Evidence from other papers.** May a function be annotated on a region whose disorder is only
+   predicted, or shown in another paper (a barley NAC transcription factor, PMID 27436280)? May
+   a disorder-to-order transition be annotated from a bound-state structure when the unbound
+   state is described elsewhere (R-spondin-1, PMID 24349440)?
+8. **Strains.** When the paper's strain differs from the DisProt entry's (Ross River virus nsP4:
+   the paper names strain T48, the entry is strain NB5092), which accession should be used?
+
+The development-split report, [curation-dev.md](curation-dev.md), gives the cases in full.
 
 ## 3. Vocabulary
 
@@ -65,6 +77,16 @@ to check.
 
 The duplicated region ids matter for anyone joining on `region_id`: this project keys regions
 by entry and position instead.
+
+**Accessions UniProt no longer has.** 48 non-obsolete public entries, with 145 regions, are filed
+under a UniProt accession that UniProt has since deleted (47) or demerged (1). An example is the
+Leishmania fructose-1,6-bisphosphatase entry DP03801 (O97193). 32 more such entries are already
+obsolete in DisProt (21 deleted, 9 merged, 2 demerged). The list is in
+[uniprot-inactive-accessions.csv](uniprot-inactive-accessions.csv), and
+`disprot-curation uniprot-status` repeats the check (UniProt, 10 December 2026). Deleted
+sequences stay in UniParc, so each entry can be checked for a current accession with the same
+sequence. Until then, an annotation made under a current accession does not match the entry (this
+cost the agent one paper on the development split).
 
 ## 5. Public API and downloads
 
