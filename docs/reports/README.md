@@ -1,0 +1,13 @@
+# Reports
+
+| Report | What it answers |
+|---|---|
+| [literature-access.md](literature-access.md) | How many of DisProt's papers the agent can read, and the routes for the rest |
+| [disprot-questions.md](disprot-questions.md) | Questions and suggested fixes for the DisProt team |
+| [distriage-crossref.md](distriage-crossref.md) | DisTriage's weekly lists compared with the public DisProt release |
+| [triage-benchmark.md](triage-benchmark.md) | DisTriage alone vs DisTriage plus a cheap-model second triage layer |
+| [coordinate-validation.md](coordinate-validation.md) | How often SIFTS reproduces DisProt's missing-residue regions |
+| [harness-trials.md](harness-trials.md) | First runs of the curation skill, unattended, on DeepSeek and GLM |
+
+All figures come from public data (the public DisProt release, Europe PMC, UniProt, PDBe,
+DisTriage's public files). The way each benchmark is run is in [../benchmarking.md](../benchmarking.md).
