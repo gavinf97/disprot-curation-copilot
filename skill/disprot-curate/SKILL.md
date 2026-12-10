@@ -128,12 +128,18 @@ the residue numbers from the text. Run
 
     <skill>/scripts/run pdb_missing --pdb <PDB id> --acc <ACC> [--chain C]
 
-Annotate an unobserved segment only if it has at least 10 residues (`short: false`) and the
-paper reports the structure (its own deposition) and says something about that part (missing
-density, disorder, flexibility). Put `pdb_missing_residues: {"pdb_id", "chain"}`, `as_stated` with
-the segment and `frame: "uniprot"`, and `mapped` with the same numbers, `method: "SIFTS"` and
-`status: "ok"`. If `chains_agree` is false, use the chain the paper describes and name it. If the
-status is `not_mapped`, the entry is not this protein in SIFTS: leave the region out and say so in
+Use only the structures the paper itself reports (its own depositions; the PDB ids are usually
+in Methods, a data-availability note or Table 1), not structures it cites. Annotate every
+unobserved segment of at least 10 residues (`short: false`), whether or not the authors discuss
+it: DisProt curators annotate almost all of them. For the statement, prefer the paper's sentence
+that names the missing or disordered residues (for example "missing regions: 107-114, 230-241")
+or describes what the model contains; if there is none, quote the sentence that reports the
+structure and say in `note` that the authors do not discuss the segment. Put
+`pdb_missing_residues: {"pdb_id", "chain"}`, `as_stated` with the segment and `frame: "uniprot"`,
+and `mapped` with the same numbers, `method: "SIFTS"` and `status: "ok"`. If several of the
+paper's entries show the same segment, make one annotation and list every entry in `cross_refs`.
+If `chains_agree` is false, use the chain the paper describes and name it. If the status is
+`not_mapped`, the entry is not this protein in SIFTS: leave the region out and say so in
 `notes`. Never lengthen a short segment.
 
 ### 6. Statements

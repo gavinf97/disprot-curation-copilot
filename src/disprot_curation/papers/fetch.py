@@ -109,25 +109,22 @@ def _local(tag) -> str:
 
 
 def _text(el: ET.Element, skip: set[str] = FLOATS) -> str:
-    """All text under an element, without floats (figures, tables), with spaces normalised."""
+    """All text under an element, without floats (figures, tables), with spaces normalised.
+
+    A child's tail is the parent's text that follows it, so it is kept even when the child
+    itself (a figure, a table) is skipped."""
     parts: list[str] = []
 
     def visit(node: ET.Element) -> None:
-        if _local(node.tag) in skip:
-            if node.tail:
-                parts.append(node.tail)
-            return
         if node.text:
             parts.append(node.text)
         for child in node:
-            visit(child)
-            if child.tail and _local(child.tag) not in skip:
+            if _local(child.tag) not in skip:
+                visit(child)
+            if child.tail:
                 parts.append(child.tail)
 
-    if el.text:
-        parts.append(el.text)
-    for child in el:
-        visit(child)
+    visit(el)
     return " ".join("".join(parts).split())
 
 

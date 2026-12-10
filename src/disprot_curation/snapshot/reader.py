@@ -58,16 +58,29 @@ class Snapshot:
         return str(self.meta().get("kind", "unknown"))
 
     # ── proteins and regions ──────────────────────────────────────────────────────────────────
+    @staticmethod
+    def acc_variants(acc: str) -> list[str]:
+        """'P12345' and 'P12345-1' (the canonical isoform) name the same sequence; DisProt's
+        curator collection often uses the suffix, the public release mostly does not. Other
+        isoforms ('P12345-2') are matched only exactly."""
+        acc = acc.strip()
+        base, _, isoform = acc.partition("-")
+        return [base, f"{base}-1"] if isoform in ("", "1") else [acc]
+
     def protein(self, acc_or_id: str) -> dict | None:
+        accs = self.acc_variants(acc_or_id)
         row = self.conn.execute(
-            "SELECT * FROM proteins WHERE acc = ? OR disprot_id = ? ORDER BY obsolete LIMIT 1",
-            (acc_or_id, acc_or_id),
+            f"SELECT * FROM proteins WHERE acc IN ({','.join('?' * len(accs))}) OR disprot_id = ? "
+            "ORDER BY obsolete LIMIT 1",
+            (*accs, acc_or_id.strip()),
         ).fetchone()
         return dict(row) if row else None
 
     def regions_for_acc(self, acc: str, include_obsolete: bool = False) -> list[dict]:
-        sql = 'SELECT * FROM regions WHERE acc = ?' + ("" if include_obsolete else " AND obsolete = 0")
-        return [_region(r) for r in self.conn.execute(sql + ' ORDER BY start, "end"', (acc,))]
+        accs = self.acc_variants(acc)
+        sql = f"SELECT * FROM regions WHERE acc IN ({','.join('?' * len(accs))})"
+        sql += "" if include_obsolete else " AND obsolete = 0"
+        return [_region(r) for r in self.conn.execute(sql + ' ORDER BY start, "end"', accs)]
 
     def regions_for_reference(self, source: str, ref_id: str, include_obsolete: bool = False) -> list[dict]:
         sql = "SELECT * FROM regions WHERE reference_source = ? AND reference_id = ?"

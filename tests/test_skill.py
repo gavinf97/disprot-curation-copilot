@@ -26,7 +26,7 @@ JATS = """<?xml version="1.0"?>
   <sec sec-type="intro"><title>Introduction</title><p>ProtX is a kinase [<xref>1</xref>].</p></sec>
   <sec><title>Results</title>
     <sec><title>NMR shows a flexible tail</title>
-      <p>Residues 1-40 gave sharp peaks with low dispersion, typical of a disordered segment.</p>
+      <p>Residues 1-40 gave sharp peaks (<xref ref-type="fig">Figure 1</xref>) with low dispersion, typical of a disordered segment.</p>
       <fig id="f1"><label>Figure 1</label><caption><p>HSQC spectrum of ProtX(1-40).</p></caption></fig>
     </sec>
   </sec>
@@ -48,12 +48,15 @@ def test_jats_sections_figures_and_skips():
     assert "We thank our funders" not in text
     assert "must not appear" not in text
     assert "HSQC spectrum" not in next(c["text"] for c in chunks if c["type"] == "Results")
+    # Text after an inline element (a citation) belongs to the paragraph and must be kept.
+    assert "ProtX is a kinase [ 1 ]." in text or "ProtX is a kinase [1]." in text
+    assert "typical of a disordered segment" in text
 
 
 def test_quotes_found_with_section_and_tolerant_spacing():
     text = jats_to_text(JATS)
     q = Quotes(text)
-    hit = q.find("Residues 1-40 gave sharp peaks with low   dispersion,\ntypical of a disordered segment.")
+    hit = q.find("Residues 1-40 gave sharp peaks (Figure 1) with low   dispersion,\ntypical of a disordered segment.")
     assert hit["found"] and hit["type"] == "Results"
     assert q.find("residues 1–40 of ProtX are intrinsically disordered")["type"] == "Abstract"
     miss = q.find("Residues 1-40 gave broad peaks typical of a folded domain.")
@@ -93,7 +96,7 @@ def _output(**changes):
         "acc": "P00001", "as_stated": {"start": 1, "end": 40, "frame": "uniprot", "text": "residues 1-40"},
         "term_id": "IDPO:0000002", "term_name": "disorder", "term_namespace": "Structural state", "term_ontology": "IDPO",
         "ec_id": "ECO:0006165", "ec_name": "NMR", "confidence": "high",
-        "statement": [{"type": "Results", "text": "Residues 1-40 gave sharp peaks with low dispersion, typical of a disordered segment."}],
+        "statement": [{"type": "Results", "text": "Residues 1-40 gave sharp peaks (Figure 1) with low dispersion, typical of a disordered segment."}],
     }
     annotation.update(changes)
     return {"pmid": "123", "verdict": "curatable", "verdict_reason": "NMR", "text_source": "europepmc_xml",

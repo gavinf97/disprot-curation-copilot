@@ -154,7 +154,7 @@ def run_paper(pmid: str, run_id: str, provider: str, model: str, claude: str, cl
     meta = {"pmid": pmid, "run_id": run_id, "provider": provider, "model": model,
             "mode": "closed_book" if closed_book else "normal", "started_at": started.isoformat(timespec="seconds")}
 
-    paper = prepare(pmid, work)
+    paper = prepare(pmid, work, force=force)
     if closed_book:
         (work / "main.txt").unlink(missing_ok=True)
     elif provider != "claude" and not paper.get("third_party_models_allowed"):
