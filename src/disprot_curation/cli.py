@@ -39,6 +39,7 @@ COMMANDS: dict[str, tuple[str, str]] = {
     # Benchmarks and reports
     "bench-gold": ("disprot_curation.bench.splits", "Build the frozen curation benchmark splits from public data"),
     "bench-report": ("disprot_curation.bench.report", "Score curation runs against a frozen split"),
+    "bench-repeat": ("disprot_curation.bench.repeat", "Compare two runs of one set-up: run-to-run variation, and drafts both runs made"),
     "bench-adjudicate": ("disprot_curation.bench.adjudicate", "Export or import curator judgements on unmatched predictions"),
     "report-licensing": ("disprot_curation.reports.licensing", "Literature access and licensing of the papers behind DisProt"),
 }

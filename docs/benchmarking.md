@@ -144,6 +144,14 @@ on the negatives. Everything else is descriptive.
   2 / (resamples + 1).
 - Strata and subsets are shown with intervals; cells under 10 papers (SAXS, ≥2025) are not
   interpreted.
+- Two runs of one set-up differ. On the development split two identical DeepSeek V4 Flash runs
+  agreed to within 0.01 on every headline measure, but the drafts of 14 of 37 papers differed,
+  and the paired 95% interval of the difference in region recall or F1 reached about ±0.035
+  ([curation-dev.md](reports/curation-dev.md)). A smaller difference between two single runs on
+  dev is not evidence of a change; a change expected to be small is run twice.
+  `python -m disprot_curation.bench.repeat` measures this for any two runs: on the papers both
+  finished, the paired differences, what changed in the drafts, and how often regions drawn by
+  both runs or by one run only match DisProt.
 
 ### What counts as a regression
 

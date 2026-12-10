@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 
 from disprot_curation import ontology
-from disprot_curation.bench import adjudicate, distriage, europepmc, gold, metrics, report, runs, splits, terms
+from disprot_curation.bench import adjudicate, distriage, europepmc, gold, metrics, repeat, report, runs, splits, terms
 from disprot_curation.bench.match import base_accession, make_region, match_regions, span_jaccard
 
 FIXTURES = Path(__file__).parent / "fixtures" / "bench"
@@ -530,6 +530,35 @@ def test_report_with_negatives(tmp_path):
     assert e["positives"]["headline"]["verdict_accuracy"] == 1.0
     assert e["negatives"]["headline"]["verdict_accuracy"] == 0.0   # a draft survived on a negative paper
     assert e["overall"]["headline"]["region_precision"] == pytest.approx(2 / 3)
+
+
+def test_repeat_compares_two_runs_of_one_set_up(tmp_path):
+    split_dir, root = _split_dir(tmp_path), tmp_path / "runs"
+    # Paper 100: both runs draw DisProt's 1-100 (B ends at 98); A also draws 200-260, which B does not.
+    # Paper 200: B failed, so it is left out of both runs.
+    _write_run(root, "A", {"100": [_draft("100", 1, "P1", 1, 100), _draft("100", 2, "P1", 200, 260)],
+                           "200": [_draft("200", 1, "P2", 1, 50)]})
+    _write_run(root, "B", {"100": [_draft("100", 1, "P1", 1, 98)], "200": []})
+    failed = root / "B" / "200" / "run.json"
+    failed.write_text(json.dumps({**json.loads(failed.read_text()), "exit_status": "no_output"}))
+    result = report.run_report("test", ["A", "B"], root=root, split_dir=split_dir, vocab=fake_vocab(), n_boot=50,
+                               decisions_dir=tmp_path / "bench")
+    out = repeat.compare(result, "A", "B", root=root, n_boot=200)
+    assert out["papers_both_finished"] == 1
+    assert out["measures"]["region_recall"]["diff"] == 0.0           # both found the one DisProt region
+    c = out["changes"]
+    assert (c["drafts_differ"], c["region_count_differs"], c["found_set_differs"], c["verdict_differs"]) == (1, 1, 0, 0)
+    assert (c["found_by_both"], c["found_by_both_same_details"], c["found_by_both_other_details"]) == (1, 0, 1)
+    g = out["agreement"]
+    # A's 1-100 and B's 1-98 agree and both match DisProt; A's 200-260 is A's alone and matches nothing.
+    assert g["both_runs"] == {"regions": 2, "match_disprot": 2, "share": 1.0}
+    assert (g["one_run"]["regions"], g["one_run"]["share"], g["one_run"]["papers"], g["difference"]) == (1, 0.0, 1, 1.0)
+    assert "1 of 2 papers finished by both" in repeat.markdown(out)
+    none_left = repeat.compare(result, "A", "B", root=root, n_boot=50, leave_out={"100"})
+    assert none_left["papers_both_finished"] == 0 and none_left["agreement"]["difference"] is None
+    assert "left out: 100" in repeat.markdown(none_left)
+    with pytest.raises(KeyError, match="no run 'Z'"):
+        repeat.compare(result, "A", "Z", root=root)
 
 
 def test_report_refuses_unknown_split_names(tmp_path):

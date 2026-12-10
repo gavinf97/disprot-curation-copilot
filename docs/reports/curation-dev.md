@@ -2,8 +2,9 @@
 
 10 December 2026. The curation skill ran unattended on the 40 papers of the development split
 with DeepSeek V4 Flash, beside a closed-book baseline. It then ran a second time with two fixes
-that came out of the first run's errors. The development split is the one the skill may be tuned
-on; the 150-paper test split has not been run. How the splits were built and scored is in
+that came out of the first run's errors, and a third time, unchanged, to measure how much two runs
+of the same set-up differ. The development split is the one the skill may be tuned on; the
+150-paper test split has not been run. How the splits were built and scored is in
 [benchmarking.md](../benchmarking.md).
 
 ## Set-up
@@ -14,9 +15,9 @@ on; the 150-paper test split has not been run. How the splits were built and sco
   least 0.5, in the same protein and DisProt group (structural state, transition, function).
 - **Agent**: DeepSeek V4 Flash in the same harness as the [trials](harness-trials.md): headless,
   one folder per paper, no web access, never shown DisProt's annotations. Each run used one skill
-  version for all its papers: `ac631bd5` in the first run, `a5fbb8c6` in the second. Five papers
-  of the first run had first run on the version before; they were run again so that the whole
-  run uses one version, and their first outputs are kept aside.
+  version for all its papers: `ac631bd5` in the first run, `a5fbb8c6` in the second and third.
+  Five papers of the first run had first run on the version before; they were run again so that
+  the whole run uses one version, and their first outputs are kept aside.
 - **The two fixes** in the second run: when Europe PMC fails to serve a paper's full text, NCBI
   PMC's copy of the same article is used; and `paper.json` lists the PDB entries that PDBe links
   to the paper, so the agent can find missing residues even when the text never names the
@@ -25,11 +26,15 @@ on; the 150-paper test split has not been run. How the splits were built and sco
   no paper and no tools, to measure what it reproduces from memory.
 - **Failures**: Europe PMC returns HTTP 500 for the full text of two papers (23263184 and
   25232683). In the first run and the closed-book run they count as failures, as every
-  unfinished paper does. The second run read NCBI PMC's copy and finished all 40.
+  unfinished paper does. The second run read NCBI PMC's copy and finished all 40. The closed-book
+  run lost them only because the runner fetched the full text before setting it aside; it now
+  fetches only the citation (the closed-book run has not been repeated). The third run lost
+  three papers when the DeepSeek account ran out of credit (below).
 
 ## Results
 
-All three runs use DeepSeek V4 Flash. 95% bootstrap intervals over papers in brackets.
+All runs use DeepSeek V4 Flash. The third run, a repeat of the second, is compared with it in
+its own section below. 95% bootstrap intervals over papers in brackets.
 
 | | First run | Second run (two fixes) | Closed book |
 |---|---:|---:|---:|
@@ -56,8 +61,8 @@ All three runs use DeepSeek V4 Flash. 95% bootstrap intervals over papers in bra
   0.34 (7).
 - **Cost and time**: $1.45 for the 38 papers of the first run and $1.67 for the 40 of the second.
   Nearly all ran in DeepSeek's peak hours at double price; at the off-peak price the runs would
-  cost about $0.74 and $0.83, two cents a paper. A paper took about 2 minutes and 31 to 34 turns
-  on average.
+  cost about $0.74 and $0.83, two cents a paper. The third run, off-peak, cost $0.69 for 37
+  papers and one cut short. A paper took about 2 minutes and 31 to 34 turns on average.
 
 ## What the two fixes changed
 
@@ -85,10 +90,54 @@ and 2 end one and two residues early:
 
 **Two runs of the same model differ.** In the other 35 papers neither fix applied: the text was
 identical in both runs, and the one paper among them with PDB entries its text does not name
-gave the same result. Still, 12 of the 35 gave different drafts, which gained 5 matched regions
-and lost 3. A difference of a few regions between two runs is therefore within the noise, and
-the paired intervals above include it. A third run of the second run's set-up, unchanged, is
-under way to measure that noise directly.
+gave the same result. Still, 17 of the 35 gave different drafts: 7 DisProt regions were found
+only by the second run, and 5 only by the first. A difference of a few regions between two runs
+is therefore within the noise, and the paired intervals above include it. A third run,
+unchanged, measured that noise directly (next section): the fixes' gain in recall is about
+twice the largest difference that two runs of one set-up are likely to show.
+
+## How much two runs of the same set-up differ
+
+The third run repeated the second exactly: the same skill version, model, papers and text. It
+ran off-peak and finished 37 papers. The other three stopped when the DeepSeek account ran out
+of credit (HTTP 402, *Insufficient Balance*), one after 39 turns and two at their first request.
+By the protocol they count as failures, which gives the third run a region recall of 0.46
+(0.32-0.62) and a region F1 of 0.51 (0.40-0.64). They will be run once the account is topped
+up.
+
+To measure the model rather than the account, the comparison below leaves those three papers
+out of both runs. On the other 37:
+
+| Measure | Second run | Third run | Difference, paired (95% interval) |
+|---|---:|---:|---:|
+| Verdict correct | 0.86 | 0.86 | 0.000 |
+| Protein F1 | 0.82 | 0.82 | -0.004 (-0.079 to +0.071) |
+| Residue F1 | 0.72 | 0.72 | -0.004 (-0.030 to +0.016) |
+| Region precision | 0.58 | 0.59 | -0.005 (-0.057 to +0.043) |
+| Region recall | 0.54 | 0.54 | 0.000 (-0.034 to +0.030) |
+| Region F1 | 0.56 | 0.56 | -0.002 (-0.037 to +0.031) |
+| Function region F1 | 0.32 | 0.32 | -0.009 (-0.190 to +0.187) |
+
+- **The totals agree; the drafts do not.** Each run found 67 of the 124 DisProt regions of
+  these papers, 64 of them the same. Yet the drafts of 14 of the 37 papers differ in at least
+  one region's protein, boundaries, term or evidence, as 17 of the 35 papers with unchanged text
+  did between the first and second runs. The number of regions changed in 11 papers, by one or
+  two, and the DisProt regions found in 5 (3 found only by the second run, 3 only by the third).
+  Of the 64 regions both runs found, 8 differ in a boundary, the term or the evidence. No
+  verdict changed.
+- **What it means for comparisons.** Between two single runs of the same set-up, the paired 95%
+  interval of the difference in region recall or F1 reaches about ±0.035. A smaller difference
+  between two set-ups on this split could be chance. The fixes' +0.075 is about twice that, and
+  its own interval excludes zero. A change to the skill expected to have a small effect needs
+  repeated runs, or the larger test split.
+- **A cheap confidence signal.** Regions that both runs drew match DisProt far more often than
+  regions only one run drew: 127 of 198 (0.64) against 7 of 31 (0.23). The difference, 0.42,
+  has a 95% interval of 0.18 to 0.62 over papers (the 31 come from 13 papers). Between the
+  first and second runs, on the 35 papers with unchanged text, the gap points the same way but
+  is less certain: 0.60 against 0.31, a difference of 0.30 (-0.01 to 0.54). Running each paper
+  twice, two cents more with Flash off-peak, and marking the regions only one run drew would
+  point a curator to the drafts that most need checking. Pooling the two runs would add little:
+  recall 0.56 against 0.54.
 
 ## Where it goes wrong
 
@@ -196,9 +245,13 @@ The causes, largest first, with the second run's figures where they differ:
 
 ## Next
 
+- Top up the DeepSeek account and run the third run's command again: only its three unfinished
+  papers will run.
 - Settle the questions above with Victoria and change the skill: which chains of a complex to
   annotate, when to add function regions, and a *protein not resolved* verdict. Then run the
-  development split again, paired with the second run.
+  development split again, paired with the second run, twice if the expected change is small.
+- Try the confidence signal: run each paper twice, and mark in the review app the regions only
+  one run drew. Check on the test split that the gap in precision holds.
 - Only then run the test split (150 papers), the negatives (30) and the 2025+ papers (55), with
   Opus beside the cheap models.
 
@@ -210,10 +263,29 @@ The causes, largest first, with the second run's figures where they differ:
         --closed-book --pmids-file benchmarks/splits/curation_dev.csv --confirm
     disprot-curation agent-run --run-id dev-deepseek-flash-2 --provider deepseek --model deepseek-v4-flash \
         --pmids-file benchmarks/splits/curation_dev.csv --confirm
+    disprot-curation agent-run --run-id dev-deepseek-flash-3 --provider deepseek --model deepseek-v4-flash \
+        --pmids-file benchmarks/splits/curation_dev.csv --confirm
     python -m disprot_curation.bench.report --split dev --runs dev-deepseek-flash-1 dev-deepseek-flash-closed
     python -m disprot_curation.bench.report --split dev --runs dev-deepseek-flash-1 dev-deepseek-flash-2
+    python -m disprot_curation.bench.report --split dev --runs dev-deepseek-flash-2 dev-deepseek-flash-3
 
-A run stops once it has cost $2 unless `--max-usd` says otherwise; at DeepSeek's peak price the
-40 papers cost about $1.70. Scored results:
+The third run went as two processes of 20 papers each, which gives the same result: every paper
+runs on its own. A run stops once it has cost $2 unless `--max-usd` says otherwise; at
+DeepSeek's peak price the 40 papers cost about $1.70. It also stops when the provider refuses
+the account (no credit, key refused, rate limit), and the same command run again does only the
+unfinished papers. Scored results:
 [first run and closed book](../../benchmarks/results/curation_dev_dev-deepseek-flash-1__dev-deepseek-flash-closed.json),
-[first and second run](../../benchmarks/results/curation_dev_dev-deepseek-flash-1__dev-deepseek-flash-2.json).
+[first and second run](../../benchmarks/results/curation_dev_dev-deepseek-flash-1__dev-deepseek-flash-2.json),
+[second and third run](../../benchmarks/results/curation_dev_dev-deepseek-flash-2__dev-deepseek-flash-3.json).
+The comparison on the 37 papers both of the last two runs finished, and the agreement signal,
+come from those per-paper scores and the runs' drafts:
+
+    python -m disprot_curation.bench.repeat \
+        benchmarks/results/curation_dev_dev-deepseek-flash-2__dev-deepseek-flash-3.json \
+        dev-deepseek-flash-2 dev-deepseek-flash-3
+    python -m disprot_curation.bench.repeat \
+        benchmarks/results/curation_dev_dev-deepseek-flash-1__dev-deepseek-flash-2.json \
+        dev-deepseek-flash-1 dev-deepseek-flash-2 --leave-out 23263184 25232683 31522117 34731008 33568731
+
+The second command leaves out the five papers the fixes changed, which gives the figures for the
+35 papers with unchanged text.
