@@ -18,7 +18,8 @@ additions and fixes, each backed by a quote from the paper. It never changes the
 DisTriage weekly list (SIBiLS) ─▶ intake ─▶ LLM triage (abstract only, DeepSeek or GLM)
                                             + structure signal (PDBe and SIFTS, in code)
                                                   │
-                         paper text: Europe PMC open-access XML, or a PDF the curator adds
+                         paper text: Europe PMC open-access XML (NCBI PMC's copy if Europe
+                         PMC fails), or a PDF the curator adds
                                                   │
                                                   ▼
                          curation agent (Claude Code skill, curator's own login)
@@ -60,6 +61,7 @@ Then:
 | Draft annotations for a list of papers, unattended | `disprot-curation agent-run --help` |
 | Open the review app | `disprot-curation review` (or `docker compose up --build`), then <http://127.0.0.1:8765> |
 | Export approved annotations | `disprot-curation export` |
+| Find public regions left in a paper's numbering | `disprot-curation statement-residues` |
 
 `disprot-curation --help` lists every command.
 
@@ -76,7 +78,8 @@ Then:
 - [skill/disprot-curate/SKILL.md](skill/disprot-curate/SKILL.md): what the curation agent does,
   step by step
 - [docs/reports/](docs/reports/README.md): literature access and licensing, questions for the
-  DisProt team, the triage benchmark and the first curation trials
+  DisProt team, the triage benchmark, the curation trials and development-split runs, and checks
+  of the public release
 - [AGENTS.md](AGENTS.md): rules for anyone (person or AI agent) changing this repository
 
 ## Licence

@@ -68,6 +68,7 @@ NEVER_EXPORT = frozenset({"users", "user", "api_keys", "depositions", "users_201
 # settings (see docker-compose.yml) rather than in Python.
 PUBLIC_HOSTS = (
     "www.ebi.ac.uk",  # Europe PMC REST, PDBe, SIFTS
+    "eutils.ncbi.nlm.nih.gov",  # NCBI PMC's copy of an open-access article, only when Europe PMC fails
     "rest.uniprot.org",
     "disprot.org",  # public read API only (GET)
     "triage.sibils.org",  # DisTriage weekly lists (GET)
