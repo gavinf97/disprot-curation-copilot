@@ -28,17 +28,21 @@ then used to fix the skill, so they are kept out of every benchmark split
   against the frozen gold of these three papers (9 regions). A predicted region matches a DisProt
   region when they overlap with Jaccard at least 0.5, in the same protein and DisProt group.
 
-## Two rounds
+## Three rounds
 
 **Round 1** (9-10 Dec) ran on paper text with a bug: the Europe PMC XML converter dropped the
 text after the first inline link in each paragraph, such as a figure or citation link. The
 agents therefore saw about a third of each paper (Kif7: 7k of 21k characters). In addition, the
 skill then told the agent to annotate a missing segment only if the authors discussed it.
 
-**Round 2** (10 Dec) used the corrected text and the current skill. The skill now says to
+**Round 2** (10 Dec) used the corrected text and a revised skill. The skill now says to
 annotate every unobserved segment of 10 or more residues in the paper's own structures, which is
 what DisProt curators do: they annotate 91% of such segments
 ([coordinate-validation.md](coordinate-validation.md)).
+
+**Round 3** (10 Dec, DeepSeek V4 Flash only) added the multi-entry step described below: the
+missing-residue script takes all of a paper's PDB entries at once and merges the segments that
+overlap.
 
 ## Results
 
@@ -50,16 +54,20 @@ what DisProt curators do: they annotate 91% of such segments
 | Round 2 | DeepSeek V4 Flash | 3/3 | 14 | 27/27 | 0.64 | 1.00 | 0.78 | 0.99 | $0.050 | 1.3 |
 | Round 2 | DeepSeek V4 Pro | 3/3 | 11 | 20/20 | 0.82 | 1.00 | 0.90 | 1.00 | $0.206 | 1.9 |
 | Round 2† | GLM 5.3 Flash | 3/3 | 13 | 26/26 | 0.69 | 1.00 | 0.82 | 0.99 | $0.139 | 7.8 |
+| Round 3 | DeepSeek V4 Flash | 3/3 | 13 | 29/29 | 0.69 | 1.00 | 0.82 | 1.00 | $0.101‡ | 1.7 |
 
 \* GLM's round 1 overlapped the change of skill: all three papers had the truncated text, and the
 third (Kif7) already used the new missing-residue rule, so it found both segments.
 
 † GLM's round 2 ran just after DeepSeek's, with one more instruction in the skill: the list of
-commands a headless run allows. It saves wasted turns and does not change what is annotated. No
-round had the multi-entry step described below.
+commands a headless run allows. It saves wasted turns and does not change what is annotated.
+Rounds 1 and 2 did not have the multi-entry step.
+
+‡ Round 3 ran in DeepSeek's peak hours, at double the price; at the off-peak rate it would have
+cost about $0.050.
 
 Costs are computed from the tokens at each provider's list price, at the off-peak rate for
-DeepSeek. Claude Code's own cost figure assumes Anthropic's prices; it is kept in each `run.json`
+DeepSeek except where marked ‡. Claude Code's own cost figure assumes Anthropic's prices; it is kept in each `run.json`
 but not used. No draft was blocked by the checks. Every residue number was confirmed by code
 (UniProt for stated ranges, SIFTS for missing residues).
 
@@ -68,10 +76,10 @@ What changed between rounds:
 - **Recall went from 0.89 to 1.00 for both DeepSeek models.** Both Kif7 segments are now found.
   In round 1 only 260-273 was annotated (DisProt: 261-273); 230-241 was skipped because the old
   skill required the authors to discuss it.
-- **The extras are mostly real evidence that DisProt lacks.** Both models, in both rounds,
-  proposed analytical ultracentrifugation for E7 1-40, and in round 2 dynamic light scattering for
-  perilipin-1 406-517, each with quotes found word for word in the paper. A curator should judge
-  them: the benchmark counts them as wrong until adjudicated.
+- **The extras are mostly real evidence that DisProt lacks.** Analytical ultracentrifugation for
+  E7 1-40 was proposed in every round, and dynamic light scattering for perilipin-1 406-517 from
+  round 2 on, each with quotes found word for word in the paper. A curator should judge them:
+  the benchmark counts them as wrong until adjudicated.
 - **In round 2, Flash and GLM made duplicates.** Both annotated the Kif7 segments once for each of
   the paper's two PDB entries (4A14 and 2XT3, whose boundaries differ by up to three residues) instead of
   once, although the skill already said to make one annotation when entries show the same
@@ -85,9 +93,16 @@ What changed between rounds:
   residues missing in every entry when there are at least 10 of them; otherwise the skill uses
   the segment of the entry the paper describes. For Kif7 this gives what DisProt has: 261-273
   citing both entries (13 residues missing in both), and 230-241 citing 4A14 only (the two
-  entries share just 9 missing residues there). This step has not yet been run with a model.
-- In round 2, region boundaries were exact for every matched region except one: Pro gave 260-273
-  for DisProt's 261-273. GLM's nine matched regions were all exact.
+  entries share just 9 missing residues there). In round 3 Flash used it and gave exactly these
+  two regions, with the same cross-references, and explained in its notes why 261-273 starts one
+  residue after the paper's Leu260.
+- **Round 3's other extras need a curator's view.** Beside the AUC and DLS evidence above (the
+  DLS one, like GLM's, as a random coil state), Flash proposed two disorder-to-order transitions for E7 (17-38 by NMR, 16-40 by far-UV CD), induced
+  by low pH in trifluoroethanol. Its own notes say the helix is only about 20% populated. Whether
+  DisProt annotates such transitions is a curation rule to settle, not something the model can
+  decide.
+- From round 2 on, region boundaries were exact for every matched region except one: in round 2
+  Pro gave 260-273 for DisProt's 261-273.
 - **GLM is slow.** It took 7.8 minutes a paper against 1.3 to 1.9 for DeepSeek, and cost more
   than Flash for the same recall.
 
@@ -126,9 +141,9 @@ database address was in the agent's environment.
         --pmid 24086265 --pmid 40109298 --pmid 22281744
     python -m disprot_curation.bench.report --split dev --split-dir benchmarks/trials \
         --runs trial-deepseek-flash trial-deepseek-pro trial-glm-flash \
-               trial2-deepseek-flash trial2-deepseek-pro trial2-glm-flash \
+               trial2-deepseek-flash trial2-deepseek-pro trial2-glm-flash trial3-deepseek-flash \
         --out benchmarks/trials/results/curation_trials_2026-12-10.json
 
-The scored results of all six runs are in
+The scored results of all seven runs are in
 [curation_trials_2026-12-10.json](../../benchmarks/trials/results/curation_trials_2026-12-10.json).
 The run folders themselves (paper text, drafts, logs) stay local.

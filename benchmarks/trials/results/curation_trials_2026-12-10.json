@@ -1,6 +1,6 @@
 {
  "benchmark": "disprot-curation/curation",
- "created_at": "2026-12-10T00:52:05+00:00",
+ "created_at": "2026-12-10T01:09:31+00:00",
  "split": "dev",
  "split_files": {
   "dev": {
@@ -12532,6 +12532,2093 @@
      "problems": []
     }
    ]
+  },
+  "trial3-deepseek-flash": {
+   "meta": {
+    "provider": {
+     "deepseek": 3
+    },
+    "model": {
+     "deepseek-v4-flash": 3
+    },
+    "harness": {
+     "claude-code 2.1.339": 3
+    },
+    "mode": {
+     "normal": 3
+    },
+    "skill_sha256": {
+     "ac631bd514aeba4a81f3a9a58cdacd2938a6a71cc900fa7b80f8e9f25f42bf7c": 3
+    }
+   },
+   "missing_papers": [],
+   "error_papers": [],
+   "ignored_extra_papers": [],
+   "overall": {
+    "papers": 3,
+    "status": {
+     "ok": 3
+    },
+    "headline": {
+     "verdict_accuracy": 1.0,
+     "protein_precision": 1.0,
+     "protein_recall": 1.0,
+     "protein_f1": 1.0,
+     "residue_precision": 1.0,
+     "residue_recall": 1.0,
+     "residue_f1": 1.0,
+     "residue_precision_macro": 1.0,
+     "residue_recall_macro": 1.0,
+     "residue_f1_macro": 1.0,
+     "region_precision": 0.6923076923076923,
+     "region_recall": 1.0,
+     "region_f1": 0.8181818181818182,
+     "region_precision_adjudicated": 0.6923076923076923,
+     "function_precision": null,
+     "function_recall": null,
+     "function_f1": null,
+     "function_precision_ancestor": null,
+     "function_recall_ancestor": null,
+     "function_f1_ancestor": null,
+     "cost_per_paper_usd": 0.03353333333333334
+    },
+    "counts": {
+     "papers": 3,
+     "verdict_ok": 3,
+     "prot_tp": 3,
+     "prot_fp": 0,
+     "prot_fn": 0,
+     "res_tp": 177,
+     "res_fp": 0,
+     "res_fn": 0,
+     "unit_f1_sum": 3.0,
+     "unit_f1_n": 3,
+     "unit_p_sum": 3.0,
+     "unit_p_n": 3,
+     "unit_r_sum": 3.0,
+     "unit_r_n": 3,
+     "reg_tp": 9,
+     "reg_pred": 13,
+     "reg_gold": 9,
+     "reg_valid": 0,
+     "fn_tp_pred": 0,
+     "fn_pred": 0,
+     "fn_tp_gold": 0,
+     "fn_gold": 0,
+     "fna_tp_pred": 0,
+     "fna_tp_gold": 0,
+     "cost_sum": 0.1006,
+     "cost_n": 3
+    },
+    "agent_verdicts": {
+     "curatable": 3
+    },
+    "boundary": {
+     "pairs": 9,
+     "start": {
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "iqr": 0.0,
+      "within": {
+       "0": 1.0,
+       "3": 1.0,
+       "5": 1.0
+      }
+     },
+     "end": {
+      "median": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "iqr": 0.0,
+      "within": {
+       "0": 1.0,
+       "3": 1.0,
+       "5": 1.0
+      }
+     },
+     "both_within": {
+      "0": 1.0,
+      "3": 1.0,
+      "5": 1.0
+     },
+     "mean_signed": {
+      "start": 0.0,
+      "end": 0.0
+     }
+    },
+    "term_relation": {
+     "all": {
+      "n": 9,
+      "counts": {
+       "exact": 9,
+       "ancestor": 0,
+       "descendant": 0,
+       "sibling": 0,
+       "unrelated": 0
+      },
+      "shares": {
+       "exact": 1.0,
+       "ancestor": 0.0,
+       "descendant": 0.0,
+       "sibling": 0.0,
+       "unrelated": 0.0
+      }
+     },
+     "IDPO": {
+      "n": 9,
+      "counts": {
+       "exact": 9,
+       "ancestor": 0,
+       "descendant": 0,
+       "sibling": 0,
+       "unrelated": 0
+      },
+      "shares": {
+       "exact": 1.0,
+       "ancestor": 0.0,
+       "descendant": 0.0,
+       "sibling": 0.0,
+       "unrelated": 0.0
+      }
+     },
+     "GO": {
+      "n": 0,
+      "counts": {
+       "exact": 0,
+       "ancestor": 0,
+       "descendant": 0,
+       "sibling": 0,
+       "unrelated": 0
+      },
+      "shares": {
+       "exact": null,
+       "ancestor": null,
+       "descendant": null,
+       "sibling": null,
+       "unrelated": null
+      }
+     }
+    },
+    "evidence": {
+     "n": 9,
+     "counts": {
+      "exact": 9,
+      "family": 0,
+      "different": 0,
+      "missing": 0
+     },
+     "shares": {
+      "exact": 1.0,
+      "family": 0.0,
+      "different": 0.0,
+      "missing": 0.0
+     }
+    },
+    "novelty": {
+     "unmatched_share": 0.3077,
+     "n": 4,
+     "counts": {
+      "novel_protein": 0,
+      "novel_region": 2,
+      "overlapping": 2,
+      "invalid": 0
+     },
+     "shares": {
+      "novel_protein": 0.0,
+      "novel_region": 0.5,
+      "overlapping": 0.5,
+      "invalid": 0.0
+     }
+    },
+    "integrity": {
+     "drafts": 13,
+     "quotes_all_verified": 1.0,
+     "with_blocking_problems": 0.0,
+     "coordinates_ok_or_mapped": 1.0,
+     "coordinates_ambiguous_or_failed": 0.0,
+     "coordinates_unknown": 0.0
+    },
+    "cost": {
+     "papers_with_cost": 3,
+     "total_usd": 0.1006,
+     "mean_usd_per_paper": 0.0335,
+     "median_usd_per_paper": 0.0352,
+     "usd_per_correct_region": 0.0112,
+     "mean_duration_s": 102.8,
+     "median_duration_s": 113.0,
+     "mean_turns": 28.7
+    },
+    "adjudication": {
+     "unmatched": 4,
+     "valid": 0,
+     "invalid": 0,
+     "unsure": 0,
+     "undecided": 4,
+     "coverage": 0.0,
+     "precision_raw": 0.6923076923076923,
+     "precision_adjudicated": 0.6923076923076923,
+     "precision_upper_bound": 1.0
+    },
+    "ci": {
+     "verdict_accuracy": [
+      1.0,
+      1.0
+     ],
+     "protein_precision": [
+      1.0,
+      1.0
+     ],
+     "protein_recall": [
+      1.0,
+      1.0
+     ],
+     "protein_f1": [
+      1.0,
+      1.0
+     ],
+     "residue_precision": [
+      1.0,
+      1.0
+     ],
+     "residue_recall": [
+      1.0,
+      1.0
+     ],
+     "residue_f1": [
+      1.0,
+      1.0
+     ],
+     "residue_precision_macro": [
+      1.0,
+      1.0
+     ],
+     "residue_recall_macro": [
+      1.0,
+      1.0
+     ],
+     "residue_f1_macro": [
+      1.0,
+      1.0
+     ],
+     "region_precision": [
+      0.4,
+      1.0
+     ],
+     "region_recall": [
+      1.0,
+      1.0
+     ],
+     "region_f1": [
+      0.5714285714285714,
+      1.0
+     ],
+     "region_precision_adjudicated": [
+      0.4,
+      1.0
+     ],
+     "function_precision": null,
+     "function_recall": null,
+     "function_f1": null,
+     "function_precision_ancestor": null,
+     "function_recall_ancestor": null,
+     "function_f1_ancestor": null,
+     "cost_per_paper_usd": [
+      0.0251,
+      0.0403
+     ]
+    }
+   },
+   "strata": {
+    "evidence_family": {
+     "missing_residues": {
+      "papers": 1,
+      "headline": {
+       "verdict_accuracy": 1.0,
+       "protein_precision": 1.0,
+       "protein_recall": 1.0,
+       "protein_f1": 1.0,
+       "residue_precision": 1.0,
+       "residue_recall": 1.0,
+       "residue_f1": 1.0,
+       "residue_precision_macro": 1.0,
+       "residue_recall_macro": 1.0,
+       "residue_f1_macro": 1.0,
+       "region_precision": 1.0,
+       "region_recall": 1.0,
+       "region_f1": 1.0,
+       "region_precision_adjudicated": 1.0,
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": 0.0251
+      },
+      "ci": {
+       "verdict_accuracy": [
+        1.0,
+        1.0
+       ],
+       "protein_precision": [
+        1.0,
+        1.0
+       ],
+       "protein_recall": [
+        1.0,
+        1.0
+       ],
+       "protein_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision": [
+        1.0,
+        1.0
+       ],
+       "residue_recall": [
+        1.0,
+        1.0
+       ],
+       "residue_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_recall_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_f1_macro": [
+        1.0,
+        1.0
+       ],
+       "region_precision": [
+        1.0,
+        1.0
+       ],
+       "region_recall": [
+        1.0,
+        1.0
+       ],
+       "region_f1": [
+        1.0,
+        1.0
+       ],
+       "region_precision_adjudicated": [
+        1.0,
+        1.0
+       ],
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": [
+        0.0251,
+        0.0251
+       ]
+      }
+     },
+     "nmr": {
+      "papers": 1,
+      "headline": {
+       "verdict_accuracy": 1.0,
+       "protein_precision": 1.0,
+       "protein_recall": 1.0,
+       "protein_f1": 1.0,
+       "residue_precision": 1.0,
+       "residue_recall": 1.0,
+       "residue_f1": 1.0,
+       "residue_precision_macro": 1.0,
+       "residue_recall_macro": 1.0,
+       "residue_f1_macro": 1.0,
+       "region_precision": 0.4,
+       "region_recall": 1.0,
+       "region_f1": 0.5714285714285714,
+       "region_precision_adjudicated": 0.4,
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": 0.0403
+      },
+      "ci": {
+       "verdict_accuracy": [
+        1.0,
+        1.0
+       ],
+       "protein_precision": [
+        1.0,
+        1.0
+       ],
+       "protein_recall": [
+        1.0,
+        1.0
+       ],
+       "protein_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision": [
+        1.0,
+        1.0
+       ],
+       "residue_recall": [
+        1.0,
+        1.0
+       ],
+       "residue_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_recall_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_f1_macro": [
+        1.0,
+        1.0
+       ],
+       "region_precision": [
+        0.4,
+        0.4
+       ],
+       "region_recall": [
+        1.0,
+        1.0
+       ],
+       "region_f1": [
+        0.5714285714285714,
+        0.5714285714285714
+       ],
+       "region_precision_adjudicated": [
+        0.4,
+        0.4
+       ],
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": [
+        0.0403,
+        0.0403
+       ]
+      }
+     },
+     "other": {
+      "papers": 1,
+      "headline": {
+       "verdict_accuracy": 1.0,
+       "protein_precision": 1.0,
+       "protein_recall": 1.0,
+       "protein_f1": 1.0,
+       "residue_precision": 1.0,
+       "residue_recall": 1.0,
+       "residue_f1": 1.0,
+       "residue_precision_macro": 1.0,
+       "residue_recall_macro": 1.0,
+       "residue_f1_macro": 1.0,
+       "region_precision": 0.8333333333333334,
+       "region_recall": 1.0,
+       "region_f1": 0.9090909090909091,
+       "region_precision_adjudicated": 0.8333333333333334,
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": 0.0352
+      },
+      "ci": {
+       "verdict_accuracy": [
+        1.0,
+        1.0
+       ],
+       "protein_precision": [
+        1.0,
+        1.0
+       ],
+       "protein_recall": [
+        1.0,
+        1.0
+       ],
+       "protein_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision": [
+        1.0,
+        1.0
+       ],
+       "residue_recall": [
+        1.0,
+        1.0
+       ],
+       "residue_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_recall_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_f1_macro": [
+        1.0,
+        1.0
+       ],
+       "region_precision": [
+        0.8333333333333334,
+        0.8333333333333334
+       ],
+       "region_recall": [
+        1.0,
+        1.0
+       ],
+       "region_f1": [
+        0.9090909090909091,
+        0.9090909090909091
+       ],
+       "region_precision_adjudicated": [
+        0.8333333333333334,
+        0.8333333333333334
+       ],
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": [
+        0.0352,
+        0.0352
+       ]
+      }
+     }
+    },
+    "n_regions_band": {
+     "2-3": {
+      "papers": 2,
+      "headline": {
+       "verdict_accuracy": 1.0,
+       "protein_precision": 1.0,
+       "protein_recall": 1.0,
+       "protein_f1": 1.0,
+       "residue_precision": 1.0,
+       "residue_recall": 1.0,
+       "residue_f1": 1.0,
+       "residue_precision_macro": 1.0,
+       "residue_recall_macro": 1.0,
+       "residue_f1_macro": 1.0,
+       "region_precision": 0.5714285714285714,
+       "region_recall": 1.0,
+       "region_f1": 0.7272727272727273,
+       "region_precision_adjudicated": 0.5714285714285714,
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": 0.0327
+      },
+      "ci": {
+       "verdict_accuracy": [
+        1.0,
+        1.0
+       ],
+       "protein_precision": [
+        1.0,
+        1.0
+       ],
+       "protein_recall": [
+        1.0,
+        1.0
+       ],
+       "protein_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision": [
+        1.0,
+        1.0
+       ],
+       "residue_recall": [
+        1.0,
+        1.0
+       ],
+       "residue_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_recall_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_f1_macro": [
+        1.0,
+        1.0
+       ],
+       "region_precision": [
+        0.4,
+        1.0
+       ],
+       "region_recall": [
+        1.0,
+        1.0
+       ],
+       "region_f1": [
+        0.5714285714285714,
+        1.0
+       ],
+       "region_precision_adjudicated": [
+        0.4,
+        1.0
+       ],
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": [
+        0.0251,
+        0.0403
+       ]
+      }
+     },
+     "4+": {
+      "papers": 1,
+      "headline": {
+       "verdict_accuracy": 1.0,
+       "protein_precision": 1.0,
+       "protein_recall": 1.0,
+       "protein_f1": 1.0,
+       "residue_precision": 1.0,
+       "residue_recall": 1.0,
+       "residue_f1": 1.0,
+       "residue_precision_macro": 1.0,
+       "residue_recall_macro": 1.0,
+       "residue_f1_macro": 1.0,
+       "region_precision": 0.8333333333333334,
+       "region_recall": 1.0,
+       "region_f1": 0.9090909090909091,
+       "region_precision_adjudicated": 0.8333333333333334,
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": 0.0352
+      },
+      "ci": {
+       "verdict_accuracy": [
+        1.0,
+        1.0
+       ],
+       "protein_precision": [
+        1.0,
+        1.0
+       ],
+       "protein_recall": [
+        1.0,
+        1.0
+       ],
+       "protein_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision": [
+        1.0,
+        1.0
+       ],
+       "residue_recall": [
+        1.0,
+        1.0
+       ],
+       "residue_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_recall_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_f1_macro": [
+        1.0,
+        1.0
+       ],
+       "region_precision": [
+        0.8333333333333334,
+        0.8333333333333334
+       ],
+       "region_recall": [
+        1.0,
+        1.0
+       ],
+       "region_f1": [
+        0.9090909090909091,
+        0.9090909090909091
+       ],
+       "region_precision_adjudicated": [
+        0.8333333333333334,
+        0.8333333333333334
+       ],
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": [
+        0.0352,
+        0.0352
+       ]
+      }
+     }
+    },
+    "has_function": {
+     "0": {
+      "papers": 3,
+      "headline": {
+       "verdict_accuracy": 1.0,
+       "protein_precision": 1.0,
+       "protein_recall": 1.0,
+       "protein_f1": 1.0,
+       "residue_precision": 1.0,
+       "residue_recall": 1.0,
+       "residue_f1": 1.0,
+       "residue_precision_macro": 1.0,
+       "residue_recall_macro": 1.0,
+       "residue_f1_macro": 1.0,
+       "region_precision": 0.6923076923076923,
+       "region_recall": 1.0,
+       "region_f1": 0.8181818181818182,
+       "region_precision_adjudicated": 0.6923076923076923,
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": 0.03353333333333334
+      },
+      "ci": {
+       "verdict_accuracy": [
+        1.0,
+        1.0
+       ],
+       "protein_precision": [
+        1.0,
+        1.0
+       ],
+       "protein_recall": [
+        1.0,
+        1.0
+       ],
+       "protein_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision": [
+        1.0,
+        1.0
+       ],
+       "residue_recall": [
+        1.0,
+        1.0
+       ],
+       "residue_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_recall_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_f1_macro": [
+        1.0,
+        1.0
+       ],
+       "region_precision": [
+        0.4,
+        1.0
+       ],
+       "region_recall": [
+        1.0,
+        1.0
+       ],
+       "region_f1": [
+        0.5714285714285714,
+        1.0
+       ],
+       "region_precision_adjudicated": [
+        0.4,
+        1.0
+       ],
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": [
+        0.0251,
+        0.0403
+       ]
+      }
+     }
+    },
+    "year_band": {
+     "2013-2018": {
+      "papers": 1,
+      "headline": {
+       "verdict_accuracy": 1.0,
+       "protein_precision": 1.0,
+       "protein_recall": 1.0,
+       "protein_f1": 1.0,
+       "residue_precision": 1.0,
+       "residue_recall": 1.0,
+       "residue_f1": 1.0,
+       "residue_precision_macro": 1.0,
+       "residue_recall_macro": 1.0,
+       "residue_f1_macro": 1.0,
+       "region_precision": 0.4,
+       "region_recall": 1.0,
+       "region_f1": 0.5714285714285714,
+       "region_precision_adjudicated": 0.4,
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": 0.0403
+      },
+      "ci": {
+       "verdict_accuracy": [
+        1.0,
+        1.0
+       ],
+       "protein_precision": [
+        1.0,
+        1.0
+       ],
+       "protein_recall": [
+        1.0,
+        1.0
+       ],
+       "protein_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision": [
+        1.0,
+        1.0
+       ],
+       "residue_recall": [
+        1.0,
+        1.0
+       ],
+       "residue_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_recall_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_f1_macro": [
+        1.0,
+        1.0
+       ],
+       "region_precision": [
+        0.4,
+        0.4
+       ],
+       "region_recall": [
+        1.0,
+        1.0
+       ],
+       "region_f1": [
+        0.5714285714285714,
+        0.5714285714285714
+       ],
+       "region_precision_adjudicated": [
+        0.4,
+        0.4
+       ],
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": [
+        0.0403,
+        0.0403
+       ]
+      }
+     },
+     "<=2012": {
+      "papers": 1,
+      "headline": {
+       "verdict_accuracy": 1.0,
+       "protein_precision": 1.0,
+       "protein_recall": 1.0,
+       "protein_f1": 1.0,
+       "residue_precision": 1.0,
+       "residue_recall": 1.0,
+       "residue_f1": 1.0,
+       "residue_precision_macro": 1.0,
+       "residue_recall_macro": 1.0,
+       "residue_f1_macro": 1.0,
+       "region_precision": 1.0,
+       "region_recall": 1.0,
+       "region_f1": 1.0,
+       "region_precision_adjudicated": 1.0,
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": 0.0251
+      },
+      "ci": {
+       "verdict_accuracy": [
+        1.0,
+        1.0
+       ],
+       "protein_precision": [
+        1.0,
+        1.0
+       ],
+       "protein_recall": [
+        1.0,
+        1.0
+       ],
+       "protein_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision": [
+        1.0,
+        1.0
+       ],
+       "residue_recall": [
+        1.0,
+        1.0
+       ],
+       "residue_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_recall_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_f1_macro": [
+        1.0,
+        1.0
+       ],
+       "region_precision": [
+        1.0,
+        1.0
+       ],
+       "region_recall": [
+        1.0,
+        1.0
+       ],
+       "region_f1": [
+        1.0,
+        1.0
+       ],
+       "region_precision_adjudicated": [
+        1.0,
+        1.0
+       ],
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": [
+        0.0251,
+        0.0251
+       ]
+      }
+     },
+     ">=2025": {
+      "papers": 1,
+      "headline": {
+       "verdict_accuracy": 1.0,
+       "protein_precision": 1.0,
+       "protein_recall": 1.0,
+       "protein_f1": 1.0,
+       "residue_precision": 1.0,
+       "residue_recall": 1.0,
+       "residue_f1": 1.0,
+       "residue_precision_macro": 1.0,
+       "residue_recall_macro": 1.0,
+       "residue_f1_macro": 1.0,
+       "region_precision": 0.8333333333333334,
+       "region_recall": 1.0,
+       "region_f1": 0.9090909090909091,
+       "region_precision_adjudicated": 0.8333333333333334,
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": 0.0352
+      },
+      "ci": {
+       "verdict_accuracy": [
+        1.0,
+        1.0
+       ],
+       "protein_precision": [
+        1.0,
+        1.0
+       ],
+       "protein_recall": [
+        1.0,
+        1.0
+       ],
+       "protein_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision": [
+        1.0,
+        1.0
+       ],
+       "residue_recall": [
+        1.0,
+        1.0
+       ],
+       "residue_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_recall_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_f1_macro": [
+        1.0,
+        1.0
+       ],
+       "region_precision": [
+        0.8333333333333334,
+        0.8333333333333334
+       ],
+       "region_recall": [
+        1.0,
+        1.0
+       ],
+       "region_f1": [
+        0.9090909090909091,
+        0.9090909090909091
+       ],
+       "region_precision_adjudicated": [
+        0.8333333333333334,
+        0.8333333333333334
+       ],
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": [
+        0.0352,
+        0.0352
+       ]
+      }
+     }
+    },
+    "recent": {
+     "0": {
+      "papers": 2,
+      "headline": {
+       "verdict_accuracy": 1.0,
+       "protein_precision": 1.0,
+       "protein_recall": 1.0,
+       "protein_f1": 1.0,
+       "residue_precision": 1.0,
+       "residue_recall": 1.0,
+       "residue_f1": 1.0,
+       "residue_precision_macro": 1.0,
+       "residue_recall_macro": 1.0,
+       "residue_f1_macro": 1.0,
+       "region_precision": 0.5714285714285714,
+       "region_recall": 1.0,
+       "region_f1": 0.7272727272727273,
+       "region_precision_adjudicated": 0.5714285714285714,
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": 0.0327
+      },
+      "ci": {
+       "verdict_accuracy": [
+        1.0,
+        1.0
+       ],
+       "protein_precision": [
+        1.0,
+        1.0
+       ],
+       "protein_recall": [
+        1.0,
+        1.0
+       ],
+       "protein_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision": [
+        1.0,
+        1.0
+       ],
+       "residue_recall": [
+        1.0,
+        1.0
+       ],
+       "residue_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_recall_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_f1_macro": [
+        1.0,
+        1.0
+       ],
+       "region_precision": [
+        0.4,
+        1.0
+       ],
+       "region_recall": [
+        1.0,
+        1.0
+       ],
+       "region_f1": [
+        0.5714285714285714,
+        1.0
+       ],
+       "region_precision_adjudicated": [
+        0.4,
+        1.0
+       ],
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": [
+        0.0251,
+        0.0403
+       ]
+      }
+     },
+     "1": {
+      "papers": 1,
+      "headline": {
+       "verdict_accuracy": 1.0,
+       "protein_precision": 1.0,
+       "protein_recall": 1.0,
+       "protein_f1": 1.0,
+       "residue_precision": 1.0,
+       "residue_recall": 1.0,
+       "residue_f1": 1.0,
+       "residue_precision_macro": 1.0,
+       "residue_recall_macro": 1.0,
+       "residue_f1_macro": 1.0,
+       "region_precision": 0.8333333333333334,
+       "region_recall": 1.0,
+       "region_f1": 0.9090909090909091,
+       "region_precision_adjudicated": 0.8333333333333334,
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": 0.0352
+      },
+      "ci": {
+       "verdict_accuracy": [
+        1.0,
+        1.0
+       ],
+       "protein_precision": [
+        1.0,
+        1.0
+       ],
+       "protein_recall": [
+        1.0,
+        1.0
+       ],
+       "protein_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision": [
+        1.0,
+        1.0
+       ],
+       "residue_recall": [
+        1.0,
+        1.0
+       ],
+       "residue_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_recall_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_f1_macro": [
+        1.0,
+        1.0
+       ],
+       "region_precision": [
+        0.8333333333333334,
+        0.8333333333333334
+       ],
+       "region_recall": [
+        1.0,
+        1.0
+       ],
+       "region_f1": [
+        0.9090909090909091,
+        0.9090909090909091
+       ],
+       "region_precision_adjudicated": [
+        0.8333333333333334,
+        0.8333333333333334
+       ],
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": [
+        0.0352,
+        0.0352
+       ]
+      }
+     }
+    },
+    "new_in_release": {
+     "0": {
+      "papers": 2,
+      "headline": {
+       "verdict_accuracy": 1.0,
+       "protein_precision": 1.0,
+       "protein_recall": 1.0,
+       "protein_f1": 1.0,
+       "residue_precision": 1.0,
+       "residue_recall": 1.0,
+       "residue_f1": 1.0,
+       "residue_precision_macro": 1.0,
+       "residue_recall_macro": 1.0,
+       "residue_f1_macro": 1.0,
+       "region_precision": 0.5714285714285714,
+       "region_recall": 1.0,
+       "region_f1": 0.7272727272727273,
+       "region_precision_adjudicated": 0.5714285714285714,
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": 0.0327
+      },
+      "ci": {
+       "verdict_accuracy": [
+        1.0,
+        1.0
+       ],
+       "protein_precision": [
+        1.0,
+        1.0
+       ],
+       "protein_recall": [
+        1.0,
+        1.0
+       ],
+       "protein_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision": [
+        1.0,
+        1.0
+       ],
+       "residue_recall": [
+        1.0,
+        1.0
+       ],
+       "residue_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_recall_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_f1_macro": [
+        1.0,
+        1.0
+       ],
+       "region_precision": [
+        0.4,
+        1.0
+       ],
+       "region_recall": [
+        1.0,
+        1.0
+       ],
+       "region_f1": [
+        0.5714285714285714,
+        1.0
+       ],
+       "region_precision_adjudicated": [
+        0.4,
+        1.0
+       ],
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": [
+        0.0251,
+        0.0403
+       ]
+      }
+     },
+     "1": {
+      "papers": 1,
+      "headline": {
+       "verdict_accuracy": 1.0,
+       "protein_precision": 1.0,
+       "protein_recall": 1.0,
+       "protein_f1": 1.0,
+       "residue_precision": 1.0,
+       "residue_recall": 1.0,
+       "residue_f1": 1.0,
+       "residue_precision_macro": 1.0,
+       "residue_recall_macro": 1.0,
+       "residue_f1_macro": 1.0,
+       "region_precision": 0.8333333333333334,
+       "region_recall": 1.0,
+       "region_f1": 0.9090909090909091,
+       "region_precision_adjudicated": 0.8333333333333334,
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": 0.0352
+      },
+      "ci": {
+       "verdict_accuracy": [
+        1.0,
+        1.0
+       ],
+       "protein_precision": [
+        1.0,
+        1.0
+       ],
+       "protein_recall": [
+        1.0,
+        1.0
+       ],
+       "protein_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision": [
+        1.0,
+        1.0
+       ],
+       "residue_recall": [
+        1.0,
+        1.0
+       ],
+       "residue_f1": [
+        1.0,
+        1.0
+       ],
+       "residue_precision_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_recall_macro": [
+        1.0,
+        1.0
+       ],
+       "residue_f1_macro": [
+        1.0,
+        1.0
+       ],
+       "region_precision": [
+        0.8333333333333334,
+        0.8333333333333334
+       ],
+       "region_recall": [
+        1.0,
+        1.0
+       ],
+       "region_f1": [
+        0.9090909090909091,
+        0.9090909090909091
+       ],
+       "region_precision_adjudicated": [
+        0.8333333333333334,
+        0.8333333333333334
+       ],
+       "function_precision": null,
+       "function_recall": null,
+       "function_f1": null,
+       "function_precision_ancestor": null,
+       "function_recall_ancestor": null,
+       "function_f1_ancestor": null,
+       "cost_per_paper_usd": [
+        0.0352,
+        0.0352
+       ]
+      }
+     }
+    }
+   },
+   "subsets": {
+    "recent": {
+     "papers": 1,
+     "headline": {
+      "verdict_accuracy": 1.0,
+      "protein_precision": 1.0,
+      "protein_recall": 1.0,
+      "protein_f1": 1.0,
+      "residue_precision": 1.0,
+      "residue_recall": 1.0,
+      "residue_f1": 1.0,
+      "residue_precision_macro": 1.0,
+      "residue_recall_macro": 1.0,
+      "residue_f1_macro": 1.0,
+      "region_precision": 0.8333333333333334,
+      "region_recall": 1.0,
+      "region_f1": 0.9090909090909091,
+      "region_precision_adjudicated": 0.8333333333333334,
+      "function_precision": null,
+      "function_recall": null,
+      "function_f1": null,
+      "function_precision_ancestor": null,
+      "function_recall_ancestor": null,
+      "function_f1_ancestor": null,
+      "cost_per_paper_usd": 0.0352
+     },
+     "ci": {
+      "verdict_accuracy": [
+       1.0,
+       1.0
+      ],
+      "protein_precision": [
+       1.0,
+       1.0
+      ],
+      "protein_recall": [
+       1.0,
+       1.0
+      ],
+      "protein_f1": [
+       1.0,
+       1.0
+      ],
+      "residue_precision": [
+       1.0,
+       1.0
+      ],
+      "residue_recall": [
+       1.0,
+       1.0
+      ],
+      "residue_f1": [
+       1.0,
+       1.0
+      ],
+      "residue_precision_macro": [
+       1.0,
+       1.0
+      ],
+      "residue_recall_macro": [
+       1.0,
+       1.0
+      ],
+      "residue_f1_macro": [
+       1.0,
+       1.0
+      ],
+      "region_precision": [
+       0.8333333333333334,
+       0.8333333333333334
+      ],
+      "region_recall": [
+       1.0,
+       1.0
+      ],
+      "region_f1": [
+       0.9090909090909091,
+       0.9090909090909091
+      ],
+      "region_precision_adjudicated": [
+       0.8333333333333334,
+       0.8333333333333334
+      ],
+      "function_precision": null,
+      "function_recall": null,
+      "function_f1": null,
+      "function_precision_ancestor": null,
+      "function_recall_ancestor": null,
+      "function_f1_ancestor": null,
+      "cost_per_paper_usd": [
+       0.0352,
+       0.0352
+      ]
+     }
+    },
+    "not_recent": {
+     "papers": 2,
+     "headline": {
+      "verdict_accuracy": 1.0,
+      "protein_precision": 1.0,
+      "protein_recall": 1.0,
+      "protein_f1": 1.0,
+      "residue_precision": 1.0,
+      "residue_recall": 1.0,
+      "residue_f1": 1.0,
+      "residue_precision_macro": 1.0,
+      "residue_recall_macro": 1.0,
+      "residue_f1_macro": 1.0,
+      "region_precision": 0.5714285714285714,
+      "region_recall": 1.0,
+      "region_f1": 0.7272727272727273,
+      "region_precision_adjudicated": 0.5714285714285714,
+      "function_precision": null,
+      "function_recall": null,
+      "function_f1": null,
+      "function_precision_ancestor": null,
+      "function_recall_ancestor": null,
+      "function_f1_ancestor": null,
+      "cost_per_paper_usd": 0.0327
+     },
+     "ci": {
+      "verdict_accuracy": [
+       1.0,
+       1.0
+      ],
+      "protein_precision": [
+       1.0,
+       1.0
+      ],
+      "protein_recall": [
+       1.0,
+       1.0
+      ],
+      "protein_f1": [
+       1.0,
+       1.0
+      ],
+      "residue_precision": [
+       1.0,
+       1.0
+      ],
+      "residue_recall": [
+       1.0,
+       1.0
+      ],
+      "residue_f1": [
+       1.0,
+       1.0
+      ],
+      "residue_precision_macro": [
+       1.0,
+       1.0
+      ],
+      "residue_recall_macro": [
+       1.0,
+       1.0
+      ],
+      "residue_f1_macro": [
+       1.0,
+       1.0
+      ],
+      "region_precision": [
+       0.4,
+       1.0
+      ],
+      "region_recall": [
+       1.0,
+       1.0
+      ],
+      "region_f1": [
+       0.5714285714285714,
+       1.0
+      ],
+      "region_precision_adjudicated": [
+       0.4,
+       1.0
+      ],
+      "function_precision": null,
+      "function_recall": null,
+      "function_f1": null,
+      "function_precision_ancestor": null,
+      "function_recall_ancestor": null,
+      "function_f1_ancestor": null,
+      "cost_per_paper_usd": [
+       0.0251,
+       0.0403
+      ]
+     }
+    },
+    "new_in_release": {
+     "papers": 1,
+     "headline": {
+      "verdict_accuracy": 1.0,
+      "protein_precision": 1.0,
+      "protein_recall": 1.0,
+      "protein_f1": 1.0,
+      "residue_precision": 1.0,
+      "residue_recall": 1.0,
+      "residue_f1": 1.0,
+      "residue_precision_macro": 1.0,
+      "residue_recall_macro": 1.0,
+      "residue_f1_macro": 1.0,
+      "region_precision": 0.8333333333333334,
+      "region_recall": 1.0,
+      "region_f1": 0.9090909090909091,
+      "region_precision_adjudicated": 0.8333333333333334,
+      "function_precision": null,
+      "function_recall": null,
+      "function_f1": null,
+      "function_precision_ancestor": null,
+      "function_recall_ancestor": null,
+      "function_f1_ancestor": null,
+      "cost_per_paper_usd": 0.0352
+     },
+     "ci": {
+      "verdict_accuracy": [
+       1.0,
+       1.0
+      ],
+      "protein_precision": [
+       1.0,
+       1.0
+      ],
+      "protein_recall": [
+       1.0,
+       1.0
+      ],
+      "protein_f1": [
+       1.0,
+       1.0
+      ],
+      "residue_precision": [
+       1.0,
+       1.0
+      ],
+      "residue_recall": [
+       1.0,
+       1.0
+      ],
+      "residue_f1": [
+       1.0,
+       1.0
+      ],
+      "residue_precision_macro": [
+       1.0,
+       1.0
+      ],
+      "residue_recall_macro": [
+       1.0,
+       1.0
+      ],
+      "residue_f1_macro": [
+       1.0,
+       1.0
+      ],
+      "region_precision": [
+       0.8333333333333334,
+       0.8333333333333334
+      ],
+      "region_recall": [
+       1.0,
+       1.0
+      ],
+      "region_f1": [
+       0.9090909090909091,
+       0.9090909090909091
+      ],
+      "region_precision_adjudicated": [
+       0.8333333333333334,
+       0.8333333333333334
+      ],
+      "function_precision": null,
+      "function_recall": null,
+      "function_f1": null,
+      "function_precision_ancestor": null,
+      "function_recall_ancestor": null,
+      "function_f1_ancestor": null,
+      "cost_per_paper_usd": [
+       0.0352,
+       0.0352
+      ]
+     }
+    }
+   },
+   "per_paper": [
+    {
+     "pmid": "22281744",
+     "negative": false,
+     "status": "ok",
+     "n_drafts": 2,
+     "agent_verdict": "curatable",
+     "verdict_correct": true,
+     "protein": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "residue_units": [
+      {
+       "acc": "Q2M1P5",
+       "tp": 25,
+       "fp": 0,
+       "fn": 0
+      }
+     ],
+     "region": {
+      "n_pred": 2,
+      "n_gold": 2,
+      "tp": 2,
+      "pairs": [
+       {
+        "pred": "trial3-deepseek-flash/22281744/1",
+        "gold": "DP03859/3",
+        "jaccard": 1.0,
+        "d_start": 0,
+        "d_end": 0,
+        "ontology": "IDPO",
+        "term": "exact",
+        "evidence": "exact"
+       },
+       {
+        "pred": "trial3-deepseek-flash/22281744/2",
+        "gold": "DP03859/2",
+        "jaccard": 1.0,
+        "d_start": 0,
+        "d_end": 0,
+        "ontology": "IDPO",
+        "term": "exact",
+        "evidence": "exact"
+       }
+      ],
+      "unmatched": [],
+      "missed": []
+     },
+     "function": {
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp_pred": 0,
+      "tp_gold": 0,
+      "anc_tp_pred": 0,
+      "anc_tp_gold": 0
+     },
+     "integrity": {
+      "drafts": 2,
+      "quotes_verified": 2,
+      "blocking": 0,
+      "coord_good": 2,
+      "coord_bad": 0,
+      "coord_unknown": 0
+     },
+     "cost": {
+      "usd": 0.0251,
+      "duration_ms": 65043.0,
+      "num_turns": 24.0
+     },
+     "problems": []
+    },
+    {
+     "pmid": "24086265",
+     "negative": false,
+     "status": "ok",
+     "n_drafts": 5,
+     "agent_verdict": "curatable",
+     "verdict_correct": true,
+     "protein": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "residue_units": [
+      {
+       "acc": "P03129",
+       "tp": 40,
+       "fp": 0,
+       "fn": 0
+      }
+     ],
+     "region": {
+      "n_pred": 5,
+      "n_gold": 2,
+      "tp": 2,
+      "pairs": [
+       {
+        "pred": "trial3-deepseek-flash/24086265/1",
+        "gold": "DP00024/15",
+        "jaccard": 1.0,
+        "d_start": 0,
+        "d_end": 0,
+        "ontology": "IDPO",
+        "term": "exact",
+        "evidence": "exact"
+       },
+       {
+        "pred": "trial3-deepseek-flash/24086265/2",
+        "gold": "DP00024/16",
+        "jaccard": 1.0,
+        "d_start": 0,
+        "d_end": 0,
+        "ontology": "IDPO",
+        "term": "exact",
+        "evidence": "exact"
+       }
+      ],
+      "unmatched": [
+       {
+        "key": "trial3-deepseek-flash/24086265/3",
+        "novelty": "overlapping",
+        "decision": null
+       },
+       {
+        "key": "trial3-deepseek-flash/24086265/4",
+        "novelty": "novel_region",
+        "decision": null
+       },
+       {
+        "key": "trial3-deepseek-flash/24086265/5",
+        "novelty": "novel_region",
+        "decision": null
+       }
+      ],
+      "missed": []
+     },
+     "function": {
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp_pred": 0,
+      "tp_gold": 0,
+      "anc_tp_pred": 0,
+      "anc_tp_gold": 0
+     },
+     "integrity": {
+      "drafts": 5,
+      "quotes_verified": 5,
+      "blocking": 0,
+      "coord_good": 5,
+      "coord_bad": 0,
+      "coord_unknown": 0
+     },
+     "cost": {
+      "usd": 0.0403,
+      "duration_ms": 130216.0,
+      "num_turns": 27.0
+     },
+     "problems": []
+    },
+    {
+     "pmid": "40109298",
+     "negative": false,
+     "status": "ok",
+     "n_drafts": 6,
+     "agent_verdict": "curatable",
+     "verdict_correct": true,
+     "protein": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+     },
+     "residue_units": [
+      {
+       "acc": "Q8CGN5",
+       "tp": 112,
+       "fp": 0,
+       "fn": 0
+      }
+     ],
+     "region": {
+      "n_pred": 6,
+      "n_gold": 5,
+      "tp": 5,
+      "pairs": [
+       {
+        "pred": "trial3-deepseek-flash/40109298/1",
+        "gold": "DP04406/0",
+        "jaccard": 1.0,
+        "d_start": 0,
+        "d_end": 0,
+        "ontology": "IDPO",
+        "term": "exact",
+        "evidence": "exact"
+       },
+       {
+        "pred": "trial3-deepseek-flash/40109298/2",
+        "gold": "DP04406/4",
+        "jaccard": 1.0,
+        "d_start": 0,
+        "d_end": 0,
+        "ontology": "IDPO",
+        "term": "exact",
+        "evidence": "exact"
+       },
+       {
+        "pred": "trial3-deepseek-flash/40109298/4",
+        "gold": "DP04406/3",
+        "jaccard": 1.0,
+        "d_start": 0,
+        "d_end": 0,
+        "ontology": "IDPO",
+        "term": "exact",
+        "evidence": "exact"
+       },
+       {
+        "pred": "trial3-deepseek-flash/40109298/5",
+        "gold": "DP04406/2",
+        "jaccard": 1.0,
+        "d_start": 0,
+        "d_end": 0,
+        "ontology": "IDPO",
+        "term": "exact",
+        "evidence": "exact"
+       },
+       {
+        "pred": "trial3-deepseek-flash/40109298/6",
+        "gold": "DP04406/1",
+        "jaccard": 1.0,
+        "d_start": 0,
+        "d_end": 0,
+        "ontology": "IDPO",
+        "term": "exact",
+        "evidence": "exact"
+       }
+      ],
+      "unmatched": [
+       {
+        "key": "trial3-deepseek-flash/40109298/3",
+        "novelty": "overlapping",
+        "decision": null
+       }
+      ],
+      "missed": []
+     },
+     "function": {
+      "n_pred": 0,
+      "n_gold": 0,
+      "tp_pred": 0,
+      "tp_gold": 0,
+      "anc_tp_pred": 0,
+      "anc_tp_gold": 0
+     },
+     "integrity": {
+      "drafts": 6,
+      "quotes_verified": 6,
+      "blocking": 0,
+      "coord_good": 6,
+      "coord_bad": 0,
+      "coord_unknown": 0
+     },
+     "cost": {
+      "usd": 0.0352,
+      "duration_ms": 112993.0,
+      "num_turns": 35.0
+     },
+     "problems": []
+    }
+   ]
   }
  },
  "comparisons": [
@@ -13421,6 +15508,183 @@
    }
   },
   {
+   "a": "trial-deepseek-flash",
+   "b": "trial3-deepseek-flash",
+   "metrics": {
+    "verdict_accuracy": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "protein_precision": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "protein_recall": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "protein_f1": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "residue_precision": {
+     "diff": -0.0060240963855421326,
+     "ci": [
+      -0.0714285714285714,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_recall": {
+     "diff": -0.06779661016949157,
+     "ci": [
+      -0.48,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_f1": {
+     "diff": -0.03790087463556846,
+     "ci": [
+      -0.33333333333333337,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_precision_macro": {
+     "diff": -0.023809523809523725,
+     "ci": [
+      -0.07142857142857151,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_recall_macro": {
+     "diff": -0.16000000000000003,
+     "ci": [
+      -0.48,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_f1_macro": {
+     "diff": -0.11111111111111116,
+     "ci": [
+      -0.33333333333333337,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "region_precision": {
+     "diff": 0.19658119658119655,
+     "ci": [
+      0.0,
+      0.2666666666666666
+     ],
+     "a_better_share": 0.9595,
+     "p_value": 0.08195902048975512
+    },
+    "region_recall": {
+     "diff": -0.11111111111111116,
+     "ci": [
+      -0.5,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "region_f1": {
+     "diff": 0.07070707070707061,
+     "ci": [
+      -0.33333333333333337,
+      0.22857142857142865
+     ],
+     "a_better_share": 0.726,
+     "p_value": 0.5487256371814093
+    },
+    "region_precision_adjudicated": {
+     "diff": 0.19658119658119655,
+     "ci": [
+      0.0,
+      0.2666666666666666
+     ],
+     "a_better_share": 0.9595,
+     "p_value": 0.08195902048975512
+    },
+    "function_precision": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_recall": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_f1": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_precision_ancestor": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_recall_ancestor": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_f1_ancestor": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "cost_per_paper_usd": {
+     "diff": -0.011566666666666673,
+     "ci": [
+      -0.022500000000000006,
+      -0.001400000000000002
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.0009995002498750624
+    }
+   }
+  },
+  {
    "a": "trial-deepseek-pro",
    "b": "trial-glm-flash",
    "metrics": {
@@ -14129,6 +16393,183 @@
    }
   },
   {
+   "a": "trial-deepseek-pro",
+   "b": "trial3-deepseek-flash",
+   "metrics": {
+    "verdict_accuracy": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "protein_precision": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "protein_recall": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "protein_f1": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "residue_precision": {
+     "diff": -0.0060240963855421326,
+     "ci": [
+      -0.0714285714285714,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_recall": {
+     "diff": -0.06779661016949157,
+     "ci": [
+      -0.48,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_f1": {
+     "diff": -0.03790087463556846,
+     "ci": [
+      -0.33333333333333337,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_precision_macro": {
+     "diff": -0.023809523809523725,
+     "ci": [
+      -0.07142857142857151,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_recall_macro": {
+     "diff": -0.16000000000000003,
+     "ci": [
+      -0.48,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_f1_macro": {
+     "diff": -0.11111111111111116,
+     "ci": [
+      -0.33333333333333337,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "region_precision": {
+     "diff": 0.034965034965035,
+     "ci": [
+      -0.025000000000000022,
+      0.09999999999999998
+     ],
+     "a_better_share": 0.581,
+     "p_value": 0.8385807096451774
+    },
+    "region_recall": {
+     "diff": -0.11111111111111116,
+     "ci": [
+      -0.5,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "region_f1": {
+     "diff": -0.018181818181818188,
+     "ci": [
+      -0.33333333333333337,
+      0.09523809523809523
+     ],
+     "a_better_share": 0.2495,
+     "p_value": 0.8015992003998001
+    },
+    "region_precision_adjudicated": {
+     "diff": 0.034965034965035,
+     "ci": [
+      -0.025000000000000022,
+      0.09999999999999998
+     ],
+     "a_better_share": 0.581,
+     "p_value": 0.8385807096451774
+    },
+    "function_precision": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_recall": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_f1": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_precision_ancestor": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_recall_ancestor": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_f1_ancestor": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "cost_per_paper_usd": {
+     "diff": 0.06543333333333332,
+     "ci": [
+      0.0457,
+      0.0974
+     ],
+     "a_better_share": 1.0,
+     "p_value": 0.0009995002498750624
+    }
+   }
+  },
+  {
    "a": "trial-glm-flash",
    "b": "trial2-deepseek-flash",
    "metrics": {
@@ -14660,6 +17101,183 @@
    }
   },
   {
+   "a": "trial-glm-flash",
+   "b": "trial3-deepseek-flash",
+   "metrics": {
+    "verdict_accuracy": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "protein_precision": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "protein_recall": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "protein_f1": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "residue_precision": {
+     "diff": -0.011173184357541888,
+     "ci": [
+      -0.07407407407407407,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_recall": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "residue_f1": {
+     "diff": -0.005617977528089901,
+     "ci": [
+      -0.038461538461538436,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_precision_macro": {
+     "diff": -0.024691358024691357,
+     "ci": [
+      -0.07407407407407407,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_recall_macro": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "residue_f1_macro": {
+     "diff": -0.012820512820512775,
+     "ci": [
+      -0.038461538461538436,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "region_precision": {
+     "diff": 0.12587412587412594,
+     "ci": [
+      -0.5,
+      0.6
+     ],
+     "a_better_share": 0.6225,
+     "p_value": 0.7556221889055472
+    },
+    "region_recall": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "region_f1": {
+     "diff": 0.08181818181818179,
+     "ci": [
+      -0.33333333333333337,
+      0.4285714285714286
+     ],
+     "a_better_share": 0.6225,
+     "p_value": 0.7556221889055472
+    },
+    "region_precision_adjudicated": {
+     "diff": 0.12587412587412594,
+     "ci": [
+      -0.5,
+      0.6
+     ],
+     "a_better_share": 0.6225,
+     "p_value": 0.7556221889055472
+    },
+    "function_precision": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_recall": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_f1": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_precision_ancestor": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_recall_ancestor": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_f1_ancestor": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "cost_per_paper_usd": {
+     "diff": 0.0213,
+     "ci": [
+      0.008499999999999994,
+      0.030299999999999994
+     ],
+     "a_better_share": 1.0,
+     "p_value": 0.0009995002498750624
+    }
+   }
+  },
+  {
    "a": "trial2-deepseek-flash",
    "b": "trial2-deepseek-pro",
    "metrics": {
@@ -15014,6 +17632,183 @@
    }
   },
   {
+   "a": "trial2-deepseek-flash",
+   "b": "trial3-deepseek-flash",
+   "metrics": {
+    "verdict_accuracy": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "protein_precision": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "protein_recall": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "protein_f1": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "residue_precision": {
+     "diff": -0.011173184357541888,
+     "ci": [
+      -0.07407407407407407,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_recall": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "residue_f1": {
+     "diff": -0.005617977528089901,
+     "ci": [
+      -0.038461538461538436,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_precision_macro": {
+     "diff": -0.024691358024691357,
+     "ci": [
+      -0.07407407407407407,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_recall_macro": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "residue_f1_macro": {
+     "diff": -0.012820512820512775,
+     "ci": [
+      -0.038461538461538436,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "region_precision": {
+     "diff": -0.049450549450549386,
+     "ci": [
+      -0.5,
+      0.2666666666666666
+     ],
+     "a_better_share": 0.2535,
+     "p_value": 0.7186406796601699
+    },
+    "region_recall": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "region_f1": {
+     "diff": -0.035573122529644285,
+     "ci": [
+      -0.33333333333333337,
+      0.22857142857142865
+     ],
+     "a_better_share": 0.2535,
+     "p_value": 0.7186406796601699
+    },
+    "region_precision_adjudicated": {
+     "diff": -0.049450549450549386,
+     "ci": [
+      -0.5,
+      0.2666666666666666
+     ],
+     "a_better_share": 0.2535,
+     "p_value": 0.7186406796601699
+    },
+    "function_precision": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_recall": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_f1": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_precision_ancestor": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_recall_ancestor": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_f1_ancestor": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "cost_per_paper_usd": {
+     "diff": -0.01696666666666667,
+     "ci": [
+      -0.023600000000000003,
+      -0.010400000000000001
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.0009995002498750624
+    }
+   }
+  },
+  {
    "a": "trial2-deepseek-pro",
    "b": "trial2-glm-flash",
    "metrics": {
@@ -15187,6 +17982,360 @@
      ],
      "a_better_share": 1.0,
      "p_value": 0.0009995002498750624
+    }
+   }
+  },
+  {
+   "a": "trial2-deepseek-pro",
+   "b": "trial3-deepseek-flash",
+   "metrics": {
+    "verdict_accuracy": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "protein_precision": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "protein_recall": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "protein_f1": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "residue_precision": {
+     "diff": -0.005617977528089901,
+     "ci": [
+      -0.038461538461538436,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_recall": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "residue_f1": {
+     "diff": -0.0028169014084507005,
+     "ci": [
+      -0.019607843137254943,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_precision_macro": {
+     "diff": -0.012820512820512775,
+     "ci": [
+      -0.038461538461538436,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_recall_macro": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "residue_f1_macro": {
+     "diff": -0.006535947712418277,
+     "ci": [
+      -0.019607843137254943,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "region_precision": {
+     "diff": 0.12587412587412594,
+     "ci": [
+      0.0,
+      0.2666666666666666
+     ],
+     "a_better_share": 0.6905,
+     "p_value": 0.6196901549225388
+    },
+    "region_recall": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "region_f1": {
+     "diff": 0.08181818181818179,
+     "ci": [
+      0.0,
+      0.22857142857142865
+     ],
+     "a_better_share": 0.6905,
+     "p_value": 0.6196901549225388
+    },
+    "region_precision_adjudicated": {
+     "diff": 0.12587412587412594,
+     "ci": [
+      0.0,
+      0.2666666666666666
+     ],
+     "a_better_share": 0.6905,
+     "p_value": 0.6196901549225388
+    },
+    "function_precision": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_recall": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_f1": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_precision_ancestor": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_recall_ancestor": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_f1_ancestor": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "cost_per_paper_usd": {
+     "diff": 0.034999999999999996,
+     "ci": [
+      0.0253,
+      0.047
+     ],
+     "a_better_share": 1.0,
+     "p_value": 0.0009995002498750624
+    }
+   }
+  },
+  {
+   "a": "trial2-glm-flash",
+   "b": "trial3-deepseek-flash",
+   "metrics": {
+    "verdict_accuracy": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "protein_precision": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "protein_recall": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "protein_f1": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "residue_precision": {
+     "diff": -0.011173184357541888,
+     "ci": [
+      -0.07407407407407407,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_recall": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "residue_f1": {
+     "diff": -0.005617977528089901,
+     "ci": [
+      -0.038461538461538436,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_precision_macro": {
+     "diff": -0.024691358024691357,
+     "ci": [
+      -0.07407407407407407,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "residue_recall_macro": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "residue_f1_macro": {
+     "diff": -0.012820512820512775,
+     "ci": [
+      -0.038461538461538436,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 0.5827086456771614
+    },
+    "region_precision": {
+     "diff": 0.0,
+     "ci": [
+      -0.5,
+      0.2666666666666666
+     ],
+     "a_better_share": 0.359,
+     "p_value": 1.0
+    },
+    "region_recall": {
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "a_better_share": 0.0,
+     "p_value": 1.0
+    },
+    "region_f1": {
+     "diff": 0.0,
+     "ci": [
+      -0.33333333333333337,
+      0.22857142857142865
+     ],
+     "a_better_share": 0.359,
+     "p_value": 1.0
+    },
+    "region_precision_adjudicated": {
+     "diff": 0.0,
+     "ci": [
+      -0.5,
+      0.2666666666666666
+     ],
+     "a_better_share": 0.359,
+     "p_value": 1.0
+    },
+    "function_precision": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_recall": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_f1": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_precision_ancestor": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_recall_ancestor": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "function_f1_ancestor": {
+     "diff": null,
+     "ci": null,
+     "a_better_share": null,
+     "p_value": null
+    },
+    "cost_per_paper_usd": {
+     "diff": 0.01266666666666666,
+     "ci": [
+      -0.002800000000000004,
+      0.0236
+     ],
+     "a_better_share": 0.9585,
+     "p_value": 0.08395802098950525
     }
    }
   }

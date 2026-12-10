@@ -49,6 +49,11 @@ The same skill can run on DeepSeek or GLM (Z.ai) through their Anthropic-compati
 These runs use the provider's API key from `.env`, never your Claude login, and only papers that
 are open access are sent to them.
 
+They cost money. In the [trials](reports/harness-trials.md) a paper cost about $0.02 with
+DeepSeek V4 Flash, $0.05 with GLM 5.3 Flash and $0.07 with DeepSeek V4 Pro. DeepSeek charges
+double from 01:00 to 04:00 and from 06:00 to 10:00 UTC on weekdays. A run stops between papers
+once it has cost $2; set another limit with `--max-usd`.
+
 ## What a run leaves behind
 
 | File | What it is |

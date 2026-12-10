@@ -75,8 +75,8 @@ Then:
   review-existing mode are measured
 - [skill/disprot-curate/SKILL.md](skill/disprot-curate/SKILL.md): what the curation agent does,
   step by step
-- [docs/reports/](docs/reports/): literature access and licensing, questions for the DisProt team,
-  benchmark results
+- [docs/reports/](docs/reports/README.md): literature access and licensing, questions for the
+  DisProt team, the triage benchmark and the first curation trials
 - [AGENTS.md](AGENTS.md): rules for anyone (person or AI agent) changing this repository
 
 ## Licence
