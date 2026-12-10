@@ -72,6 +72,9 @@ against the paper). Do not use any tools. If you do not know the paper, give ver
 "needs_full_text" with no annotations."""
 
 
+DEFAULT_MAX_USD = 2.0  # per run, for paid providers; raise it with --max-usd for a large batch
+
+
 def is_deepseek_peak(when: dt.datetime) -> bool:
     """DeepSeek charges double 01:00-04:00 and 06:00-10:00 UTC, Monday to Friday."""
     when = when.astimezone(dt.timezone.utc)
@@ -160,7 +163,12 @@ def run_paper(pmid: str, run_id: str, provider: str, model: str, claude: str, cl
     meta = {"pmid": pmid, "run_id": run_id, "provider": provider, "model": model,
             "mode": "closed_book" if closed_book else "normal", "started_at": started.isoformat(timespec="seconds")}
 
-    paper = prepare(pmid, work, force=force)
+    try:
+        paper = prepare(pmid, work, force=force)
+    except Exception as exc:  # Europe PMC down, a bad record...: this paper fails, the batch goes on
+        meta.update(exit_status="fetch_error", note=f"{type(exc).__name__}: {exc}"[:500])
+        run_json.write_text(json.dumps(meta, indent=2) + "\n")
+        return meta
     if closed_book:
         (work / "main.txt").unlink(missing_ok=True)
     elif provider != "claude" and not paper.get("third_party_models_allowed"):
@@ -253,6 +261,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--timeout", type=int, default=1800, help="Seconds per paper")
     parser.add_argument("--force", action="store_true", help="Run again even if a paper has finished")
     parser.add_argument("--confirm", action="store_true", help="Needed for more than 3 papers")
+    parser.add_argument("--max-usd", type=float,
+                        help="Stop before the next paper once this run's papers have cost this much, "
+                             f"finished papers included (default ${DEFAULT_MAX_USD:g} for deepseek and zai; "
+                             "none for claude, whose cost is only Claude Code's estimate)")
     args = parser.parse_args(argv)
     pmids = read_pmids(args)[: args.max_papers]
     if not pmids:
@@ -261,10 +273,22 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{len(pmids)} papers with {args.provider}/{args.model}. Each paper is a full agent run "
               "(minutes, and usage on your plan or API account). Add --confirm to go ahead.")
         return 2
+    cap = args.max_usd if args.max_usd is not None else (None if args.provider == "claude" else DEFAULT_MAX_USD)
     claude = find_claude()
     totals = {"papers": 0, "ok": 0, "cost_usd": 0.0}
     for pmid in pmids:
-        meta = run_paper(pmid, args.run_id, args.provider, args.model, claude, args.closed_book, args.timeout, args.force)
+        if cap is not None and totals["cost_usd"] >= cap:  # checked between papers: the last one can go a little over
+            totals["stopped"] = f"spending cap ${cap:g} reached before {pmid}"
+            break
+        try:
+            meta = run_paper(pmid, args.run_id, args.provider, args.model, claude, args.closed_book, args.timeout,
+                             args.force)
+        except Exception as exc:  # never let one paper stop the batch; the scorer counts it as failed
+            meta = {"pmid": pmid, "exit_status": "error", "note": f"{type(exc).__name__}: {exc}"[:500]}
+            work = config.runs_dir() / args.run_id / pmid
+            work.mkdir(parents=True, exist_ok=True)
+            (work / "run.json").write_text(json.dumps({"run_id": args.run_id, "provider": args.provider,
+                                                       "model": args.model, **meta}, indent=2) + "\n")
         totals["papers"] += 1
         totals["ok"] += meta.get("exit_status") == "ok"
         totals["cost_usd"] += float(meta.get("total_cost_usd") or 0)

@@ -57,17 +57,17 @@ BLOCKS = {"p", "list", "disp-quote", "statement", "boxed-text", "def-list", "dis
 FLOATS = {"fig", "fig-group", "table-wrap", "table-wrap-group", "supplementary-material"}
 
 
-def _get(url: str, params: dict | None = None, timeout: int = 60) -> requests.Response:
-    for attempt in range(3):
+def _get(url: str, params: dict | None = None, timeout: int = 60, attempts: int = 5) -> requests.Response:
+    for attempt in range(attempts):
         try:
             r = requests.get(url, params=params, timeout=timeout, headers={"User-Agent": config.USER_AGENT})
             if r.status_code in (429, 500, 502, 503, 504):
                 raise requests.HTTPError(f"HTTP {r.status_code}")
             return r
         except (requests.ConnectionError, requests.Timeout, requests.HTTPError):
-            if attempt == 2:
+            if attempt == attempts - 1:
                 raise
-            time.sleep(2 * (attempt + 1))
+            time.sleep(2 ** (attempt + 1))  # 2, 4, 8, 16 s
     raise AssertionError("unreachable")
 
 

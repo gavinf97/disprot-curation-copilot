@@ -227,3 +227,34 @@ def test_cli_lists_commands(capsys):
     assert cli.main(["--help"]) == 0
     assert "agent-run" in capsys.readouterr().out
     assert cli.main(["no-such-command"]) == 2
+
+
+def test_a_paper_that_cannot_be_fetched_fails_alone(monkeypatch, tmp_path):
+    monkeypatch.setattr(run.config, "runs_dir", lambda: tmp_path)
+
+    def broken(pmid, work, force=False):
+        raise RuntimeError("HTTP 500")
+
+    monkeypatch.setattr(run, "prepare", broken)
+    meta = run.run_paper("123", "batch", "deepseek", "deepseek-v4-flash", "claude", False, 60, False)
+    assert meta["exit_status"] == "fetch_error" and "HTTP 500" in meta["note"]
+    assert json.loads((tmp_path / "batch" / "123" / "run.json").read_text())["exit_status"] == "fetch_error"
+
+
+def test_a_paid_batch_stops_at_its_spending_cap(monkeypatch, capsys):
+    calls = []
+
+    def paper(pmid, *rest):
+        calls.append(pmid)
+        return {"pmid": pmid, "exit_status": "ok", "total_cost_usd": 0.6}
+
+    monkeypatch.setattr(run, "find_claude", lambda: "claude")
+    monkeypatch.setattr(run, "run_paper", paper)
+    five = [arg for p in "12345" for arg in ("--pmid", p)]
+    assert run.main(["--run-id", "b", "--provider", "deepseek", "--model", "deepseek-v4-flash", *five,
+                     "--confirm", "--max-usd", "1"]) == 0
+    assert calls == ["1", "2"]  # 1.2 spent after two papers: the third is not started
+    assert "spending cap" in json.loads(capsys.readouterr().out.splitlines()[-1])["stopped"]
+    calls.clear()
+    run.main(["--run-id", "b", "--provider", "claude", "--model", "opus", *five, "--confirm"])
+    assert len(calls) == 5  # a subscription run has no money cap unless one is given
