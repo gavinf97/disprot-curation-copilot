@@ -108,9 +108,18 @@ each entry's residues without coordinates in UniProt numbering, without tags or 
 with a stretch of at least 10 such residues (DisProt's minimum for a structural-state region) is
 labelled `structure_only_missing_residues` when the LLM rejected it.
 
+On the benchmark split the signal makes no false positives, but none of the split's negatives
+deposits a structure. In DisTriage's real weekly lists it fires much more often: in the top 50 of
+57 weeks, 53% of the papers deposit a structure and 35% have such a stretch, about 17 papers a
+week, almost none of them in DisProt yet. Nearly every new structure has some long unmodelled
+stretch. So the signal finds DisProt-style missing-residue papers reliably, but whether they all
+belong in the curation queue, and in what order, is a decision for the DisProt team; the
+`structure_only_missing_residues` label keeps them separable from `curatable_experimental`.
+
 ```
 python -m disprot_curation.triage.structure pmid 22281744     # one paper, as JSON
 python -m disprot_curation.triage.structure bench             # the benchmark split (cached after the first run)
+python -m disprot_curation.triage.structure weekly --top 50   # the real weekly lists
 ```
 
 ## 4. Benchmark against DisTriage
