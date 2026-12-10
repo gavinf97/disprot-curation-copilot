@@ -30,7 +30,8 @@ Before starting, read `references/annotation_guide.md` (DisProt's rules, short) 
 - **Working folder**: holds `main.txt` (the paper text), `paper.json` (its metadata) and the
   `output.json` you write. In a headless run it is the current directory. In an interactive
   session in this project, use `data/runs/manual/<PMID>/` and `cd` into it before running scripts.
-- `main.txt` is split by marker lines: `--- Section: <Type> | <heading> ---` for Europe PMC text,
+- `main.txt` is split by marker lines: `--- Section: <Type> | <heading> ---` for full-text XML
+  (`europepmc_xml`, or `ncbi_pmc_xml` when Europe PMC failed),
   where `<Type>` is the DisProt statement type (Results, Methods, Figure, ...), or
   `--- Page N ---` for a PDF.
 - **Scripts** are run as `<skill>/scripts/run <name> [options]`, where `<skill>` is the folder that

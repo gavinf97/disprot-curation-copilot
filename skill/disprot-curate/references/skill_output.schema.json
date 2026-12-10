@@ -14,7 +14,7 @@
       "description": "curatable: at least one annotation. not_curatable: the paper has no experimental evidence of disorder or a disorder function DisProt would accept. needs_full_text: only the abstract was available and it is not enough."
     },
     "verdict_reason": {"type": "string", "description": "One or two sentences on why."},
-    "text_source": {"type": "string", "enum": ["europepmc_xml", "pdf", "abstract_only", "none"]},
+    "text_source": {"type": "string", "enum": ["europepmc_xml", "ncbi_pmc_xml", "pdf", "abstract_only", "none"]},
     "proteins": {
       "type": "array",
       "description": "Every protein the paper gives experimental disorder evidence for, resolved to UniProt.",

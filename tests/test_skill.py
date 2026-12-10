@@ -241,6 +241,29 @@ def test_a_paper_that_cannot_be_fetched_fails_alone(monkeypatch, tmp_path):
     assert json.loads((tmp_path / "batch" / "123" / "run.json").read_text())["exit_status"] == "fetch_error"
 
 
+def test_ncbi_copy_is_used_when_europe_pmc_fails(monkeypatch, tmp_path):
+    import requests
+
+    from disprot_curation.papers import fetch
+
+    def down(pmcid):
+        raise requests.HTTPError("HTTP 500")
+
+    article = JATS[JATS.index("<article>"):]
+    monkeypatch.setattr(fetch, "epmc_record", lambda pmid: {"pmcid": "PMC1", "isOpenAccess": "Y", "title": "T"})
+    monkeypatch.setattr(fetch, "inbox_pdf", lambda pmid: None)
+    monkeypatch.setattr(fetch, "fulltext_xml", down)
+    monkeypatch.setattr(fetch, "ncbi_pmc_xml", lambda pmcid: f"<pmc-articleset>{article}</pmc-articleset>")
+    meta = fetch.prepare("123", tmp_path / "a")
+    assert meta["text_source"] == "ncbi_pmc_xml" and "NCBI PMC's copy" in meta["warnings"][0]
+    assert "typical of a disordered segment" in (tmp_path / "a" / "main.txt").read_text()
+    assert meta["third_party_models_allowed"]  # same article, same open-access licence
+    # NCBI has no full text either: the abstract is used, and the warning says why.
+    monkeypatch.setattr(fetch, "ncbi_pmc_xml", lambda pmcid: None)
+    meta = fetch.prepare("123", tmp_path / "b")
+    assert meta["text_source"] == "abstract_only" and "NCBI PMC has no full text" in meta["warnings"][0]
+
+
 def test_a_paid_batch_stops_at_its_spending_cap(monkeypatch, capsys):
     calls = []
 

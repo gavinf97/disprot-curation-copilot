@@ -3,7 +3,8 @@
 Sources, in order:
   1. Europe PMC full-text XML (open-access subset): split into Title, Abstract, Introduction,
      Methods, Results, Discussion, Conclusion, Figure, Table and Supplementary material chunks,
-     the statement types DisProt uses.
+     the statement types DisProt uses. If Europe PMC fails to serve it (it returns HTTP 500 for
+     some articles), NCBI PMC's copy of the same article XML is used instead.
   2. A PDF the curator added (`--pdf`, or data/papers/inbox/<PMID>.pdf): page-marked text with
      hidden text left out. The PDF is also copied beside the text for the review app.
   3. The abstract only, from Europe PMC.
@@ -34,6 +35,7 @@ from disprot_curation import config
 from disprot_curation.papers.text import section_marker
 
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
+NCBI_EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 SKILL_SCRIPTS = config.REPO_ROOT / "skill" / "disprot-curate" / "scripts"
 
 # Section titles -> DisProt statement types. The first rule that matches wins.
@@ -102,6 +104,18 @@ def fulltext_xml(pmcid: str) -> str | None:
     return text or None
 
 
+def ncbi_pmc_xml(pmcid: str) -> str | None:
+    """NCBI PMC's XML of the same article, cached: used only when Europe PMC fails to serve it.
+    None when NCBI gives no body (a publisher can withhold the full XML)."""
+    cached = _cache(f"{pmcid}.ncbi.xml")
+    if cached.exists():
+        return cached.read_text() or None
+    r = _get(NCBI_EFETCH, {"db": "pmc", "id": pmcid.upper().removeprefix("PMC"), "tool": "disprot-curation-copilot"})
+    text = r.text if r.status_code == 200 and "<body" in r.text else ""
+    cached.write_text(text)
+    return text or None
+
+
 # --- JATS XML to marked text -----------------------------------------------------------------
 
 def _local(tag) -> str:
@@ -157,7 +171,7 @@ def _float_chunk(el: ET.Element) -> tuple[str, str, str]:
 
 
 def jats_to_text(xml: str) -> str:
-    """Marked plain text from Europe PMC JATS XML."""
+    """Marked plain text from JATS article XML (Europe PMC's, or NCBI PMC's <pmc-articleset>)."""
     xml = re.sub(r"<!DOCTYPE[^>]*>", "", xml, flags=re.S)
     root = ET.fromstring(xml)
     chunks: list[tuple[str, str, str]] = []
@@ -262,12 +276,19 @@ def prepare(pmid: str, out: Path, pdf: Path | None = None, force: bool = False) 
         pdf_file = "paper.pdf"
 
     text, source = None, "none"
-    xml = fulltext_xml(pmcid) if pmcid else None
+    xml, xml_source = None, "europepmc_xml"
+    if pmcid:
+        try:
+            xml = fulltext_xml(pmcid)
+        except requests.RequestException as exc:  # e.g. HTTP 500 after retries; NCBI failing too stops the paper
+            xml, xml_source = ncbi_pmc_xml(pmcid), "ncbi_pmc_xml"
+            warnings.append(f"Europe PMC did not serve the full text ({exc}); "
+                            + ("this is NCBI PMC's copy of the article." if xml else "NCBI PMC has no full text either."))
     if xml:
         try:
-            text, source = jats_to_text(xml), "europepmc_xml"
+            text, source = jats_to_text(xml), xml_source
         except ET.ParseError as exc:
-            warnings.append(f"Europe PMC XML could not be parsed ({exc}).")
+            warnings.append(f"The full-text XML could not be parsed ({exc}).")
     if text is None and pdf_file:
         result = subprocess.run([sys.executable, str(SKILL_SCRIPTS / "extract_pdf_text.py"),
                                  str(out / "paper.pdf"), "--out", str(text_path)],
