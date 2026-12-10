@@ -126,7 +126,7 @@ legend { font-size: 0.85rem; color: var(--muted); padding: 0 0.3rem; }
 
 .novelty { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.12rem 0.5rem; border-radius: 4px; background: #eceff2; color: var(--muted); white-space: nowrap; }
 .nov-new_region, .nov-new_protein { background: var(--ok-soft); color: var(--ok); }
-.nov-new_term_on_region, .nov-new_evidence, .nov-boundary, .nov-term, .nov-evidence { background: var(--accent-soft); color: var(--accent); }
+.nov-new_term_on_region, .nov-new_evidence, .nov-boundary_variant, .nov-boundary, .nov-term, .nov-evidence { background: var(--accent-soft); color: var(--accent); }
 .nov-conflict, .nov-possible_error { background: var(--warn-soft); color: var(--warn); }
 .nov-missing_statement, .nov-missing_xref, .nov-missing_region { background: #f1eafa; color: #5b3a8a; }
 

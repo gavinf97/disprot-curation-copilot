@@ -15,6 +15,7 @@ const NOVELTY = {
   new_region: "No DisProt region overlaps this one",
   new_term_on_region: "DisProt has this region with another term",
   new_evidence: "DisProt has this region and term with other evidence",
+  boundary_variant: "DisProt has this term and evidence from this paper, with other boundaries",
   duplicate: "DisProt already has this region, term and evidence",
   conflict: "Overlaps a DisProt region with different boundaries or a conflicting term",
   unknown: "Not compared with DisProt",

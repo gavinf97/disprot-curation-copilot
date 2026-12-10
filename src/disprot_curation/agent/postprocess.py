@@ -92,9 +92,13 @@ def novelty(snapshot: Snapshot | None, acc: str, rng: tuple[int, int] | None, te
     ids = sorted({r["region_id"] for j, r in same_group if j >= 0.5})
     result = {"existing_region_ids": ids, "best_overlap": round(best, 3), "snapshot": kind}
     close = [r for j, r in same_group if j >= 0.5]
-    if any(r["term_id"] == term_id and r["ec_id"] == ec_id and str(r.get("reference_id")) == str(pmid)
-           and _jaccard(rng, (r["start"], r["end"])) >= 0.8 for r in close):
+    same_source = [r for r in close if r["term_id"] == term_id and r["ec_id"] == ec_id
+                   and str(r.get("reference_id")) == str(pmid)]
+    if any(_jaccard(rng, (r["start"], r["end"])) >= 0.8 for r in same_source):
         return {"class": "duplicate", **result}
+    # Same paper, term and evidence, different boundaries: a correction to propose, not new evidence.
+    if same_source:
+        return {"class": "boundary_variant", **result}
     # DisProt may hold both states for one region (they depend on conditions), so agreeing with
     # any existing region is new evidence; only opposing all of them is a conflict.
     if any(r["term_id"] == term_id for r in close):

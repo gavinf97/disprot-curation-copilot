@@ -173,6 +173,7 @@ def _region(start, end, term="IDPO:0000002", ec="ECO:0006165", ref="123", ns="St
     ([], "IDPO:0000002", "new_region"),
     ([_region(1, 40)], "IDPO:0000002", "duplicate"),
     ([_region(1, 40, ref="999")], "IDPO:0000002", "new_evidence"),
+    ([_region(1, 30)], "IDPO:0000002", "boundary_variant"),  # same paper, term and evidence; 1-40 vs 1-30
     ([_region(1, 40, term="IDPO:0000006")], "IDPO:0000002", "conflict"),
     ([_region(1, 40, term="IDPO:0000006"), _region(1, 40, ref="999")], "IDPO:0000002", "new_evidence"),
     ([_region(1, 40, term="IDPO:0000004")], "IDPO:0000002", "new_term_on_region"),

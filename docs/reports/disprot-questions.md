@@ -25,7 +25,10 @@ infrastructure are shared with the team directly, not here.*
 2. **Statements.** Which statement types may be used, and is a statement from a figure legend or
    table acceptable on its own? Is there a maximum length?
 3. **Isoforms.** When a paper studies a non-canonical isoform, is the annotation mapped to the
-   canonical sequence or to the isoform accession?
+   canonical sequence or to the isoform accession? For the canonical sequence itself, the public
+   release uses both forms: 11 entries are filed under `P12345-1` and the rest under `P12345`
+   (for example, the current Nogo entry DP01855 is `Q9NQC3-1`, while the obsolete DP00524 was
+   `Q9NQC3`). Our tools treat the two forms as one protein. Which form should new annotations use?
 4. **Function regions shorter than 5 residues.** The guidelines widen them (an ATG8-interacting
    motif at 14-17 became 13-18). Is there a preferred way to widen: one residue on each side, or
    only up to 5?

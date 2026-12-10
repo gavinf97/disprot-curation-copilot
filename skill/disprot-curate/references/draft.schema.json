@@ -101,7 +101,7 @@
       "type": "object",
       "required": ["class"],
       "properties": {
-        "class": {"type": "string", "enum": ["new_protein", "new_region", "new_term_on_region", "new_evidence", "duplicate", "conflict", "unknown"]},
+        "class": {"type": "string", "enum": ["new_protein", "new_region", "new_term_on_region", "new_evidence", "boundary_variant", "duplicate", "conflict", "unknown"]},
         "existing_region_ids": {"type": "array", "items": {"type": "string"}},
         "best_overlap": {"type": ["number", "null"]},
         "snapshot": {"type": "string"}
