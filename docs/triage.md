@@ -99,6 +99,20 @@ raw reply. Re-running the same command calls only what is missing; `parse_error`
 errors are retried. Editing the criteria changes the sha256, so old answers are never mixed with
 new ones. One run at a time per events file (a lock).
 
+**The structure signal** (`triage/structure.py`, free, no model). The LLM reads only the
+abstract, and the abstract of a crystal or cryo-EM paper rarely mentions disorder. Yet 41% of the
+DisProt papers in DisTriage's test split are curated only from residues missing in such a
+structure, and the first LLM run rejected 91% of them. So code checks the structure itself:
+PDBe's search index lists the PDB entries whose primary citation is the paper, and SIFTS gives
+each entry's residues without coordinates in UniProt numbering, without tags or linkers. A paper
+with a stretch of at least 10 such residues (DisProt's minimum for a structural-state region) is
+labelled `structure_only_missing_residues` when the LLM rejected it.
+
+```
+python -m disprot_curation.triage.structure pmid 22281744     # one paper, as JSON
+python -m disprot_curation.triage.structure bench             # the benchmark split (cached after the first run)
+```
+
 ## 4. Benchmark against DisTriage
 
 ```

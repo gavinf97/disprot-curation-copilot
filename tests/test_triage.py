@@ -692,3 +692,57 @@ def test_frozen_split_matches_its_manifest():
     assert len(rows) == manifest["counts"]["total"]
     assert {r["label"] for r in rows} <= {"positive", "negative", "far_negative"}
     assert list(rows[0]) == list(gold.SPLIT_COLUMNS)
+
+
+# ── structure signal (triage/structure.py) ───────────────────────────────────────────────────
+
+
+def test_structure_signal_combines_with_llm_labels():
+    from disprot_curation.triage import structure
+
+    assert structure.combine("not_relevant", True) == "structure_only_missing_residues"
+    assert structure.combine("undeterminable", True) == "structure_only_missing_residues"
+    assert structure.combine("not_relevant", False) == "not_relevant"
+    assert structure.combine("curatable_experimental", True) == "curatable_experimental"
+    assert structure.combine(None, True) is None  # unanswered stays unanswered
+
+
+def test_structure_signal_counts_long_unobserved_stretches_only(tmp_path, monkeypatch):
+    from disprot_curation.coords import net, sifts
+    from disprot_curation.triage import structure
+
+    monkeypatch.setattr(net, "cache_dir", lambda name: (tmp_path / name).mkdir(exist_ok=True) or tmp_path / name)
+    monkeypatch.setattr(structure, "pdb_ids_for_pmid", lambda pmid: {"10": ["1abc"], "11": ["2xyz"], "12": []}[pmid])
+
+    class R:
+        def __init__(self, acc):
+            self.acc = acc
+
+    monkeypatch.setattr(sifts, "residue_map", lambda pdb: {"A": [R("P11111"), R(None)]})
+    segs = {"1abc": [{"start": 5, "end": 20, "length": 16, "where": "N-terminal", "short": False}],
+            "2xyz": [{"start": 5, "end": 9, "length": 5, "where": "internal", "short": True}]}
+    monkeypatch.setattr(sifts, "missing_residues",
+                        lambda pdb, acc, min_length=10: {"chains": [{"chain": "A", "unobserved": segs[pdb]}]})
+    long_gap, short_gap, no_pdb = structure.signal("10"), structure.signal("11"), structure.signal("12")
+    assert long_gap["positive"] and long_gap["segments"][0]["acc"] == "P11111"
+    assert not short_gap["positive"] and short_gap["entries_checked"] == ["2xyz"]
+    assert not no_pdb["positive"] and no_pdb["pdb_ids"] == []
+    assert json.loads((tmp_path / "structure_signal" / "10.json").read_text())["positive"]  # cached
+
+
+def test_report_gives_structure_systems_one_column(tmp_path, monkeypatch):
+    monkeypatch.setattr(benchmark, "split_info", _split_info)
+    monkeypatch.setattr(benchmark, "weekly_block", lambda *a, **k: None)
+    monkeypatch.setattr(benchmark, "disprot_evidence_kinds", lambda pmids: {p: "missing residues only" for p in pmids})
+    baseline = {**benchmark.baseline_result(ROWS), "_file": "triage_distriage_x.json"}
+    labels = {p: ("structure_only_missing_residues" if p in ("1", "3") else "not_relevant") for p in LABELS}
+    derived = {"system": "structure-signal", "_file": "triage_structure-signal_x.json", "n_events_used": 0,
+               "list_price_usd": 0.0, "structure_signal": {"min_length": 10, "n_with_pdb": 3, "n_positive": 2,
+                                                           "n_errors": 0},
+               "contexts": benchmark.evaluate(ROWS, labels),
+               "items": [{"pmid": r["pmid"], "label": r["label"], "distriage_score": r["distriage_score"],
+                          "llm_label": labels[r["pmid"]]} for r in ROWS]}
+    text = benchmark.render_report(baseline, [derived])
+    assert "| structure-signal |" in text and "structure-signal strict" not in text
+    assert "**Structure signal**" in text and "| + structure-signal |" in text
+    assert "## Which DisProt papers are missed" in text and "| missing residues only | 3 | 2 (0.67) |" in text

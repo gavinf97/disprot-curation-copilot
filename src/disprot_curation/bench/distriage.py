@@ -8,7 +8,9 @@ experiment/data/pmid/DisProt Training Datasets.xlsx. Its sheets:
 * 'Negative pmid': PMID, LitSuggest score, comment. Papers a literature-recommendation model
   ranked as candidates but DisProt curators did not curate: hard negatives. Rows commented
   'borderline' are doubtful and are dropped here;
-* 'Far-negative pmid': random PubMed papers (too easy to be useful as negatives).
+* 'Far-negative pmid': random PubMed papers. Not used here: the curation benchmark's negatives
+  should look curatable at first sight. (They are not trivially easy for triage: at its threshold
+  DisTriage passes about 5% of them, much as for the hard negatives; docs/reports/triage-benchmark.md.)
 
 The file is downloaded once (GET, raw.githubusercontent.com) into data/cache/distriage/ and its
 sha256 goes into the split manifest.

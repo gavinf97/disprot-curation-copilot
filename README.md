@@ -16,6 +16,7 @@ additions and fixes, each backed by a quote from the paper. It never changes the
 
 ```
 DisTriage weekly list (SIBiLS) ─▶ intake ─▶ LLM triage (abstract only, DeepSeek or GLM)
+                                            + structure signal (PDBe and SIFTS, in code)
                                                   │
                          paper text: Europe PMC open-access XML, or a PDF the curator adds
                                                   │
@@ -57,7 +58,7 @@ Then:
 | Re-triage it with a cheap model (asks for a spending cap) | `disprot-curation triage --help` |
 | Draft annotations for one paper, interactively | in Claude Code, in this folder: `/disprot-curate 12345678` |
 | Draft annotations for a list of papers, unattended | `disprot-curation agent-run --help` |
-| Open the review app | `disprot-curation review` then <http://127.0.0.1:8765> |
+| Open the review app | `disprot-curation review` (or `docker compose up --build`), then <http://127.0.0.1:8765> |
 | Export approved annotations | `disprot-curation export` |
 
 `disprot-curation --help` lists every command.
@@ -66,6 +67,10 @@ Then:
 
 - [docs/architecture.md](docs/architecture.md): components, data formats and folders
 - [docs/safety.md](docs/safety.md): how DisProt and private data are protected
+- [docs/triage.md](docs/triage.md): intake, the LLM triage layer and the structure signal
+- [docs/running-the-agent.md](docs/running-the-agent.md): running the curation agent, with Claude
+  or a cheaper model
+- [docs/review-app.md](docs/review-app.md): the review app and the export
 - [docs/benchmarking.md](docs/benchmarking.md): how triage, residue mapping, curation and
   review-existing mode are measured
 - [skill/disprot-curate/SKILL.md](skill/disprot-curate/SKILL.md): what the curation agent does,
@@ -76,7 +81,10 @@ Then:
 
 ## Licence
 
-Code: MIT. DisProt data are CC BY 4.0 and are not stored in this repository; the snapshot is
-built locally from the public API. The agent follows DisProt's published curation guidelines:
+Code: MIT. DisProt data are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The full
+snapshot is built locally from the public API and never committed; the benchmark files in
+`benchmarks/` hold small extracts of the public release (PMIDs, region ids, coordinates and terms),
+credited to DisProt (Aspromonte et al., *Nucleic Acids Research* 2024,
+[doi:10.1093/nar/gkad928](https://doi.org/10.1093/nar/gkad928)). The agent follows DisProt's published curation guidelines:
 Quaglia et al., "Best practices for the manual curation of intrinsically disordered proteins in
 DisProt", *Database* 2024, [doi:10.1093/database/baae009](https://doi.org/10.1093/database/baae009).

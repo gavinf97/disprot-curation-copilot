@@ -287,6 +287,14 @@ def llm_result(rows: list[dict], model: str, events: list[dict], criteria_sha: s
     }
 
 
+def latest_structure_weekly() -> dict | None:
+    """The newest benchmarks/results/structure_weekly_<date>.json (triage/structure.py weekly)."""
+    files = sorted(results_dir().glob("structure_weekly_*.json"))
+    if not files:
+        return None
+    return {**json.loads(files[-1].read_text(encoding="utf-8")), "_file": files[-1].name}
+
+
 def latest_results_files() -> dict[str, dict]:
     """{system: newest results JSON} from benchmarks/results/; a full run always beats a trial."""
     out: dict[str, tuple[tuple, dict]] = {}
@@ -317,6 +325,81 @@ def _p(x) -> str:
     return "<0.001" if x < 0.001 else f"{x:.3f}"
 
 
+def _derived(r: dict) -> bool:
+    """Systems made in code from saved labels and the structure signal (triage/structure.py).
+    Their only positive class is the lenient one, so they get one column."""
+    return "structure_signal" in r
+
+
+def _variants(r: dict) -> tuple[str, ...]:
+    return ("lenient",) if _derived(r) else ("lenient", "strict")
+
+
+def _col(r: dict, v: str) -> str:
+    return r["system"] if _derived(r) else f"{r['system']} {v}"
+
+
+MISSING_RESIDUE_ECO = frozenset({"ECO:0006220", "ECO:0006224", "ECO:0006187", "ECO:0006189", "00130"})
+EVIDENCE_KINDS = ("missing residues only", "missing residues and other evidence", "other evidence only",
+                  "not in the public release")
+
+
+def disprot_evidence_kinds(pmids) -> dict[str, str] | None:
+    """For each PMID, the kind of evidence the public DisProt release cites it for: only missing
+    residues in an X-ray or cryo-EM structure (ECO:0006220, ECO:0006224, their predecessors
+    ECO:0006187, ECO:0006189 and the legacy code 00130), those and other methods, or other methods
+    only. None without a public snapshot."""
+    import sqlite3
+
+    from disprot_curation.snapshot.reader import Snapshot
+
+    try:
+        snap = Snapshot.open("public")
+        rows = snap.conn.execute("SELECT reference_id, ec_id FROM regions WHERE reference_source = 'pmid' "
+                                 "AND obsolete = 0").fetchall()
+    except (FileNotFoundError, sqlite3.Error):
+        return None
+    evidence: dict[str, set] = {}
+    for pmid, ec in rows:
+        evidence.setdefault(str(pmid), set()).add(ec)
+    out = {}
+    for pmid in pmids:
+        ecs = evidence.get(str(pmid))
+        out[pmid] = (EVIDENCE_KINDS[3] if not ecs else EVIDENCE_KINDS[0] if ecs <= MISSING_RESIDUE_ECO
+                     else EVIDENCE_KINDS[1] if ecs & MISSING_RESIDUE_ECO else EVIDENCE_KINDS[2])
+    return out
+
+
+def evidence_section(llms: list[dict]) -> list[str]:
+    """Which DisProt papers each system keeps (lenient), by the evidence DisProt cites them for."""
+    if not llms:
+        return []
+    positives = [i["pmid"] for i in llms[0]["items"] if i["label"] == "positive"]
+    kinds = disprot_evidence_kinds(positives)
+    if kinds is None:
+        return []
+    lines = ["## Which DisProt papers are missed", "",
+             "Every positive of the split, grouped by the evidence the public DisProt release cites it for. Each cell "
+             "is the number the system keeps (lenient), with the share kept. A paper curated only from residues "
+             "missing in a crystal or cryo-EM structure rarely mentions disorder in its abstract, so an "
+             "abstract-only reader cannot find it; the structure signal looks for the deposited structure "
+             "instead.", ""]
+    lines.append("| DisProt evidence for the paper | papers | " + " | ".join(r["system"] for r in llms) + " |")
+    lines.append("|---|---:|" + "---:|" * len(llms))
+    for kind in EVIDENCE_KINDS:
+        members = [p for p in positives if kinds[p] == kind]
+        if not members:
+            continue
+        cells = []
+        for r in llms:
+            labels = {i["pmid"]: i["llm_label"] for i in r["items"]}
+            kept = sum(1 for p in members if labels.get(p) in POSITIVE)
+            cells.append(f"{kept} ({kept / len(members):.2f})")
+        lines.append(f"| {kind} | {len(members)} | " + " | ".join(cells) + " |")
+    lines.append("")
+    return lines
+
+
 def render_report(baseline: dict, llms: list[dict]) -> str:
     split = baseline["split"]
     counts = split["counts"]
@@ -345,6 +428,22 @@ def render_report(baseline: dict, llms: list[dict]) -> str:
     add("- **LLM**: reads title, journal, year and abstract only (Europe PMC), with `criteria/TRIAGE_CRITERIA.md`. "
         "Lenient positive = `curatable_experimental` or `structure_only_missing_residues`; strict = "
         "`curatable_experimental`. `undeterminable` counts as negative; parse errors are left out and counted.")
+    derived = [r for r in llms if _derived(r)]
+    if derived:
+        sig = derived[0]["structure_signal"]
+        add("- **Structure signal** (computed in code, no model; `triage/structure.py`): does the paper deposit "
+            "its own PDB structure (PDBe: entries whose primary citation is the PMID) with a stretch of at least "
+            f"{sig['min_length']} residues of a UniProt protein that has no coordinates (SIFTS; tags and linkers "
+            "excluded)? The 10-residue minimum is DisProt's rule for structural-state regions; nothing is fitted "
+            f"to these labels. {sig['n_with_pdb']} split papers deposit a structure, {sig['n_positive']} have such "
+            f"a stretch ({sig['n_errors']} could not be checked). `structure-signal` keeps only those papers; "
+            "`<model>+structure` keeps the LLM's label, except that a paper it rejected but which has the signal "
+            "becomes `structure_only_missing_residues` (no new model calls). It was added after reading the "
+            "errors of the first LLM run on this split, so a fresh split should confirm it.")
+        if sig.get("negatives_with_pdb") == 0:
+            add("  **Caveat**: none of the split's negatives deposits a structure, so the split cannot show how "
+                "often the signal fires on structure papers DisProt would not curate; see the weekly check at "
+                "the end.")
     add("- **Uncertainty**: 95% bootstrap intervals (1,000 resamples, fixed seed) in brackets; McNemar's exact "
         "paired test against DisTriage on the same items.")
     add("")
@@ -394,8 +493,8 @@ def render_report(baseline: dict, llms: list[dict]) -> str:
         header = "| Metric | DisTriage (score >= 0.5) |"
         sep = "|---|---|"
         for r in llms:
-            header += f" {r['system']} lenient | {r['system']} strict |"
-            sep += "---|---|"
+            header += "".join(f" {_col(r, v)} |" for v in _variants(r))
+            sep += "---|" * len(_variants(r))
         if not llms:
             header += " LLM lenient | LLM strict |"
             sep += "---|---|"
@@ -406,17 +505,15 @@ def render_report(baseline: dict, llms: list[dict]) -> str:
             row = f"| {metric} | {_ci(a, metric)} |"
             for r in llms:
                 lb = r["contexts"][name].get("llm")
-                row += (f" {_ci(lb['lenient'], metric)} | {_ci(lb['strict'], metric)} |" if lb else " n/a | n/a |")
+                row += "".join(f" {_ci(lb[v], metric) if lb else 'n/a'} |" for v in _variants(r))
             if not llms:
                 row += " pending | pending |"
             add(row)
         row = f"| TP / FP / FN / TN | {a['tp']} / {a['fp']} / {a['fn']} / {a['tn']} |"
         for r in llms:
             lb = r["contexts"][name].get("llm")
-            if lb:
-                row += "".join(f" {lb[v]['tp']} / {lb[v]['fp']} / {lb[v]['fn']} / {lb[v]['tn']} |" for v in ("lenient", "strict"))
-            else:
-                row += " n/a | n/a |"
+            row += "".join(f" {lb[v]['tp']} / {lb[v]['fp']} / {lb[v]['fn']} / {lb[v]['tn']} |" if lb else " n/a |"
+                           for v in _variants(r))
         if not llms:
             row += " pending | pending |"
         add(row)
@@ -433,9 +530,11 @@ def render_report(baseline: dict, llms: list[dict]) -> str:
             add("")
             add(f"`{r['system']}`: {lb['n_answered']} of {lb['n_items']} answered (DisTriage on those same items: "
                 f"F1 {_n(same['f1'])}, recall {_n(same['recall'])}, specificity {_n(same['specificity'])}). "
-                f"McNemar vs DisTriage, lenient: {ml['only_a_correct']} items only the LLM got right, "
-                f"{ml['only_b_correct']} only DisTriage, p = {_p(ml['p_exact'])}; strict: {ms['only_a_correct']} vs "
-                f"{ms['only_b_correct']}, p = {_p(ms['p_exact'])}.")
+                f"McNemar vs DisTriage{'' if _derived(r) else ', lenient'}: {ml['only_a_correct']} items only "
+                f"{'this system' if _derived(r) else 'the LLM'} got right, {ml['only_b_correct']} only DisTriage, "
+                f"p = {_p(ml['p_exact'])}" + ("." if _derived(r) else
+                                              f"; strict: {ms['only_a_correct']} vs {ms['only_b_correct']}, "
+                                              f"p = {_p(ms['p_exact'])}."))
             add("")
             add("| True label | " + " | ".join(c.replace("_", " ") for c in list(CLASSES) + ["parse_error", MISSING]) + " |")
             add("|---|" + "---:|" * (len(CLASSES) + 2))
@@ -451,14 +550,16 @@ def render_report(baseline: dict, llms: list[dict]) -> str:
             alone = sl["distriage_alone"]
             add("| DisTriage alone | " + " | ".join(_n(alone["precision_at_k"][str(k)], 2) for k in KS) +
                 f" | {_n(alone['at_threshold']['precision'])} | {_n(alone['at_threshold']['recall'])} | - | - |")
-            for v in DROP:
+            for v in _variants(r):
                 s = sl[v]
-                add(f"| + LLM {v} | " + " | ".join(_n(s["precision_at_k"][str(k)], 2) for k in KS) +
+                add(f"| + {r['system'] if _derived(r) else 'LLM ' + v} | " +
+                    " | ".join(_n(s["precision_at_k"][str(k)], 2) for k in KS) +
                     f" | {_n(s['at_threshold']['precision'])} | {_n(s['at_threshold']['recall'])} | "
                     f"{_n(s['recall_given_up'])} | {s['removed_above_threshold']['positives']} / "
                     f"{s['removed_above_threshold']['negatives']} |")
         add("")
 
+    lines.extend(evidence_section(llms))
     add("## DisTriage's reported test metrics, reproduced")
     add("")
     add("From `experiment/model/summary.json` in the DisTriage repository; recomputed here on the frozen split.")
@@ -491,6 +592,19 @@ def render_report(baseline: dict, llms: list[dict]) -> str:
                     f"{wl['weak_positives_triaged']} weak positives triaged, dropped by the lenient filter: "
                     f"{wl['weak_positives_dropped']['lenient']}, by the strict filter: "
                     f"{wl['weak_positives_dropped']['strict']}.")
+        sw = latest_structure_weekly()
+        if sw:
+            k10, ktop = sw["by_top_k"].get("10"), sw["by_top_k"].get(str(sw["top"]))
+            sp, wp = sw["signal_among_weak_positives"], sw["weak_positives_among_signal"]
+            add(f"- Structure signal on the top {sw['top']} of each valid week ({sw['weeks']} weeks, "
+                f"{sw['listings']:,} listings; {sw['_file']}): {ktop['with_structure']['share']:.0%} of the "
+                f"listings deposit a PDB structure and {ktop['with_signal']['share']:.0%} have a stretch of at "
+                f"least 10 unobserved residues" + (f" (top 10: {k10['with_structure']['share']:.0%} and "
+                                                   f"{k10['with_signal']['share']:.0%})" if k10 else "") +
+                f". Of the {sp['n']} weak positives in these top lists, {sp['k']} have the signal; of the "
+                f"{wp['n']} papers with the signal, {wp['k']} are already in DisProt. The rest are papers a "
+                "curator should judge: under DisProt's rules a long unobserved stretch is curatable, but "
+                "the team may not want structure-only papers first.")
         if not any((r.get("weekly_weak_labels") or {}).get("llm") for r in llms):
             add("- LLM part: pending. Triage the weekly papers in the queue (`python -m disprot_curation.triage.runner`), "
                 "then re-run `benchmark report`.")
@@ -505,6 +619,7 @@ def render_report(baseline: dict, llms: list[dict]) -> str:
     add("python -m disprot_curation.triage.benchmark run --model deepseek-v4-flash --estimate")
     add("python -m disprot_curation.triage.benchmark run --model deepseek-v4-flash --max-usd 3 --confirm")
     add("python -m disprot_curation.triage.benchmark run --model glm-5.3-flash --max-usd 3 --confirm")
+    add("python -m disprot_curation.triage.structure bench           # free; adds the structure-signal columns")
     add("python -m disprot_curation.triage.benchmark report")
     add("```")
     add("")
