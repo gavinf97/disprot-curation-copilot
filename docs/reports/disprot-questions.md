@@ -32,6 +32,9 @@ infrastructure are shared with the team directly, not here.*
    release uses both forms: 11 entries are filed under `P12345-1` and the rest under `P12345`
    (for example, the current Nogo entry DP01855 is `Q9NQC3-1`, while the obsolete DP00524 was
    `Q9NQC3`). Our tools treat the two forms as one protein. Which form should new annotations use?
+   On the development split, DisProt filed the unmodelled tails of FGF12 and FGF13 from PMID
+   25232683 under isoform 2 of each (`P61328-2`, `Q92913-2`) in isoform numbering, while SIFTS
+   maps the structures to the canonical entries.
 4. **Function regions shorter than 5 residues.** The guidelines widen them (an ATG8-interacting
    motif at 14-17 became 13-18). Is there a preferred way to widen: one residue on each side, or
    only up to 5?
@@ -87,6 +90,17 @@ obsolete in DisProt (21 deleted, 9 merged, 2 demerged). The list is in
 sequences stay in UniParc, so each entry can be checked for a current accession with the same
 sequence. Until then, an annotation made under a current accession does not match the entry (this
 cost the agent one paper on the development split).
+
+**Regions that look misnumbered.** DP03391 (C9ZXG5, trypanosome glutaredoxin 1, *T. b.
+gambiense*, 212 residues) has five regions from PMID 30209332 at 42-75, 42-76 and 65-76. They are
+the paper's numbers, but the paper numbers the 184-residue *T. brucei* protein (Q2UZM9), which
+starts 28 residues later. Of 47 residue names in the paper, 32 match C9ZXG5 shifted by 28 and 2
+unshifted. The sequence DisProt stores for DP03391 is C9ZXG5's, which has not changed in
+UniProt, so on it 42-76 is a different stretch from the paper's disordered N-terminal
+extension (70-104). The curation agent found this on the development split
+([curation-dev.md](curation-dev.md)). Checking the residues named in each statement against the
+entry's sequence would find other such cases; this project's mapping code can run that check
+over the public release.
 
 ## 5. Public API and downloads
 
