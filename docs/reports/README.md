@@ -8,6 +8,7 @@
 | [triage-benchmark.md](triage-benchmark.md) | DisTriage alone vs DisTriage plus a cheap-model second triage layer |
 | [coordinate-validation.md](coordinate-validation.md) | How often SIFTS reproduces DisProt's missing-residue regions |
 | [harness-trials.md](harness-trials.md) | First runs of the curation skill, unattended, on DeepSeek and GLM |
+| [curation-dev.md](curation-dev.md) | The curation agent on the 40-paper development split: scores, errors, questions for curators |
 
 All figures come from public data (the public DisProt release, Europe PMC, UniProt, PDBe,
 DisTriage's public files). The way each benchmark is run is in [../benchmarking.md](../benchmarking.md).
