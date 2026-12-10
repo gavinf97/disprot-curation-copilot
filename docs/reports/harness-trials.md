@@ -1,7 +1,7 @@
 # Harness trials: the curation skill on three papers
 
 December 2026. Three open-access papers, run through the unattended harness with low-cost
-models. The trials check that the harness works end to end (paper in, checked drafts out), that
+models and, in the last round, with Claude Opus on a subscription. The trials check that the harness works end to end (paper in, checked drafts out), that
 the sandbox holds, and what a paper costs. **Three papers are not a benchmark.** These papers were
 then used to fix the skill, so they are kept out of every benchmark split
 (`DEVELOPMENT_PMIDS` in `bench/splits.py`). The benchmark itself is described in
@@ -13,9 +13,10 @@ then used to fix the skill, so they are kept out of every benchmark split
   skill and the restrictions in [running-the-agent.md](../running-the-agent.md). Every run is
   unattended, one folder per paper, with no web access. The agent never sees DisProt's
   annotations: novelty against DisProt is computed afterwards in code.
-- **Models**: DeepSeek V4 Flash and V4 Pro, and Z.ai GLM 5.3 Flash. Each is reached through the
-  provider's Anthropic-compatible endpoint with the provider's own API key. Claude Opus (on a
-  curator's own subscription) has not been run yet.
+- **Models**: DeepSeek V4 Flash and V4 Pro, and Z.ai GLM 5.3 Flash, each reached through the
+  provider's Anthropic-compatible endpoint with the provider's own API key; and Claude Opus 5.5,
+  run through Claude Code's own login on a Claude subscription, as a curator would run it, with
+  no API key.
 - **Papers** (all open access, CC BY):
 
 | PMID | Protein | What DisProt has from it |
@@ -28,7 +29,7 @@ then used to fix the skill, so they are kept out of every benchmark split
   against the frozen gold of these three papers (9 regions). A predicted region matches a DisProt
   region when they overlap with Jaccard at least 0.5, in the same protein and DisProt group.
 
-## Three rounds
+## Four rounds
 
 **Round 1** (9-10 Dec) ran on paper text with a bug: the Europe PMC XML converter dropped the
 text after the first inline link in each paragraph, such as a figure or citation link. The
@@ -44,6 +45,14 @@ what DisProt curators do: they annotate 91% of such segments
 missing-residue script takes all of a paper's PDB entries at once and merges the segments that
 overlap.
 
+**Round 4** (10 Dec, DeepSeek V4 Flash and Claude Opus 5.5) used the skill as it stood after the
+first run on the dev split ([curation-dev.md](curation-dev.md)), which added two things. When
+Europe PMC fails to serve a paper's full text, NCBI PMC's copy is used instead. And `paper.json`
+lists the PDB entries that PDBe links to the paper, so the agent can find missing residues even
+when the text does not name the entries. Neither changes these three papers: Europe PMC served
+all three, and the Kif7 paper names the same two entries that PDBe lists (4A14 and 2XT3). Round 4
+is therefore mainly the first Opus run, with Flash beside it on the same skill.
+
 ## Results
 
 | Run | Model | Papers done | Drafts | Quotes verified | Region precision | Region recall | Region F1 | Residue F1 | Cost (3 papers) | Minutes per paper |
@@ -55,6 +64,8 @@ overlap.
 | Round 2 | DeepSeek V4 Pro | 3/3 | 11 | 20/20 | 0.82 | 1.00 | 0.90 | 1.00 | $0.206 | 1.9 |
 | Round 2† | GLM 5.3 Flash | 3/3 | 13 | 26/26 | 0.69 | 1.00 | 0.82 | 0.99 | $0.139 | 7.8 |
 | Round 3 | DeepSeek V4 Flash | 3/3 | 13 | 29/29 | 0.69 | 1.00 | 0.82 | 1.00 | $0.101‡ | 1.7 |
+| Round 4 | DeepSeek V4 Flash | 3/3 | 12 | 25/25 | 0.75 | 1.00 | 0.86 | 1.00 | $0.098‡ | 1.6 |
+| Round 4 | Claude Opus 5.5 | 3/3 | 14 | 28/28 | 0.64 | 1.00 | 0.78 | 1.00 | $2.615§ | 1.7 |
 
 \* GLM's round 1 overlapped the change of skill: all three papers had the truncated text, and the
 third (Kif7) already used the new missing-residue rule, so it found both segments.
@@ -63,12 +74,17 @@ third (Kif7) already used the new missing-residue rule, so it found both segment
 commands a headless run allows. It saves wasted turns and does not change what is annotated.
 Rounds 1 and 2 did not have the multi-entry step.
 
-‡ Round 3 ran in DeepSeek's peak hours, at double the price; at the off-peak rate it would have
-cost about $0.050.
+‡ Rounds 3 and 4 ran in DeepSeek's peak hours, at double the price; at the off-peak rate they
+would have cost about $0.050 and $0.049.
 
-Costs are computed from the tokens at each provider's list price, at the off-peak rate for
-DeepSeek except where marked ‡. Claude Code's own cost figure assumes Anthropic's prices; it is kept in each `run.json`
-but not used. No draft was blocked by the checks. Every residue number was confirmed by code
+§ Opus ran on a Claude subscription, so no money was charged per paper; each paper used part of
+the plan's usage limits instead. The figure is Claude Code's estimate of what the same tokens
+would cost at Anthropic's API prices: $0.40 for Kif7, $0.52 for perilipin-1 and $1.70 for E7.
+
+For DeepSeek and GLM, costs are computed from the tokens at the provider's list price, at the
+off-peak rate for DeepSeek except where marked ‡. Claude Code's own cost figure assumes
+Anthropic's prices, so for those models it is kept in each `run.json` but not used; for Opus it
+is the figure shown. No draft was blocked by the checks. Every residue number was confirmed by code
 (UniProt for stated ranges, SIFTS for missing residues).
 
 What changed between rounds:
@@ -101,6 +117,18 @@ What changed between rounds:
   by low pH in trifluoroethanol. Its own notes say the helix is only about 20% populated. Whether
   DisProt annotates such transitions is a curation rule to settle, not something the model can
   decide.
+- **In round 4, Opus and Flash both found all nine regions** with exact boundaries and the same
+  IDPO and evidence terms as DisProt, and neither made a duplicate. Flash made 3 extras and Opus
+  5. Both proposed the AUC evidence for E7 1-40 and the DLS evidence for perilipin-1 406-517
+  again. Opus also gave AUC for the two E7 peptides the paper tested on their own (1-20 and
+  16-40), and a disorder-to-order transition at 17-29 by NMR, which its own notes describe as a
+  transient, partly populated helix seen only in trifluoroethanol: the same question as round 3's
+  transitions. Flash again added a pre-molten globule *state* for perilipin-1 beside DisProt's
+  *transition*.
+- **Opus took fewer steps but cost far more.** It used 11 to 27 turns a paper against 21 to 43
+  for Flash, in about the same time (1.7 against 1.6 minutes a paper). At API prices its three
+  papers would have cost $2.61, about 27 times what Flash cost at DeepSeek's peak rate. On a
+  subscription that money is not charged, but the usage counts against the plan's limits.
 - From round 2 on, region boundaries were exact for every matched region except one: in round 2
   Pro gave 260-273 for DisProt's 261-273.
 - **GLM is slow.** It took 7.8 minutes a paper against 1.3 to 1.9 for DeepSeek, and cost more
@@ -125,13 +153,17 @@ database address was in the agent's environment.
 
 - The harness works with third-party models: all papers finished, the output was valid against
   the schema, and every quote was found in the paper.
-- Cheap models can do this: DeepSeek V4 Flash costs about two cents a paper. Pro was the most
-  precise in round 2 (0.82, against 0.69 for GLM and 0.64 for Flash), but n = 3 and most extras
-  are evidence a curator has yet to judge.
+- Cheap models can do this: DeepSeek V4 Flash costs about two cents a paper off-peak. Pro was the
+  most precise in round 2 (0.82, against 0.69 for GLM and 0.64 for Flash), but n = 3 and most
+  extras are evidence a curator has yet to judge.
+- Opus runs unattended on a curator's own subscription, with nothing but Claude Code's login. On
+  these three papers it matched Flash's recall with two more extras, so nothing here says it is
+  better or worse: the dev split has to decide that.
 - It does not show accuracy at scale. That is what the frozen test split (150 papers), the
   negatives (30 papers) and the closed-book baseline in [benchmarking.md](../benchmarking.md) are
-  for. The first runs there should be on the dev split (40 papers), with Opus beside the cheap
-  models.
+  for. The first runs on the dev split (40 papers, DeepSeek V4 Flash) are in
+  [curation-dev.md](curation-dev.md). Opus has not run on the dev split yet: on a subscription
+  that uses the curator's own usage limits, so it waits for a decision.
 
 ## Reproduce
 
@@ -139,11 +171,14 @@ database address was in the agent's environment.
         --pmid 24086265 --pmid 40109298 --pmid 22281744
     disprot-curation agent-run --run-id trial2-glm-flash --provider zai --model glm-5.3-flash \
         --pmid 24086265 --pmid 40109298 --pmid 22281744
+    disprot-curation agent-run --run-id trial4-opus --provider claude --model opus \
+        --pmid 24086265 --pmid 40109298 --pmid 22281744
     python -m disprot_curation.bench.report --split dev --split-dir benchmarks/trials \
         --runs trial-deepseek-flash trial-deepseek-pro trial-glm-flash \
                trial2-deepseek-flash trial2-deepseek-pro trial2-glm-flash trial3-deepseek-flash \
+               trial4-deepseek-flash trial4-opus \
         --out benchmarks/trials/results/curation_trials_2026-12-10.json
 
-The scored results of all seven runs are in
+The scored results of all nine runs are in
 [curation_trials_2026-12-10.json](../../benchmarks/trials/results/curation_trials_2026-12-10.json).
 The run folders themselves (paper text, drafts, logs) stay local.

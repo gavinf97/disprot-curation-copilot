@@ -40,6 +40,10 @@ To run without being signed in interactively (for example on a server), create a
 `claude setup-token` and put it in `.env` as `CLAUDE_CODE_OAUTH_TOKEN`. Keep it to yourself: it
 is your account.
 
+In the [trials](reports/harness-trials.md) Opus took from under a minute to about three minutes
+a paper. On a subscription a paper costs no money, but it uses part of your plan's usage limits;
+at API prices the same tokens would have cost $0.40 to $1.70 a paper.
+
 ## Cheaper models
 
 The same skill can run on DeepSeek or GLM (Z.ai) through their Anthropic-compatible endpoints:
