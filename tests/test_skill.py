@@ -197,8 +197,14 @@ def test_harness_limits_tools_and_hides_secrets(monkeypatch, tmp_path):
     monkeypatch.setenv("DISPROT_SNAPSHOT_MONGO_URI", "mongodb://example.invalid/disprot8")
     monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-test")
     monkeypatch.setenv("CLAUDECODE", "1")
+    monkeypatch.setenv("HF_TOKEN", "hf-test")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "aws-test")
+    monkeypatch.setenv("MY_DATABASE_URL", "postgres://example.invalid/x")
+    monkeypatch.setenv("CLAUDE_CODE_OAUTH_TOKEN", "oauth-test")
     env = run.agent_env("claude", "opus", None)
     assert "DISPROT_SNAPSHOT_MONGO_URI" not in env and "DEEPSEEK_API_KEY" not in env and "CLAUDECODE" not in env
+    assert not {"HF_TOKEN", "AWS_SECRET_ACCESS_KEY", "MY_DATABASE_URL"} & set(env)
+    assert env["CLAUDE_CODE_OAUTH_TOKEN"] == "oauth-test" and "HOME" in env and "PATH" in env
     env = run.agent_env("deepseek", "deepseek-v4-flash", tmp_path)
     assert env["ANTHROPIC_AUTH_TOKEN"] == "sk-test" and env["CLAUDE_CONFIG_DIR"] == str(tmp_path)
     assert "DISPROT_SNAPSHOT_MONGO_URI" not in env and "CLAUDE_CODE_OAUTH_TOKEN" not in env

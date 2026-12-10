@@ -26,6 +26,7 @@ import csv
 import datetime as dt
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -49,6 +50,10 @@ SECRETS = ("DISPROT_SNAPSHOT_MONGO_URI", "DEEPSEEK_API_KEY", "ZAI_API_KEY", "ANT
            "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL", "OPENAI_API_KEY", "GITHUB_TOKEN", "GH_TOKEN")
 # Variables a parent Claude Code session sets; a nested run must not inherit them.
 PARENT_SESSION = ("CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT", "CLAUDE_CODE_SSE_PORT", "CLAUDE_AGENT_SDK_VERSION")
+# Anything else in the curator's shell that looks like a credential is dropped too (cloud keys,
+# Hugging Face tokens, database URLs). Only the curator's own Claude token for unattended runs stays.
+SECRET_NAME = re.compile(r"(KEY|TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIALS?|_URI|_URL|_DSN)$|MONGO|DATABASE", re.I)
+KEEP = ("CLAUDE_CODE_OAUTH_TOKEN",)
 
 PROMPT = """Curate PubMed paper {pmid} for DisProt.
 
@@ -100,7 +105,8 @@ def find_claude() -> str:
 
 
 def agent_env(provider: str, model: str, isolated_config: Path | None) -> dict:
-    env = {k: v for k, v in os.environ.items() if k not in SECRETS and k not in PARENT_SESSION}
+    env = {k: v for k, v in os.environ.items()
+           if k not in SECRETS and k not in PARENT_SESSION and (k in KEEP or not SECRET_NAME.search(k))}
     venv_bin = Path(sys.executable).parent
     env["PATH"] = f"{venv_bin}{os.pathsep}{env.get('PATH', '')}"
     env["DISPROT_PY"] = sys.executable
