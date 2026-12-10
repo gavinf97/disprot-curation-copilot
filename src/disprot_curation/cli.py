@@ -35,6 +35,7 @@ COMMANDS: dict[str, tuple[str, str]] = {
     # Review-existing mode
     "audit": ("disprot_curation.audit.compare", "Compare human annotations with blind agent drafts; write suggestions"),
     "audit-history": ("disprot_curation.audit.history", "Find corrections between two public releases (audit benchmark)"),
+    "statement-residues": ("disprot_curation.audit.statement_residues", "Find public regions left in a paper's numbering on another sequence"),
     # Benchmarks and reports
     "bench-gold": ("disprot_curation.bench.splits", "Build the frozen curation benchmark splits from public data"),
     "bench-report": ("disprot_curation.bench.report", "Score curation runs against a frozen split"),

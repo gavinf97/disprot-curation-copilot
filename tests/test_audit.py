@@ -307,3 +307,44 @@ def test_committed_audit_files_match_manifest():
         assert hashlib.sha256(path.read_bytes()).hexdigest() == entry["sha256"], name
         text = path.read_text(encoding="utf-8")
         assert "curator_name" not in text and "curator_id" not in text
+
+
+def test_statement_residues_finds_regions_left_in_the_papers_numbering(tmp_path):
+    # A paper numbers a protein without its 18-residue signal peptide. The statement names its
+    # residues in that numbering. DP1 kept the paper's numbers for the region (wrong stretch of the
+    # stored sequence), DP2 moved them by 18 (right), and DP3's paper uses UniProt's numbering.
+    import random
+
+    from disprot_curation.audit import statement_residues
+    from disprot_curation.snapshot import build
+    from disprot_curation.snapshot.reader import Snapshot
+
+    rng = random.Random(7)
+    seq = "".join(rng.choice("ACDEFGHIKLMNPQRSTVWY") for _ in range(300))
+    name = statement_residues.NAME
+
+    def text(shift):
+        a, b, c, d, e = (f"{name[seq[n + shift - 1]]}{n}" for n in (40, 55, 70, 85, 100))
+        return f"The construct {a}-{e} is disordered by NMR, and {b}, {c} and {d} line the binding site."
+
+    def entry(dp, start, end, shift):
+        region = {"region_id": f"{dp}r001", "start": start, "end": end, "term_id": "IDPO:0000002",
+                  "term_name": "disorder", "term_namespace": "Structural state",
+                  "disprot_namespace": "Structural state", "ec_id": "ECO:0006165", "reference_source": "pmid",
+                  "reference_id": "100", "validated": {}, "obsolete": None,
+                  "statement": [{"type": "Results", "text": text(shift)}]}
+        return {"disprot_id": dp, "acc": f"P0000{dp[-1]}", "sequence": seq, "obsolete": None, "regions": [region]}
+
+    path = tmp_path / "public.sqlite"
+    conn = sqlite3.connect(path)
+    conn.executescript(build.SCHEMA.read_text())
+    build.load_entries(conn, [entry("DP1", 40, 100, 18), entry("DP2", 58, 118, 18), entry("DP3", 40, 100, 0)])
+    conn.commit()
+    conn.close()
+    rows = {r["disprot_id"]: r for r in statement_residues.check(Snapshot.open(path=path))}
+    assert (rows["DP1"]["verdict"], rows["DP1"]["shift"], rows["DP1"]["fit_at_shift"]) == ("paper_numbering", 18, 5)
+    assert (rows["DP2"]["verdict"], rows["DP2"]["shift"]) == ("remapped", 18)
+    assert rows["DP3"]["verdict"] == "fits"
+    # NMR relaxation names (R1, T2, S2) are not residues; a mutation names its wild-type residue.
+    assert statement_residues.named_residues("R1 and T2 rates, S2 order parameters; Tyr34 and K120A") == {
+        ("Y", 34), ("K", 120)}

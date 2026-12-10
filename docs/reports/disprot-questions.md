@@ -91,16 +91,35 @@ sequences stay in UniParc, so each entry can be checked for a current accession 
 sequence. Until then, an annotation made under a current accession does not match the entry (this
 cost the agent one paper on the development split).
 
-**Regions that look misnumbered.** DP03391 (C9ZXG5, trypanosome glutaredoxin 1, *T. b.
-gambiense*, 212 residues) has five regions from PMID 30209332 at 42-75, 42-76 and 65-76. They are
-the paper's numbers, but the paper numbers the 184-residue *T. brucei* protein (Q2UZM9), which
-starts 28 residues later. Of 47 residue names in the paper, 32 match C9ZXG5 shifted by 28 and 2
-unshifted. The sequence DisProt stores for DP03391 is C9ZXG5's, which has not changed in
-UniProt, so on it 42-76 is a different stretch from the paper's disordered N-terminal
-extension (70-104). The curation agent found this on the development split
-([curation-dev.md](curation-dev.md)). Checking the residues named in each statement against the
-entry's sequence would find other such cases; this project's mapping code can run that check
-over the public release.
+**Regions that look misnumbered.** A statement is quoted from the paper, so the residues it names
+are in the paper's numbering. Where a paper numbers a protein differently from UniProt (a mature
+protein without its signal peptide, a shorter isoform, a construct), the region should move to
+UniProt's numbering while the statement stays as written. In 9 entry-paper pairs of the public
+release (34 regions), the region boundaries are still the paper's numbers, and the residues the
+statements name fit the stored sequence only after a shift:
+
+| Entry | PMID | Shift | What does not fit |
+|---|---|---:|---|
+| DP00033, growth hormone receptor (P10912) | 25846210 | +18 | The constructs Ser270-Ser370 and Val361-Pro620 start at Ile270 and Asp361 of the stored sequence; after the signal peptide, at Ser288 and Val379 |
+| DP01106, prolactin receptor (P16471) | 25846210 | +24 | 11 of 12 named residues fit after the signal peptide, none before |
+| DP03659, FKBP8 (Q14318) | 20707607, 24145868 | +57 | The papers number FKBP38, which starts at Met58 of the canonical sequence: every named residue fits at +57 (16 of 16, and 11 of 11) |
+| DP02711, tripeptidyl peptidase II (Q9V6K1) | 20676100 | +87 | Loop L1, Glu408-Gly417, is Met408 to Asp417 in the stored sequence |
+| DP00023, 17-beta-hydroxysteroid dehydrogenase 1 (P14061) | 9525918 | +1 | Phe192, Met193 and Lys195 of the 191-199 loop each sit one residue on: the paper does not count the initiator Met |
+
+The full list is in [statement-residue-check.csv](statement-residue-check.csv), with 16 more
+pairs where the statements show a shift but do not give the boundaries, so the check cannot tell
+whether the regions were moved. `disprot-curation statement-residues` repeats the check on the
+public snapshot, with no network. Every row needs a curator's look before anything changes. Three
+of the unclear regions (DP03653, PMID 31004454) are in this project's frozen test split; its
+adjudication step will check them.
+
+The curation agent found a case the check cannot see, because the paper's strain differs at some
+of the named residues. DP03391 (C9ZXG5, trypanosome glutaredoxin 1, *T. b. gambiense*, 212
+residues) has five regions from PMID 30209332 at 42-75, 42-76 and 65-76. These are the paper's
+numbers for the 184-residue *T. brucei* protein (Q2UZM9), which starts 28 residues later: of 47
+residue names in the paper, 32 match C9ZXG5 shifted by 28 and 2 unshifted. The sequence DisProt
+stores for DP03391 is C9ZXG5's, unchanged in UniProt, so on it 42-76 is a different stretch from
+the paper's disordered N-terminal extension (70-104). See [curation-dev.md](curation-dev.md).
 
 ## 5. Public API and downloads
 

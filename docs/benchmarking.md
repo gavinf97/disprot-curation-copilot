@@ -212,6 +212,20 @@ since can be recognised.
 
 With `--snapshot curator` the output comes from unreleased work: it stays in `data/`.
 
+### A check that needs no model
+
+    disprot-curation statement-residues
+
+tests the residues each statement names (Ser270, L65) against the sequence DisProt stores, one
+entry and paper at a time, and finds the shift that fits most. Where few fit as numbered, one
+shift fits most, and the region boundaries are the numbers the statements use, the paper's
+numbering was probably copied onto a sequence that starts elsewhere. It reads the public snapshot
+only and writes `docs/reports/statement-residue-check.csv`. On release 2026_06 it judged 436
+entry-paper pairs: 348 fit as numbered, 13 had been moved correctly, 9 (34 regions) look left in
+the paper's numbering, 16 are unclear and 50 show no clear shift. The cases are in
+[disprot-questions.md](reports/disprot-questions.md). The check cannot see a shift when the
+paper's strain differs at the named residues; the agent found one such case (DP03391).
+
 ### Data
 
 Both sets come from public releases only (2025_12 and the current 2026_06), built once by
