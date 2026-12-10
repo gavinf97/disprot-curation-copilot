@@ -1,0 +1,151 @@
+pmid,pmcid,doi,year,journal,licence,evidence_family,n_regions_band,has_function,year_band,recent,new_in_release,n_gold_regions
+1732412,PMC2119103,10.1084/jem.175.2.461,1992,The Journal of experimental medicine,cc by-nc-sa,other,1,1,<=2012,0,0,1
+9813083,PMC2148140,10.1083/jcb.143.3.601,1998,The Journal of cell biology,cc by-nc-sa,other,1,1,<=2012,0,0,1
+15824059,PMC1075921,10.1093/nar/gki336,2005,Nucleic acids research,,nmr,2-3,1,<=2012,0,0,3
+15941357,PMC1088972,10.1371/journal.pbio.0030183,2005,PLoS biology,cc by,missing_residues,1,0,<=2012,0,0,1
+16843897,PMC7126280,10.1016/j.str.2006.05.012,2006,"Structure (London, England : 1993)",,missing_residues,1,0,<=2012,0,0,1
+16879648,PMC1618809,10.1111/j.1365-2958.2006.05303.x,2006,Molecular microbiology,cc by,missing_residues,2-3,1,<=2012,0,1,2
+19325628,PMC2673513,10.1038/nature07851,2009,Nature,,missing_residues,2-3,0,<=2012,0,0,3
+19513107,PMC2686265,10.1371/journal.pbio.1000126,2009,PLoS biology,cc by,missing_residues,2-3,0,<=2012,0,0,2
+20299452,PMC2871500,10.1074/jbc.m109.039024,2010,The Journal of biological chemistry,cc by-nc,missing_residues,1,0,<=2012,0,0,1
+21087998,PMC3064786,10.1093/nar/gkq1153,2011,Nucleic acids research,cc by-nc,other,2-3,1,<=2012,0,0,3
+21147767,PMC3057836,10.1074/jbc.m110.172429,2011,The Journal of biological chemistry,cc by-nc,cd,4+,1,<=2012,0,0,10
+21177854,PMC3060506,10.1074/jbc.m110.177394,2011,The Journal of biological chemistry,cc by-nc,missing_residues,4+,0,<=2012,0,0,4
+21541367,PMC3082519,10.1371/journal.pbio.1000614,2011,PLoS biology,cc by,other,2-3,1,<=2012,0,0,3
+21589901,PMC3093366,10.1371/journal.ppat.1002031,2011,PLoS pathogens,cc by,nmr,4+,1,<=2012,0,0,8
+21685453,PMC3177193,10.1093/nar/gkr428,2011,Nucleic acids research,cc by-nc,missing_residues,2-3,0,<=2012,0,0,3
+21960769,PMC3178552,10.1371/journal.ppat.1002248,2011,PLoS pathogens,cc by,other,4+,1,<=2012,0,0,4
+21965688,PMC3308885,10.1074/jbc.m111.289314,2011,The Journal of biological chemistry,cc by-nc,nmr,1,0,<=2012,0,0,1
+22292676,PMC3355656,10.1021/cb2004516,2012,ACS chemical biology,,missing_residues,1,0,<=2012,0,0,1
+22464331,PMC3326523,10.1016/j.cell.2012.02.013,2012,Cell,cc by,missing_residues,1,0,<=2012,0,0,1
+22920039,PMC3621106,10.1021/jm3008954,2012,Journal of medicinal chemistry,,missing_residues,4+,1,<=2012,0,0,5
+23000902,PMC3482266,10.1038/nature11448,2012,Nature,,missing_residues,2-3,1,<=2012,0,0,3
+23028314,PMC3447749,10.1371/journal.ppat.1002914,2012,PLoS pathogens,cc by,missing_residues,1,0,<=2012,0,0,1
+23086146,PMC3700570,10.1038/nature11580,2012,Nature,,nmr,2-3,0,<=2012,0,0,2
+23370777,PMC3689916,10.1007/s00018-013-1258-8,2013,Cellular and molecular life sciences : CMLS,cc by,missing_residues,2-3,1,2013-2018,0,0,3
+23462742,PMC3589724,10.1038/srep01392,2013,Scientific reports,cc by-nc-nd,nmr,4+,1,2013-2018,0,0,15
+23468618,PMC3585134,10.1371/journal.ppat.1003128,2013,PLoS pathogens,cc by,other,2-3,1,2013-2018,0,0,3
+23638119,PMC3640046,10.1371/journal.pone.0062584,2013,PloS one,cc by,nmr,4+,1,2013-2018,0,0,5
+23791943,PMC3701320,10.1016/j.str.2013.05.001,2013,"Structure (London, England : 1993)",cc by,missing_residues,1,0,2013-2018,0,0,1
+23851565,PMC3783180,10.1093/nar/gkt600,2013,Nucleic acids research,cc by-nc,missing_residues,2-3,0,2013-2018,0,0,2
+24036510,PMC4954775,10.1038/nchembio.1357,2013,Nature chemical biology,,missing_residues,1,0,2013-2018,0,0,1
+24065769,PMC3792479,10.1101/gad.224428.113,2013,Genes & development,cc by-nc,missing_residues,1,0,2013-2018,0,0,1
+24106084,PMC3902904,10.1093/nar/gkt897,2014,Nucleic acids research,cc by,cd,4+,1,2013-2018,0,0,6
+24130456,PMC3794860,10.1371/journal.pbio.1001669,2013,PLoS biology,cc by,missing_residues,4+,0,2013-2018,0,0,4
+24311597,PMC3852661,10.1107/s0907444913028473,2013,"Acta crystallographica. Section D, Biological crystallography",cc by,missing_residues,2-3,0,2013-2018,0,0,2
+24550725,PMC3923783,10.1371/journal.ppat.1003907,2014,PLoS pathogens,cc by,nmr,4+,1,2013-2018,0,0,12
+24914973,PMC4051504,10.1107/s1399004714006439,2014,"Acta crystallographica. Section D, Biological crystallography",cc by,missing_residues,2-3,0,2013-2018,0,0,2
+24988330,PMC4168783,10.1021/cb500439c,2014,ACS chemical biology,,missing_residues,1,0,2013-2018,0,0,1
+25383926,PMC4358367,10.7554/elife.04353,2014,eLife,cc by,missing_residues,2-3,0,2013-2018,0,0,2
+25586196,PMC4309443,10.1038/ncomms7011,2015,Nature communications,cc by,missing_residues,2-3,1,2013-2018,0,0,2
+25616494,PMC4568010,10.1007/s12104-014-9594-7,2015,Biomolecular NMR assignments,cc by,nmr,1,0,2013-2018,0,0,1
+25747659,PMC4352761,10.1016/j.molcel.2015.01.013,2015,Molecular cell,cc by,nmr,2-3,1,2013-2018,0,0,3
+26039684,PMC4650670,10.1038/srep10870,2015,Scientific reports,cc by,cd,4+,1,2013-2018,0,0,5
+26282243,PMC4557270,10.1038/ncomms8996,2015,Nature communications,cc by,other,4+,1,2013-2018,0,0,9
+26414444,PMC4618232,10.1038/nchembio.1927,2015,Nature chemical biology,,other,1,0,2013-2018,0,0,1
+26612684,PMC4674687,10.1038/ncomms10025,2015,Nature communications,cc by,missing_residues,4+,1,2013-2018,0,0,5
+26632596,PMC4686757,10.1038/ncomms10050,2015,Nature communications,cc by,missing_residues,2-3,1,2013-2018,0,1,2
+26928467,PMC4771712,10.1371/journal.pone.0150153,2016,PloS one,cc by,cd,2-3,0,2013-2018,0,0,3
+27187005,PMC4900146,10.1021/acs.biochem.6b00059,2016,Biochemistry,,cd,2-3,1,2013-2018,0,0,2
+27193484,PMC4872217,10.1038/srep26433,2016,Scientific reports,cc by,nmr,1,0,2013-2018,0,0,1
+27238017,PMC7111323,10.1016/j.cell.2016.05.022,2016,Cell,,missing_residues,4+,0,2013-2018,0,0,4
+27332895,PMC4917241,10.1371/journal.pone.0157305,2016,PloS one,cc by,other,2-3,1,2013-2018,0,0,2
+27459270,PMC5383217,10.1080/21505594.2016.1216294,2017,Virulence,cc by-nc,nmr,2-3,1,2013-2018,0,0,2
+27784765,PMC6398935,10.1042/bcj20160806,2016,The Biochemical journal,cc by,missing_residues,1,0,2013-2018,0,0,1
+27935481,PMC5199193,10.7554/elife.21829,2016,eLife,cc by,missing_residues,2-3,0,2013-2018,0,0,3
+27973456,PMC5187888,10.3390/ijms17122088,2016,International journal of molecular sciences,cc by,missing_residues,2-3,1,2013-2018,0,0,2
+27973583,PMC5156392,10.1371/journal.ppat.1006067,2016,PLoS pathogens,cc by,missing_residues,2-3,1,2013-2018,0,0,3
+27974827,PMC5156906,10.1038/srep38920,2016,Scientific reports,cc by,missing_residues,1,0,2013-2018,0,0,1
+28112645,PMC5291709,10.7554/elife.20818,2017,eLife,cc by,missing_residues,2-3,0,2013-2018,0,0,2
+28278223,PMC5344419,10.1371/journal.pone.0173543,2017,PloS one,cc by,missing_residues,2-3,1,2013-2018,0,0,2
+28505309,PMC5737704,10.1093/nar/gkx419,2017,Nucleic acids research,cc by,missing_residues,4+,1,2013-2018,0,0,4
+28516954,PMC5454378,10.1038/ncomms15368,2017,Nature communications,cc by,missing_residues,1,0,2013-2018,0,0,1
+28698298,PMC5538437,10.1101/gad.299420.117,2017,Genes & development,cc by-nc,missing_residues,1,1,2013-2018,0,0,1
+28700665,PMC5503262,10.1371/journal.pone.0180632,2017,PloS one,cc by,nmr,2-3,0,2013-2018,0,0,3
+28753936,PMC6152312,10.3390/molecules22071207,2017,"Molecules (Basel, Switzerland)",cc by,nmr,1,0,2013-2018,0,0,1
+28841137,PMC5779224,10.7554/elife.29150,2017,eLife,cc by,missing_residues,4+,0,2013-2018,0,0,4
+28937758,PMC5677759,10.1021/jacs.7b06659,2017,Journal of the American Chemical Society,,other,2-3,0,2013-2018,0,0,2
+29127291,PMC5681653,10.1038/s41467-017-01218-8,2017,Nature communications,cc by,missing_residues,1,0,2013-2018,0,0,1
+29136196,PMC5758883,10.1093/nar/gkx1083,2018,Nucleic acids research,cc by,other,4+,1,2013-2018,0,0,5
+29235475,PMC5727386,10.1038/s41467-017-02313-6,2017,Nature communications,cc by,missing_residues,2-3,0,2013-2018,0,0,2
+29372459,PMC5869869,10.1007/s12104-018-9805-8,2018,Biomolecular NMR assignments,cc by,nmr,1,0,2013-2018,0,0,1
+29415006,PMC5802939,10.1371/journal.pone.0192512,2018,PloS one,cc by,missing_residues,1,0,2013-2018,0,0,1
+29769705,PMC5955904,10.1038/s41598-018-25815-9,2018,Scientific reports,cc by,other,4+,1,2013-2018,0,0,12
+29791485,PMC5965872,10.1371/journal.pone.0197659,2018,PloS one,cc by,other,1,1,2013-2018,0,0,1
+30078642,PMC6372009,10.1016/j.str.2018.06.011,2018,"Structure (London, England : 1993)",cc by,missing_residues,4+,1,2013-2018,0,0,6
+30102747,PMC6107290,10.1371/journal.ppat.1007236,2018,PLoS pathogens,cc by,missing_residues,4+,1,2013-2018,0,0,6
+30133484,PMC6104945,10.1371/journal.pone.0201922,2018,PloS one,cc by,missing_residues,1,0,2013-2018,0,0,1
+30242155,PMC6155051,10.1038/s41467-018-06192-3,2018,Nature communications,cc by,missing_residues,1,0,2013-2018,0,0,1
+30355493,PMC6218214,10.1016/j.celrep.2018.09.080,2018,Cell reports,cc by-nc-nd,nmr,2-3,1,2013-2018,0,0,2
+30356074,PMC6200761,10.1038/s41598-018-33955-1,2018,Scientific reports,cc by,other,4+,1,2013-2018,0,0,4
+30384436,PMC6278376,10.3390/molecules23112825,2018,"Molecules (Basel, Switzerland)",cc by,nmr,4+,1,2013-2018,0,0,4
+30400675,PMC6274713,10.3390/ijms19113478,2018,International journal of molecular sciences,cc by,cd,1,0,2013-2018,0,0,1
+30443360,PMC6211539,10.1107/s2052252518012459,2018,IUCrJ,cc by,missing_residues,4+,1,2013-2018,0,0,8
+30540945,PMC6302666,10.1016/j.celrep.2018.11.067,2018,Cell reports,cc by,missing_residues,1,0,2013-2018,0,0,1
+30617945,PMC6439144,10.1007/s12104-018-9863-y,2019,Biomolecular NMR assignments,cc by,nmr,1,0,2019-2024,0,0,1
+30842409,PMC6403371,10.1038/s41467-019-08557-8,2019,Nature communications,cc by,nmr,4+,0,2019-2024,0,1,6
+30914451,PMC6487263,10.1042/bsr20190558,2019,Bioscience reports,cc by,missing_residues,1,0,2019-2024,0,0,1
+30962368,PMC6511062,10.1073/pnas.1820175116,2019,Proceedings of the National Academy of Sciences of the United States of America,cc by,other,4+,0,2019-2024,0,0,6
+31004454,PMC6511734,10.1002/pro.3628,2019,Protein science : a publication of the Protein Society,cc by,nmr,2-3,1,2019-2024,0,0,3
+31092861,PMC6520365,10.1038/s41598-019-43932-x,2019,Scientific reports,cc by,other,4+,1,2019-2024,0,0,6
+31754640,PMC6853987,10.1038/s42003-019-0656-3,2019,Communications biology,cc by,missing_residues,4+,1,2019-2024,0,0,5
+31792453,PMC7115824,10.1038/s41594-019-0332-9,2019,Nature structural & molecular biology,,nmr,2-3,0,2019-2024,0,0,2
+32025030,PMC7170718,10.1038/s41586-020-1995-4,2020,Nature,,other,4+,1,2019-2024,0,0,11
+32123388,PMC7337323,10.1038/s41594-020-0387-7,2020,Nature structural & molecular biology,,cd,2-3,0,2019-2024,0,0,2
+32144206,PMC7170535,10.1074/jbc.ra119.011916,2020,The Journal of biological chemistry,cc by,missing_residues,2-3,0,2019-2024,0,0,2
+32198364,PMC7083938,10.1038/s41467-020-15211-1,2020,Nature communications,cc by,other,2-3,1,2019-2024,0,0,2
+32468417,PMC7462833,10.1007/s12104-020-09951-w,2020,Biomolecular NMR assignments,cc by,nmr,2-3,0,2019-2024,0,0,2
+32483338,PMC7354226,10.1038/s41594-020-0433-5,2020,Nature structural & molecular biology,,missing_residues,2-3,0,2019-2024,0,0,2
+32496220,PMC7271947,10.1107/s2059798320006002,2020,"Acta crystallographica. Section D, Structural biology",cc by,missing_residues,1,0,2019-2024,0,0,1
+32632130,PMC7338525,10.1038/s41598-020-68107-x,2020,Scientific reports,cc by,nmr,4+,1,2019-2024,0,0,7
+32753597,PMC7403366,10.1038/s41467-020-17736-x,2020,Nature communications,cc by,other,2-3,1,2019-2024,0,0,2
+32830336,PMC7560206,10.15252/embj.2019104247,2020,The EMBO journal,cc by,nmr,2-3,1,2019-2024,0,0,3
+32843553,PMC7448276,10.1128/mbio.01545-20,2020,mBio,cc by,cd,2-3,1,2019-2024,0,0,3
+32859914,PMC7455559,10.1038/s41467-020-18120-5,2020,Nature communications,cc by,missing_residues,4+,0,2019-2024,0,0,4
+32867805,PMC7457537,10.1186/s12977-020-00537-x,2020,Retrovirology,cc by,missing_residues,2-3,0,2019-2024,0,0,2
+32936831,PMC7521688,10.1371/journal.ppat.1008871,2020,PLoS pathogens,cc by,other,2-3,1,2019-2024,0,1,2
+33542397,PMC7862292,10.1038/s41598-021-82660-z,2021,Scientific reports,cc by,missing_residues,4+,1,2019-2024,0,0,4
+33615195,PMC7879101,10.1016/j.isci.2021.102187,2021,iScience,cc by-nc-nd,missing_residues,1,0,2019-2024,0,0,1
+33692360,PMC7946940,10.1038/s41467-021-21695-2,2021,Nature communications,cc by,other,2-3,0,2019-2024,0,0,3
+33730325,PMC7967780,10.1007/s12104-021-10014-x,2021,Biomolecular NMR assignments,,nmr,2-3,0,2019-2024,0,0,2
+33790291,PMC8012715,10.1038/s41467-021-22253-6,2021,Nature communications,cc by,missing_residues,4+,1,2019-2024,0,0,5
+33856628,PMC8481139,10.1007/s12104-021-10021-y,2021,Biomolecular NMR assignments,cc by,nmr,1,0,2019-2024,0,0,1
+33888705,PMC8062481,10.1038/s41467-021-22598-y,2021,Nature communications,cc by,missing_residues,1,0,2019-2024,0,0,1
+33894202,PMC8141533,10.1016/j.jbc.2021.100692,2021,The Journal of biological chemistry,cc by,missing_residues,2-3,0,2019-2024,0,0,2
+34003853,PMC8184013,10.1371/journal.ppat.1009519,2021,PLoS pathogens,cc by,nmr,1,0,2019-2024,0,0,1
+34049882,PMC8163081,10.1126/sciadv.abg7653,2021,Science advances,cc by-nc,nmr,4+,1,2019-2024,0,0,19
+34095780,PMC8168301,10.1016/j.isci.2021.102681,2021,iScience,cc by-nc-nd,other,4+,1,2019-2024,0,0,7
+34263724,PMC8298096,10.7554/elife.69800,2021,eLife,cc by,missing_residues,4+,0,2019-2024,0,0,4
+34415548,PMC8481210,10.1007/s12104-021-10043-6,2021,Biomolecular NMR assignments,cc by,nmr,1,0,2019-2024,0,0,1
+34439840,PMC8391695,10.3390/biom11081173,2021,Biomolecules,cc by,nmr,4+,1,2019-2024,0,0,11
+34458797,PMC8341956,10.1039/d0cb00175a,2021,RSC chemical biology,cc by,nmr,4+,1,2019-2024,0,0,5
+34505054,PMC8416954,10.1016/j.mbplus.2021.100081,2021,Matrix biology plus,cc by-nc-nd,other,4+,0,2019-2024,0,0,24
+34572537,PMC8471210,10.3390/biom11091324,2021,Biomolecules,cc by,cd,4+,1,2019-2024,0,0,6
+34702826,PMC8548325,10.1038/s41467-021-26429-y,2021,Nature communications,cc by,missing_residues,4+,1,2019-2024,0,0,5
+34726168,PMC8561739,10.1107/s2059798321009608,2021,"Acta crystallographica. Section D, Structural biology",cc by,missing_residues,2-3,1,2019-2024,0,1,3
+35013194,PMC8748766,10.1038/s41467-021-27633-6,2022,Nature communications,cc by,nmr,4+,1,2019-2024,0,0,5
+35055108,PMC8780864,10.3390/ijms23020923,2022,International journal of molecular sciences,cc by,other,4+,1,2019-2024,0,0,14
+35077711,PMC8881488,10.1016/j.jbc.2022.101633,2022,The Journal of biological chemistry,cc by,nmr,1,0,2019-2024,0,0,1
+35362472,PMC8972800,10.1107/s2059798322001772,2022,"Acta crystallographica. Section D, Structural biology",cc by,missing_residues,1,0,2019-2024,0,1,1
+35606353,PMC9126914,10.1038/s41389-022-00402-w,2022,Oncogenesis,cc by,other,1,1,2019-2024,0,0,1
+35682829,PMC9181245,10.3390/ijms23116150,2022,International journal of molecular sciences,cc by,nmr,2-3,1,2019-2024,0,0,2
+35871249,PMC9308819,10.1038/s41467-022-31831-1,2022,Nature communications,cc by,missing_residues,4+,0,2019-2024,0,0,4
+35883485,PMC9312987,10.3390/biom12070929,2022,Biomolecules,cc by,nmr,4+,1,2019-2024,0,0,7
+36261523,PMC9605868,10.1038/s41586-022-05354-0,2022,Nature,cc by,missing_residues,1,0,2019-2024,0,0,1
+36273579,PMC9679465,10.1016/j.jbc.2022.102631,2022,The Journal of biological chemistry,cc by-nc-nd,cd,4+,1,2019-2024,0,0,15
+36662855,PMC9858498,10.1126/sciadv.ade8346,2023,Science advances,cc by-nc,missing_residues,2-3,1,2019-2024,0,0,3
+37041140,PMC10090083,10.1038/s41467-023-37657-9,2023,Nature communications,cc by,other,1,0,2019-2024,0,0,1
+37742292,PMC10630248,10.1007/s12104-023-10151-5,2023,Biomolecular NMR assignments,cc by,nmr,2-3,1,2019-2024,0,0,2
+37948471,PMC10664964,10.1371/journal.ppat.1011500,2023,PLoS pathogens,cc by,nmr,1,0,2019-2024,0,0,1
+38177243,PMC10766989,10.1038/s41467-023-44414-5,2024,Nature communications,cc by,other,4+,1,2019-2024,0,0,7
+38177902,PMC10883267,10.1038/s44319-023-00006-4,2024,EMBO reports,cc by,other,1,1,2019-2024,0,0,1
+38358563,PMC10869404,10.1140/epje/s10189-024-00409-8,2024,"The European physical journal. E, Soft matter",cc by,saxs,4+,1,2019-2024,0,0,4
+38536085,PMC10972558,10.7554/elife.95199,2024,eLife,cc by,missing_residues,2-3,1,2019-2024,0,1,3
+39002671,PMC11367651,10.1016/j.jbc.2024.107551,2024,The Journal of biological chemistry,cc by,nmr,4+,1,2019-2024,0,0,9
+39059496,PMC11381871,10.1016/j.jbc.2024.107602,2024,The Journal of biological chemistry,cc by-nc-nd,missing_residues,4+,1,2019-2024,0,1,10
+39282949,PMC11405014,10.7554/elife.91432,2024,eLife,cc by,missing_residues,1,0,2019-2024,0,0,1
+39426983,PMC11490574,10.1038/s41467-024-53400-4,2024,Nature communications,cc by,nmr,4+,1,2019-2024,0,0,11
+39999166,PMC11892650,10.1073/pnas.2419915122,2025,Proceedings of the National Academy of Sciences of the United States of America,cc by-nc-nd,nmr,4+,1,>=2025,1,1,12
+40515930,PMC12513958,10.1007/s12104-025-10239-0,2025,Biomolecular NMR assignments,cc by,nmr,1,0,>=2025,1,1,1
+40576968,PMC12216678,10.1107/s2059798325005297,2025,"Acta crystallographica. Section D, Structural biology",cc by,missing_residues,1,0,>=2025,1,1,1
+41043210,PMC13453053,10.1016/j.ejcb.2025.151519,2025,European journal of cell biology,cc by-nc,nmr,2-3,1,>=2025,1,1,3

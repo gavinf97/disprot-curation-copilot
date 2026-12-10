@@ -1,0 +1,64 @@
+format-version: 1.2
+data-version: fake-idpo-for-tests
+
+[Term]
+id: IDPO:0000001
+name: protein structural state
+
+[Term]
+id: IDPO:0000002
+name: disorder state
+is_a: IDPO:0000001 ! protein structural state
+
+[Term]
+id: IDPO:0000003
+name: molten globule state
+is_a: IDPO:0000002 ! disorder state
+
+[Term]
+id: IDPO:0000004
+name: pre-molten globule state
+is_a: IDPO:0000002 ! disorder state
+
+[Term]
+id: IDPO:0000005
+name: random coil state
+is_a: IDPO:0000002 ! disorder state
+
+[Term]
+id: IDPO:0000006
+name: order state
+is_a: IDPO:0000001 ! protein structural state
+
+[Term]
+id: IDPO:0000010
+name: protein structural transition
+
+[Term]
+id: IDPO:0000081
+name: transition to a more ordered state
+is_a: IDPO:0000010 ! protein structural transition
+
+[Term]
+id: IDPO:0000011
+name: disorder to order
+is_a: IDPO:0000081 ! transition to a more ordered state
+
+[Term]
+id: IDPO:0000029
+name: disorder function
+
+[Term]
+id: IDPO:0000030
+name: entropic chain function
+is_a: IDPO:0000029 ! disorder function
+
+[Term]
+id: IDPO:0000031
+name: entropic chain function inhering in flexible C-terminal tail
+is_a: IDPO:0000030 ! entropic chain function
+
+[Term]
+id: IDPO:0000033
+name: entropic chain function inhering in flexible linker
+is_a: IDPO:0000030 ! entropic chain function

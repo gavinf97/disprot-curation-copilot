@@ -1,0 +1,10 @@
+pmid,acc,disprot_id,region_id,region_key,start,end,term_id,term_name,term_namespace,disprot_namespace,ec_id,ec_name,validated,has_statement,released
+22281744,Q2M1P5,DP03859,DP03859r003,DP03859/2,261,273,IDPO:0000002,disorder,Structural state,Structural state,ECO:0006220,X-ray crystallography-based structural model with missing residue coordinates used in manual assertion,1,1,2023_06
+22281744,Q2M1P5,DP03859,DP03859r004,DP03859/3,230,241,IDPO:0000002,disorder,Structural state,Structural state,ECO:0006220,X-ray crystallography-based structural model with missing residue coordinates used in manual assertion,1,1,2023_06
+24086265,P03129,DP00024,DP00024r018,DP00024/15,1,40,IDPO:0000002,disorder,Structural state,Structural state,ECO:0006204,far-UV circular dichroism evidence used in manual assertion,1,1,2022_03
+24086265,P03129,DP00024,DP00024r019,DP00024/16,1,40,IDPO:0000002,disorder,Structural state,Structural state,ECO:0006165,nuclear magnetic resonance spectroscopy evidence used in manual assertion,1,1,2022_03
+40109298,Q8CGN5,DP04406,DP04406r001,DP04406/0,406,517,IDPO:0000002,disorder,Structural state,Structural state,ECO:0006204,far-UV circular dichroism evidence used in manual assertion,1,1,2026_06
+40109298,Q8CGN5,DP04406,DP04406r002,DP04406/1,406,517,IDPO:0000019,disorder to pre-molten globule,Structural transition,Structural transition,ECO:0006204,far-UV circular dichroism evidence used in manual assertion,1,1,2026_06
+40109298,Q8CGN5,DP04406,DP04406r003,DP04406/2,406,517,IDPO:0000002,disorder,Structural state,Structural state,ECO:0006334,differential scanning fluorimetry evidence,1,1,2026_06
+40109298,Q8CGN5,DP04406,DP04406r004,DP04406/3,406,517,IDPO:0000002,disorder,Structural state,Structural state,ECO:0007689,sodium dodecyl sulfate polyacrylamide gel electrophoresis evidence used in manual assertion,0,1,2026_06
+40109298,Q8CGN5,DP04406,DP04406r005,DP04406/4,406,517,IDPO:0000002,disorder,Structural state,Structural state,ECO:0001184,gel-filtration evidence used in manual assertion,0,1,2026_06

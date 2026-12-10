@@ -1,0 +1,18 @@
+{
+  "benchmark": "disprot-curation/curation",
+  "created_at": "2026-12-10T00:24:03+00:00",
+  "source": "set made by hand, frozen with `splits freeze`",
+  "gold": {
+    "file": "curation_gold.csv",
+    "sha256": "fff9a3050b8afad8317bf0e7a01fb201d149c84f05e29b319db1144198f3377a",
+    "rows": 9,
+    "papers": 3
+  },
+  "splits": {
+    "dev": {
+      "file": "curation_dev.csv",
+      "sha256": "4951fa9ac51fb16485b06b73aa4dcedcda4dec2623b872ef8ce458d637c33879",
+      "papers": 3
+    }
+  }
+}

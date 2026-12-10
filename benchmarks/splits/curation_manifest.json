@@ -1,0 +1,267 @@
+{
+  "benchmark": "disprot-curation/curation",
+  "created_at": "2026-12-10T00:23:04+00:00",
+  "seed": 20261209,
+  "sampling": {
+    "test": "150 papers, proportional allocation (largest remainder) nested over ['evidence_family', 'n_regions_band', 'has_function', 'year_band'], then a seeded random draw",
+    "dev": "40 papers, same allocation, from papers not in test, sharing no protein with test, and neither recent nor new in the current release",
+    "recent": "all positive papers with year >= 2025 or new_in_release = 1",
+    "negatives": "30 seeded draws from DisTriage negatives that are not 'borderline', open access, and cited by no region in the public release (nor the previous one)"
+  },
+  "development_papers": {
+    "pmids": [
+      "22281744",
+      "24086265",
+      "40109298"
+    ],
+    "rule": "used to develop the skill before the splits were scored; in no split"
+  },
+  "gold": {
+    "rule": "at least one public region citing the PMID that is not obsolete (nor in an obsolete entry), is validated and has a statement",
+    "regions": "every non-obsolete region citing the PMID in a non-obsolete entry, namespaces Structural state/transition, Disorder function and GO",
+    "file": "curation_gold.csv",
+    "sha256": "fa64c963deb8fa0d2e81e33b233f09a147f2552b10fa94451b85570c9222cba6",
+    "rows": 867,
+    "papers": 233
+  },
+  "snapshot": {
+    "kind": "public",
+    "release": "current",
+    "latest_region_release": "2026_06",
+    "downloaded_at": "2026-12-09T23:15:27+00:00",
+    "entries_sha256": "9ee47a36dc0ad682b155b84da58bf0287bee38eff6eacd321f168d16c501f3db",
+    "built_at": "2026-12-09T23:19:36+00:00",
+    "summary": {
+      "proteins": 3388,
+      "proteins_obsolete": 50,
+      "regions": 17899,
+      "regions_obsolete": 3665,
+      "regions_validated": 7467,
+      "regions_with_statement": 13843,
+      "distinct_pmids": 4502,
+      "distinct_references": 4521,
+      "region_ids_used_more_than_once": 132
+    }
+  },
+  "previous_snapshot": {
+    "kind": "public",
+    "release": "2025_12",
+    "latest_region_release": "2025_12",
+    "downloaded_at": "2026-12-09T23:31:12+00:00",
+    "entries_sha256": "a5bfef0783642ec84428862135963b6028f898856a6bb1be420958b2ef7572ea",
+    "built_at": "2026-12-09T23:32:04+00:00",
+    "summary": {
+      "proteins": 3504,
+      "proteins_obsolete": 262,
+      "regions": 17911,
+      "regions_obsolete": 4317,
+      "regions_validated": 7057,
+      "regions_with_statement": 13311,
+      "distinct_pmids": 4477,
+      "distinct_references": 4498,
+      "region_ids_used_more_than_once": 132
+    }
+  },
+  "europepmc": {
+    "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+    "rule": "isOpenAccess = Y and inEPMC = Y and a PMCID (Europe PMC open-access subset, full-text XML)",
+    "queried": {
+      "first": "2026-12-09T23:38:57+00:00",
+      "last": "2026-12-09T23:40:51+00:00"
+    }
+  },
+  "distriage": {
+    "repository": "https://github.com/bitem-heg-geneve/DisTriage-api",
+    "file": "experiment/data/pmid/DisProt Training Datasets.xlsx",
+    "url": "https://raw.githubusercontent.com/bitem-heg-geneve/DisTriage-api/main/experiment/data/pmid/DisProt%20Training%20Datasets.xlsx",
+    "sheet": "Negative pmid",
+    "sha256": "8b317899214c057fa50b5485a19fac42fac122cb9316ad79d0a8b9c14d2d8f41",
+    "downloaded_at": "2026-12-09T23:30:54+00:00",
+    "rows": 515,
+    "borderline_dropped": 43,
+    "usable": 197
+  },
+  "strata": {
+    "evidence_family": "most common coarse ECO family among the paper's structural gold regions (all regions if none): missing_residues, nmr, cd, saxs, other",
+    "n_regions_band": [
+      "1",
+      "2-3",
+      "4+"
+    ],
+    "has_function": "any Disorder function or GO region",
+    "year_band": [
+      "<=2012",
+      "2013-2018",
+      "2019-2024",
+      ">=2025"
+    ],
+    "recent": "Europe PMC pubYear >= 2025",
+    "new_in_release": "PMID cited by no region of the previous public release"
+  },
+  "population": {
+    "gold_papers": 2535,
+    "open_full_text": 658,
+    "counts_per_stratum": {
+      "evidence_family": {
+        "cd": 43,
+        "missing_residues": 309,
+        "nmr": 180,
+        "other": 122,
+        "saxs": 4
+      },
+      "n_regions_band": {
+        "1": 205,
+        "2-3": 228,
+        "4+": 225
+      },
+      "has_function": {
+        "0": 331,
+        "1": 327
+      },
+      "year_band": {
+        "2013-2018": 258,
+        "2019-2024": 279,
+        "<=2012": 106,
+        ">=2025": 15
+      },
+      "recent": {
+        "0": 643,
+        "1": 15
+      },
+      "new_in_release": {
+        "0": 606,
+        "1": 52
+      }
+    }
+  },
+  "splits": {
+    "dev": {
+      "file": "curation_dev.csv",
+      "sha256": "2d97e97933971b7897c0e0c332ef90aba7b785e23b60712d3c9ae784740dfc0b",
+      "papers": 40,
+      "counts_per_stratum": {
+        "evidence_family": {
+          "cd": 3,
+          "missing_residues": 20,
+          "nmr": 10,
+          "other": 7
+        },
+        "n_regions_band": {
+          "1": 13,
+          "2-3": 13,
+          "4+": 14
+        },
+        "has_function": {
+          "0": 20,
+          "1": 20
+        },
+        "year_band": {
+          "2013-2018": 19,
+          "2019-2024": 17,
+          "<=2012": 4
+        },
+        "recent": {
+          "0": 40
+        },
+        "new_in_release": {
+          "0": 40
+        }
+      }
+    },
+    "test": {
+      "file": "curation_test.csv",
+      "sha256": "16ac2a20a5df771aa7f04cd1944643d7b3d9c02177b8ac3aedf77fec26652ec4",
+      "papers": 150,
+      "counts_per_stratum": {
+        "evidence_family": {
+          "cd": 10,
+          "missing_residues": 70,
+          "nmr": 41,
+          "other": 28,
+          "saxs": 1
+        },
+        "n_regions_band": {
+          "1": 47,
+          "2-3": 52,
+          "4+": 51
+        },
+        "has_function": {
+          "0": 74,
+          "1": 76
+        },
+        "year_band": {
+          "2013-2018": 60,
+          "2019-2024": 63,
+          "<=2012": 23,
+          ">=2025": 4
+        },
+        "recent": {
+          "0": 146,
+          "1": 4
+        },
+        "new_in_release": {
+          "0": 138,
+          "1": 12
+        }
+      }
+    },
+    "recent": {
+      "file": "curation_recent.csv",
+      "sha256": "19b906455ca23edf1fac15134e65b8447963492d9bb764edb1beda4b7cbd8863",
+      "papers": 55,
+      "counts_per_stratum": {
+        "evidence_family": {
+          "missing_residues": 25,
+          "nmr": 21,
+          "other": 7,
+          "saxs": 2
+        },
+        "n_regions_band": {
+          "1": 11,
+          "2-3": 26,
+          "4+": 18
+        },
+        "has_function": {
+          "0": 22,
+          "1": 33
+        },
+        "year_band": {
+          "2013-2018": 13,
+          "2019-2024": 24,
+          "<=2012": 3,
+          ">=2025": 15
+        },
+        "recent": {
+          "0": 40,
+          "1": 15
+        },
+        "new_in_release": {
+          "0": 3,
+          "1": 52
+        }
+      }
+    },
+    "negatives": {
+      "file": "curation_negatives.csv",
+      "sha256": "87a0dc912bf7825f28b64250dd670e6aed4589209e8ae3c5561c59dba2acf7b1",
+      "papers": 30,
+      "counts_per_stratum": {
+        "year_band": {
+          "2019-2024": 29,
+          ">=2025": 1
+        },
+        "recent": {
+          "0": 29,
+          "1": 1
+        }
+      }
+    }
+  },
+  "overlap": {
+    "dev_test_papers": 0,
+    "dev_test_proteins": 0,
+    "dev_recent_papers": 0,
+    "test_recent_papers": 12,
+    "negatives_in_disprot": 0
+  }
+}

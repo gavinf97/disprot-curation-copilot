@@ -1,0 +1,37 @@
+format-version: 1.2
+data-version: fake-go-for-tests
+
+[Term]
+id: GO:0003674
+name: molecular_function
+namespace: molecular_function
+
+[Term]
+id: GO:0005488
+name: binding
+namespace: molecular_function
+is_a: GO:0003674 ! molecular_function
+
+[Term]
+id: GO:0005515
+name: protein binding
+namespace: molecular_function
+is_a: GO:0005488 ! binding
+
+[Term]
+id: GO:0003676
+name: nucleic acid binding
+namespace: molecular_function
+is_a: GO:0005488 ! binding
+
+[Term]
+id: GO:0003677
+name: DNA binding
+namespace: molecular_function
+is_a: GO:0003676 ! nucleic acid binding
+
+[Term]
+id: GO:0003723
+name: RNA binding
+namespace: molecular_function
+is_a: GO:0003676 ! nucleic acid binding

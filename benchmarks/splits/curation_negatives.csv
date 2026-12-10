@@ -1,0 +1,31 @@
+pmid,pmcid,doi,year,journal,licence,year_band,recent,litsuggest_score,review,n_gold_regions
+37964742,PMC10797590,10.1021/acs.bioconjchem.3c00309,2024,Bioconjugate chemistry,cc by,2019-2024,0,0.4058,0,0
+38151801,PMC10804665,10.1002/pro.4886,2024,Protein science : a publication of the Protein Society,cc by-nc-nd,2019-2024,0,0.1212,0,0
+38179541,PMC10763558,10.1039/d3sc03976e,2024,Chemical science,cc by-nc,2019-2024,0,0.4954,0,0
+38324569,PMC10873598,10.1073/pnas.2313818121,2024,Proceedings of the National Academy of Sciences of the United States of America,cc by-nc-nd,2019-2024,0,0.1354,0,0
+38366760,PMC11077094,10.1093/nar/gkae101,2024,Nucleic acids research,cc by-nc,2019-2024,0,0.2069,0,0
+38457337,PMC11018139,10.1016/j.celrep.2024.113885,2024,Cell reports,cc by-nc-nd,2019-2024,0,0.1161,0,0
+38507410,PMC11058473,10.1016/j.celrep.2024.113976,2024,Cell reports,cc by,2019-2024,0,0.2884,0,0
+38596743,PMC11001397,10.1107/s1600576724001523,2024,Journal of applied crystallography,cc by,2019-2024,0,0.2676,0,0
+38612876,PMC11012306,10.3390/ijms25074066,2024,International journal of molecular sciences,cc by,2019-2024,0,0.5022,0,0
+38672917,PMC11048835,10.3390/foods13081245,2024,"Foods (Basel, Switzerland)",cc by,2019-2024,0,0.565,0,0
+38682256,PMC11163939,10.1111/gtc.13117,2024,Genes to cells : devoted to molecular & cellular mechanisms,cc by,2019-2024,0,0.5009,0,0
+38777145,PMC11227016,10.1016/j.jbc.2024.107398,2024,The Journal of biological chemistry,cc by,2019-2024,0,0.1211,0,0
+38792097,PMC11124508,10.3390/molecules29102234,2024,"Molecules (Basel, Switzerland)",cc by,2019-2024,0,0.2471,0,0
+38799324,PMC11112694,10.1021/acsomega.4c01396,2024,ACS omega,cc by-nc-nd,2019-2024,0,0.5644,0,0
+38817940,PMC11137178,10.3389/fpls.2024.1389658,2024,Frontiers in plant science,cc by,2019-2024,0,0.4105,0,0
+38819160,PMC11218506,10.1128/spectrum.00450-24,2024,Microbiology spectrum,cc by,2019-2024,0,0.3236,0,0
+38857399,PMC11194586,10.1073/pnas.2321228121,2024,Proceedings of the National Academy of Sciences of the United States of America,cc by-nc-nd,2019-2024,0,0.1983,0,0
+38865274,PMC11194580,10.1073/pnas.2406090121,2024,Proceedings of the National Academy of Sciences of the United States of America,cc by-nc-nd,2019-2024,0,0.5639,0,0
+38905346,PMC11192085,10.1126/sciadv.adn0014,2024,Science advances,cc by,2019-2024,0,0.4479,0,0
+38971317,PMC11342103,10.1016/j.jbc.2024.107536,2024,The Journal of biological chemistry,cc by,2019-2024,0,0.4572,0,0
+39073063,PMC11286266,10.7554/elife.96979,2024,eLife,cc by,2019-2024,0,0.382,0,0
+39142279,PMC11366124,10.1016/j.molcel.2024.07.018,2024,Molecular cell,cc by,2019-2024,0,0.2266,0,0
+39189419,PMC11391574,10.1021/acs.jctc.4c00677,2024,Journal of chemical theory and computation,cc by,2019-2024,0,0.5157,0,0
+39230190,PMC11441038,10.1080/22221751.2024.2399945,2024,Emerging microbes & infections,cc by-nc,2019-2024,0,0.228,0,0
+39264741,PMC11420176,10.1073/pnas.2405018121,2024,Proceedings of the National Academy of Sciences of the United States of America,cc by-nc-nd,2019-2024,0,0.2104,0,0
+39273003,PMC11394402,10.3390/cells13171431,2024,Cells,cc by,2019-2024,0,0.1132,0,0
+39517251,PMC11545115,10.3390/foods13213467,2024,"Foods (Basel, Switzerland)",cc by,2019-2024,0,0.4345,0,0
+39609442,PMC11604666,10.1038/s41597-024-04140-z,2024,Scientific data,cc by,2019-2024,0,0.1508,0,0
+39616610,PMC11712536,10.1111/tpj.17180,2025,The Plant journal : for cell and molecular biology,cc by,>=2025,1,0.1871,0,0
+39663899,PMC11672230,10.1021/acsami.4c14407,2024,ACS applied materials & interfaces,cc by,2019-2024,0,0.3465,0,0

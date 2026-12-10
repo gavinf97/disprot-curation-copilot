@@ -1,0 +1,119 @@
+{
+  "benchmark": "disprot-curation/review-existing",
+  "created_at": "2026-12-10T00:27:00+00:00",
+  "old_snapshot": {
+    "release": "2025_12",
+    "latest_region_release": "2025_12",
+    "downloaded_at": "2026-12-09T23:31:12+00:00",
+    "entries_sha256": "a5bfef0783642ec84428862135963b6028f898856a6bb1be420958b2ef7572ea",
+    "built_at": "2026-12-09T23:32:04+00:00"
+  },
+  "new_snapshot": {
+    "release": "current",
+    "latest_region_release": "2026_06",
+    "downloaded_at": "2026-12-09T23:15:27+00:00",
+    "entries_sha256": "9ee47a36dc0ad682b155b84da58bf0287bee38eff6eacd321f168d16c501f3db",
+    "built_at": "2026-12-09T23:19:36+00:00"
+  },
+  "benchmark_papers_rule": "PMIDs with at least one targetable event and open-access full text in Europe PMC, except the development papers (bench.splits.DEVELOPMENT_PMIDS)",
+  "europepmc": {
+    "rule": "isOpenAccess = Y and inEPMC = Y and a PMCID (Europe PMC open-access subset, full-text XML)",
+    "queried": {
+      "first": "2026-12-09T23:38:57+00:00",
+      "last": "2026-12-09T23:52:55+00:00"
+    }
+  },
+  "reason_rules": {
+    "automatic": [
+      "^\\[auto\\]"
+    ],
+    "duplicate": [
+      "duplicat",
+      "redundant"
+    ],
+    "protein": [
+      "uniprot",
+      "strain",
+      "isoform",
+      "species",
+      "(another|different) protein",
+      "ortholog"
+    ],
+    "boundary": [
+      "boundar",
+      "exceed",
+      "too long",
+      "shorter",
+      "longer"
+    ],
+    "evidence": [
+      "method",
+      "evidence code",
+      "\\beco\\b"
+    ],
+    "term": [
+      "(?<![-\\w])term\\b"
+    ],
+    "unsupported": "anything else"
+  },
+  "sets": {
+    "corrections": {
+      "file": "audit_corrections.csv",
+      "sha256": "e3621e063f5d8e7de90b66cfc4e743a55008417770907c13a64ebac94be6643f",
+      "events": 151,
+      "papers_with_events": 35,
+      "by_kind_detail": {
+        "added/-": 39,
+        "boundary/-": 2,
+        "evidence/family_changed": 4,
+        "evidence/same_family": 3,
+        "obsolete/duplicate": 5,
+        "obsolete/entry_obsolete": 47,
+        "obsolete/entry_removed": 2,
+        "obsolete/term": 2,
+        "obsolete/unsupported": 24,
+        "statement/added": 10,
+        "statement/edited": 7,
+        "term/-": 6
+      },
+      "targetable_by_kind": {
+        "obsolete": 26,
+        "evidence": 4,
+        "added": 39,
+        "term": 6,
+        "statement": 10,
+        "boundary": 2
+      },
+      "benchmark_papers": 2,
+      "benchmark_events_by_kind_detail": {
+        "added/-": 9,
+        "obsolete/unsupported": 1
+      }
+    },
+    "obsoleted": {
+      "file": "audit_obsoleted.csv",
+      "sha256": "7760a9df9874ba787f1e45b04a5d393cca4cb936b37a7152928532053ff7a528",
+      "events": 3152,
+      "papers_with_events": 1089,
+      "by_kind_detail": {
+        "obsolete/boundary": 335,
+        "obsolete/duplicate": 153,
+        "obsolete/evidence": 385,
+        "obsolete/protein": 161,
+        "obsolete/term": 52,
+        "obsolete/unsupported": 2066
+      },
+      "targetable_by_kind": {
+        "obsolete": 2999
+      },
+      "benchmark_papers": 206,
+      "benchmark_events_by_kind_detail": {
+        "obsolete/boundary": 54,
+        "obsolete/evidence": 98,
+        "obsolete/protein": 32,
+        "obsolete/term": 12,
+        "obsolete/unsupported": 337
+      }
+    }
+  }
+}

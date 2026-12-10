@@ -1,0 +1,41 @@
+pmid,pmcid,doi,year,journal,licence,evidence_family,n_regions_band,has_function,year_band,recent,new_in_release,n_gold_regions
+18022563,PMC2148441,10.1016/j.chembiol.2007.10.013,2007,Chemistry & biology,cc by,missing_residues,1,0,<=2012,0,0,1
+19151722,PMC2635920,10.1038/nsmb.1548,2009,Nature structural & molecular biology,,missing_residues,2-3,0,<=2012,0,0,3
+19291308,PMC2664818,10.1186/1472-6807-9-14,2009,BMC structural biology,cc by,missing_residues,1,0,<=2012,0,0,1
+20886116,PMC2944833,10.1371/journal.pone.0012913,2010,PloS one,cc by,missing_residues,2-3,1,<=2012,0,0,2
+23179057,PMC3758512,10.1007/s12104-012-9436-4,2013,Biomolecular NMR assignments,cc by,nmr,1,0,2013-2018,0,0,1
+23263184,PMC3569068,10.1038/nature11774,2013,Nature,,missing_residues,2-3,0,2013-2018,0,0,2
+23519423,PMC3605046,10.1107/s0907444912051062,2013,"Acta crystallographica. Section D, Biological crystallography",cc by,missing_residues,2-3,1,2013-2018,0,0,2
+24349440,PMC3861454,10.1371/journal.pone.0083110,2013,PloS one,cc by,other,1,0,2013-2018,0,0,1
+25232683,PMC4170523,10.1038/ncomms5896,2014,Nature communications,,missing_residues,4+,1,2013-2018,0,0,4
+25901030,PMC4446433,10.1093/nar/gkv373,2015,Nucleic acids research,cc by,missing_residues,2-3,0,2013-2018,0,0,2
+26110759,PMC4481513,10.1371/journal.pone.0131142,2015,PloS one,cc by,missing_residues,1,0,2013-2018,0,0,1
+26260980,PMC4565128,10.1021/acs.biochem.5b00754,2015,Biochemistry,,missing_residues,2-3,1,2013-2018,0,0,3
+26612539,PMC4661536,10.1038/srep17298,2015,Scientific reports,cc by,nmr,2-3,1,2013-2018,0,0,2
+26682650,PMC5039027,10.7554/elife.12256,2015,eLife,cc by,missing_residues,1,0,2013-2018,0,0,1
+27436280,PMC5014165,10.1093/jxb/erw286,2016,Journal of experimental botany,cc by,other,2-3,1,2013-2018,0,0,2
+27986852,PMC5389724,10.1093/nar/gkw1251,2017,Nucleic acids research,cc by-nc,missing_residues,1,0,2013-2018,0,0,1
+28334932,PMC5416850,10.1093/nar/gkx138,2017,Nucleic acids research,cc by-nc,cd,4+,1,2013-2018,0,0,9
+28882541,PMC5639204,10.1016/j.jmb.2017.08.010,2017,Journal of molecular biology,cc by,missing_residues,4+,0,2013-2018,0,0,4
+29196701,PMC5711941,10.1038/s41598-017-16959-1,2017,Scientific reports,cc by,cd,2-3,0,2013-2018,0,0,3
+29386631,PMC5792643,10.1038/s41598-018-20290-8,2018,Scientific reports,cc by,nmr,4+,1,2013-2018,0,0,4
+30060237,PMC6158717,10.1093/nar/gky680,2018,Nucleic acids research,cc by-nc,missing_residues,4+,1,2013-2018,0,0,7
+30209332,PMC6135854,10.1038/s41598-018-31817-4,2018,Scientific reports,cc by,other,4+,1,2013-2018,0,0,5
+31459302,PMC6644766,10.1021/acsomega.8b00778,2018,ACS omega,,missing_residues,1,0,2013-2018,0,0,1
+31522117,PMC6745515,10.1016/j.isci.2019.08.056,2019,iScience,cc by-nc-nd,missing_residues,1,0,2019-2024,0,0,1
+32057769,PMC7114094,10.1016/j.antiviral.2020.104742,2020,Antiviral research,,other,1,1,2019-2024,0,0,1
+32132631,PMC7055233,10.1038/s41598-020-61036-9,2020,Scientific reports,cc by,nmr,2-3,1,2019-2024,0,0,3
+33219414,PMC7678775,10.1007/s12104-020-09985-0,2021,Biomolecular NMR assignments,,nmr,1,0,2019-2024,0,0,1
+33361816,PMC7889650,10.1038/s41586-020-03069-8,2021,Nature,,missing_residues,2-3,0,2019-2024,0,0,2
+33514705,PMC7846606,10.1038/s41467-020-20775-z,2021,Nature communications,cc by,missing_residues,4+,1,2019-2024,0,0,8
+33568731,PMC7876116,10.1038/s41598-021-83076-5,2021,Scientific reports,cc by,other,2-3,1,2019-2024,0,0,2
+34731008,PMC8565905,10.1126/sciadv.abj9748,2021,Science advances,cc by-nc,missing_residues,4+,0,2019-2024,0,0,4
+35037043,PMC8789068,10.1093/nar/gkab1302,2022,Nucleic acids research,cc by-nc,other,4+,1,2019-2024,0,0,19
+35128234,PMC8811898,10.1021/acsomega.1c04917,2022,ACS omega,cc by,nmr,1,0,2019-2024,0,0,1
+35409222,PMC8998743,10.3390/ijms23073862,2022,International journal of molecular sciences,cc by,nmr,4+,1,2019-2024,0,0,8
+35451798,PMC9027025,10.1007/s12104-022-10080-9,2022,Biomolecular NMR assignments,cc by,nmr,2-3,0,2019-2024,0,0,2
+36187929,PMC9486555,10.1016/j.csbj.2022.08.054,2022,Computational and structural biotechnology journal,cc by,other,4+,1,2019-2024,0,0,6
+36409899,PMC9889885,10.1073/pnas.2214602119,2022,Proceedings of the National Academy of Sciences of the United States of America,cc by-nc-nd,cd,4+,1,2019-2024,0,0,5
+36692009,PMC9889085,10.7554/elife.84302,2023,eLife,cc by,missing_residues,1,0,2019-2024,0,0,1
+38801244,PMC11129628,10.1002/pro.5037,2024,Protein science : a publication of the Protein Society,cc by,nmr,4+,1,2019-2024,0,0,5
+39558160,PMC11662656,10.1093/nar/gkae1107,2024,Nucleic acids research,cc by,nmr,4+,1,2019-2024,0,0,16

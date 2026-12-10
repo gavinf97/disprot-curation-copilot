@@ -1,0 +1,112 @@
+format-version: 1.2
+data-version: fake-eco-for-tests
+
+[Term]
+id: ECO:0000000
+name: evidence
+
+[Term]
+id: ECO:0001034
+name: crystallography evidence
+is_a: ECO:0000000 ! evidence
+
+[Term]
+id: ECO:0001823
+name: x-ray crystallography evidence
+is_a: ECO:0001034 ! crystallography evidence
+
+[Term]
+id: ECO:0005670
+name: x-ray crystallography evidence used in manual assertion
+is_a: ECO:0001823 ! x-ray crystallography evidence
+
+[Term]
+id: ECO:0006187
+name: X-ray crystallography-based structural model with missing residue coordinates
+is_a: ECO:0001823 ! x-ray crystallography evidence
+
+[Term]
+id: ECO:0006220
+name: X-ray crystallography-based structural model with missing residue coordinates used in manual assertion
+is_a: ECO:0005670 ! x-ray crystallography evidence used in manual assertion
+is_a: ECO:0006187 ! X-ray crystallography-based structural model with missing residue coordinates
+
+[Term]
+id: ECO:0001105
+name: nuclear magnetic resonance evidence
+is_a: ECO:0000000 ! evidence
+
+[Term]
+id: ECO:0006163
+name: nuclear magnetic resonance spectroscopy evidence
+is_a: ECO:0001105 ! nuclear magnetic resonance evidence
+
+[Term]
+id: ECO:0006165
+name: nuclear magnetic resonance spectroscopy evidence used in manual assertion
+is_a: ECO:0006163 ! nuclear magnetic resonance spectroscopy evidence
+
+[Term]
+id: ECO:0005642
+name: heteronuclear single quantum coherence spectroscopy evidence used in manual assertion
+is_a: ECO:0006165 ! nuclear magnetic resonance spectroscopy evidence used in manual assertion
+
+[Term]
+id: ECO:0006177
+name: circular dichroism evidence
+is_a: ECO:0000000 ! evidence
+
+[Term]
+id: ECO:0006200
+name: circular dichroism evidence used in manual assertion
+is_a: ECO:0006177 ! circular dichroism evidence
+
+[Term]
+id: ECO:0006204
+name: far-UV circular dichroism evidence used in manual assertion
+is_a: ECO:0006200 ! circular dichroism evidence used in manual assertion
+
+[Term]
+id: ECO:0007061
+name: light scattering evidence
+is_a: ECO:0000000 ! evidence
+
+[Term]
+id: ECO:0006182
+name: small-angle X-ray scattering evidence
+is_a: ECO:0007061 ! light scattering evidence
+
+[Term]
+id: ECO:0006210
+name: small-angle X-ray scattering evidence used in manual assertion
+is_a: ECO:0006182 ! small-angle X-ray scattering evidence
+
+[Term]
+id: ECO:0007064
+name: dynamic light scattering assay evidence used in manual assertion
+is_a: ECO:0007061 ! light scattering evidence
+
+[Term]
+id: ECO:0000021
+name: physical interaction evidence
+is_a: ECO:0000000 ! evidence
+
+[Term]
+id: ECO:0001825
+name: isothermal titration calorimetry evidence
+is_a: ECO:0000021 ! physical interaction evidence
+
+[Term]
+id: ECO:0005647
+name: isothermal titration calorimetry evidence used in manual assertion
+is_a: ECO:0001825 ! isothermal titration calorimetry evidence
+
+[Term]
+id: ECO:0009999
+name: some evidence outside every family
+is_a: ECO:0000000 ! evidence
+
+[Term]
+id: ECO:0009998
+name: another evidence outside every family
+is_a: ECO:0000000 ! evidence

@@ -1,0 +1,4 @@
+pmid,pmcid,doi,year,journal,licence,evidence_family,n_regions_band,has_function,year_band,recent,new_in_release,n_gold_regions
+22281744,PMC3266853,10.1107/s0907444911053042,2012,"Acta crystallographica. Section D, Biological crystallography",cc by,missing_residues,2-3,0,<=2012,0,0,2
+24086265,PMC3785498,10.1371/journal.pone.0072760,2013,PloS one,cc by,nmr,2-3,0,2013-2018,0,0,2
+40109298,PMC11914984,10.1016/j.bbrep.2025.101963,2025,Biochemistry and biophysics reports,cc by-nc-nd,other,4+,0,>=2025,1,1,5
