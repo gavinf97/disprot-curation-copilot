@@ -1,0 +1,338 @@
+{
+ "system": "distriage",
+ "created": "2026-12-09T23:51:44+00:00",
+ "split": {
+  "name": "triage_distriage_test",
+  "csv_sha256": "e92b04e5ff0a55f6c7bd032027ccecba4ff901a8dd295bdec2288e1f6c525762",
+  "source_commit": "8ccdd69969242aa532d2bf957c65448a98b283af",
+  "counts": {
+   "total": 1163,
+   "positive": 662,
+   "negative": 70,
+   "far_negative": 431,
+   "by_text_source": {
+    "MEDLINE": 817,
+    "PMC": 346
+   },
+   "negative_borderline": 7,
+   "pub_year_ge_2025": 16,
+   "pub_year_missing": 3,
+   "pub_year_range": [
+    1974,
+    2025
+   ]
+  },
+  "distriage_reported_test_metrics": {
+   "overall": {
+    "AP": 0.9972839087405548,
+    "F1": 0.974739970282318,
+    "P@200": 1.0,
+    "nDCG@full": 0.9996481153990474,
+    "WSS@95": 0.45485812553740324,
+    "pos_count": 662,
+    "neg_count": 501,
+    "WSS@95_max": 0.45915735167669824
+   },
+   "neg_context": {
+    "AP": 0.9997210982718174,
+    "F1": 0.9916855631141346,
+    "P@200": 1.0,
+    "nDCG@full": 0.9999653987669718,
+    "WSS@95": 0.1407103825136612,
+    "pos_count": 662,
+    "neg_count": 70,
+    "WSS@95_max": 0.1407103825136612
+   },
+   "far_neg_context": {
+    "AP": 0.9975392886465332,
+    "F1": 0.9783743475018642,
+    "P@200": 1.0,
+    "nDCG@full": 0.9996807744078495,
+    "WSS@95": 0.4199451052150046,
+    "pos_count": 662,
+    "neg_count": 431,
+    "WSS@95_max": 0.42451967063129004
+   }
+  }
+ },
+ "bootstrap": {
+  "resamples": 1000,
+  "seed": 20261209
+ },
+ "years": {
+  "positive": {
+   "min": 1985,
+   "median": 2011,
+   "max": 2025,
+   "share_2023_or_later": 0.03927492447129909
+  },
+  "negative": {
+   "min": 2023,
+   "median": 2024,
+   "max": 2025,
+   "share_2023_or_later": 1.0
+  },
+  "far_negative": {
+   "min": 1974,
+   "median": 2012,
+   "max": 2025,
+   "share_2023_or_later": 0.0951276102088167
+  }
+ },
+ "contexts": {
+  "all": {
+   "title": "All test items",
+   "n": 1163,
+   "label_counts": {
+    "far_negative": 431,
+    "negative": 70,
+    "positive": 662
+   },
+   "distriage": {
+    "threshold": 0.5,
+    "at_threshold": {
+     "tp": 656,
+     "fp": 28,
+     "fn": 6,
+     "tn": 473,
+     "n": 1163,
+     "precision": 0.9590643274853801,
+     "recall": 0.9909365558912386,
+     "specificity": 0.9441117764471058,
+     "f1": 0.974739970282318,
+     "mcc": 0.9407757409785061,
+     "kappa": 0.9400680830941128,
+     "accuracy": 0.9707652622527945,
+     "precision_ci": [
+      0.94386877001975,
+      0.9722232360097324
+     ],
+     "recall_ci": [
+      0.9828859340718737,
+      0.9969925940978572
+     ],
+     "specificity_ci": [
+      0.9232374959965838,
+      0.9626560092606934
+     ],
+     "f1_ci": [
+      0.9654177590951442,
+      0.9822241887905605
+     ],
+     "mcc_ci": [
+      0.9205820533936381,
+      0.9580266939170199
+     ],
+     "kappa_ci": [
+      0.9193702802804592,
+      0.9576421142462577
+     ]
+    },
+    "average_precision": 0.9972839087405547,
+    "prevalence": 0.5692175408426483,
+    "precision_at_k": {
+     "10": 1.0,
+     "20": 1.0,
+     "50": 1.0,
+     "100": 1.0
+    }
+   }
+  },
+  "hard": {
+   "title": "Positives vs curated hard negatives",
+   "n": 732,
+   "label_counts": {
+    "negative": 70,
+    "positive": 662
+   },
+   "distriage": {
+    "threshold": 0.5,
+    "at_threshold": {
+     "tp": 656,
+     "fp": 5,
+     "fn": 6,
+     "tn": 65,
+     "n": 732,
+     "precision": 0.9924357034795764,
+     "recall": 0.9909365558912386,
+     "specificity": 0.9285714285714286,
+     "f1": 0.9916855631141346,
+     "mcc": 0.9136999799276883,
+     "kappa": 0.9136718414958404,
+     "accuracy": 0.9849726775956285,
+     "precision_ci": [
+      0.985203788748565,
+      0.9984826067963397
+     ],
+     "recall_ci": [
+      0.9834822397698904,
+      0.9970059880239521
+     ],
+     "specificity_ci": [
+      0.8636363636363636,
+      0.9848484848484849
+     ],
+     "f1_ci": [
+      0.986404833836858,
+      0.9962379140923252
+     ],
+     "mcc_ci": [
+      0.8582705335725065,
+      0.9619834025964364
+     ],
+     "kappa_ci": [
+      0.8580305367998496,
+      0.9612784563344087
+     ]
+    },
+    "average_precision": 0.9997210982718178,
+    "prevalence": 0.9043715846994536,
+    "precision_at_k": {
+     "10": 1.0,
+     "20": 1.0,
+     "50": 1.0,
+     "100": 1.0
+    }
+   }
+  },
+  "far": {
+   "title": "Positives vs random far-negatives",
+   "n": 1093,
+   "label_counts": {
+    "far_negative": 431,
+    "positive": 662
+   },
+   "distriage": {
+    "threshold": 0.5,
+    "at_threshold": {
+     "tp": 656,
+     "fp": 23,
+     "fn": 6,
+     "tn": 408,
+     "n": 1093,
+     "precision": 0.9661266568483063,
+     "recall": 0.9909365558912386,
+     "specificity": 0.9466357308584686,
+     "f1": 0.9783743475018642,
+     "mcc": 0.9445769289980164,
+     "kappa": 0.9440690856282766,
+     "accuracy": 0.9734675205855444,
+     "precision_ci": [
+      0.9527952505252435,
+      0.9785295264576729
+     ],
+     "recall_ci": [
+      0.9834318552576418,
+      0.9969927066541917
+     ],
+     "specificity_ci": [
+      0.9248794954191166,
+      0.9660243374442403
+     ],
+     "f1_ci": [
+      0.9707415865987534,
+      0.9860601614086574
+     ],
+     "mcc_ci": [
+      0.9253024104988055,
+      0.9630358188112238
+     ],
+     "kappa_ci": [
+      0.9240460824393324,
+      0.9627986896777164
+     ]
+    },
+    "average_precision": 0.9975392886465332,
+    "prevalence": 0.605672461116194,
+    "precision_at_k": {
+     "10": 1.0,
+     "20": 1.0,
+     "50": 1.0,
+     "100": 1.0
+    }
+   }
+  },
+  "post2025": {
+   "title": "Published 2025 or later",
+   "n": 16,
+   "label_counts": {
+    "far_negative": 6,
+    "negative": 8,
+    "positive": 2
+   },
+   "distriage": {
+    "threshold": 0.5,
+    "at_threshold": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "tn": 14,
+     "n": 16,
+     "precision": 1.0,
+     "recall": 1.0,
+     "specificity": 1.0,
+     "f1": 1.0,
+     "mcc": 1.0,
+     "kappa": 1.0,
+     "accuracy": 1.0,
+     "precision_ci": [
+      1.0,
+      1.0
+     ],
+     "recall_ci": [
+      1.0,
+      1.0
+     ],
+     "specificity_ci": [
+      1.0,
+      1.0
+     ],
+     "f1_ci": [
+      1.0,
+      1.0
+     ],
+     "mcc_ci": [
+      1.0,
+      1.0
+     ],
+     "kappa_ci": [
+      1.0,
+      1.0
+     ]
+    },
+    "average_precision": 1.0,
+    "prevalence": 0.125,
+    "precision_at_k": {
+     "10": 0.2,
+     "20": null,
+     "50": null,
+     "100": null
+    }
+   }
+  }
+ },
+ "weekly_weak_labels": {
+  "n_valid_weeks": 57,
+  "n_listings": 56667,
+  "weak_positives": 7,
+  "weeks_with_weak_positives": 4,
+  "weak_positives_in_top_k": {
+   "10": 5,
+   "20": 6,
+   "50": 7,
+   "100": 7
+  },
+  "share_of_weak_positives_in_top_k": {
+   "10": 0.7142857142857143,
+   "20": 0.8571428571428571,
+   "50": 1.0,
+   "100": 1.0
+  },
+  "mean_precision_at_k": {
+   "10": 0.008771929824561403,
+   "20": 0.005263157894736842,
+   "50": 0.002456140350877193,
+   "100": 0.0012280701754385965
+  }
+ }
+}

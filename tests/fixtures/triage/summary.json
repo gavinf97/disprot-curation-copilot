@@ -1,0 +1,1 @@
+{"config": {"model": "invented-bert", "max_len": 512}, "metrics": {"test_context": {"overall": {"AP": 0.9, "F1": 0.8, "pos_count": 2, "neg_count": 3}}}}

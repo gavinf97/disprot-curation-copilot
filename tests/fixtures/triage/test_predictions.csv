@@ -1,0 +1,6 @@
+PMID,text,source,group,label,neg_kind,idx,strata,prob_pos,pred_label
+90000101,"Invented positive text one.",MEDLINE,pos,1,pos,0,pos_MEDLINE,0.98,1
+90000102,"Invented positive text two.",PMC,pos,1,pos,1,pos_PMC,0.40,0
+90000201,"Invented hard negative.",MEDLINE,neg,0,neg,2,neg_MEDLINE,0.70,1
+90000202,"Invented borderline hard negative.",PMC,neg,0,neg,3,neg_PMC,0.10,0
+90000301,"Invented far negative, with a comma.",MEDLINE,far_neg,0,far_neg,4,far_neg_MEDLINE,0.01,0

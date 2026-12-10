@@ -107,6 +107,48 @@ def novelty(snapshot: Snapshot | None, acc: str, rng: tuple[int, int] | None, te
     return {"class": "new_region", **result}
 
 
+def check_missing_residues(a: dict, rng: tuple[int, int] | None, coordinates: dict, blocking: list, warnings: list):
+    """Missing-residue evidence: the region must be an unobserved segment of the PDB entry in SIFTS.
+
+    The chain the agent named is used; without one, residues unobserved in every chain. When the
+    chains disagree, or SIFTS does not map the entry to this protein, a curator decides
+    (docs/reports/coordinate-validation.md). Returns the range to use."""
+    pdb_id = (a["pdb_missing_residues"].get("pdb_id") or "").strip()
+    chain = (a["pdb_missing_residues"].get("chain") or "").strip() or None
+    coordinates["pdb"] = {"pdb_id": pdb_id, "chain": chain}
+    try:
+        from disprot_curation.coords import sifts
+        found = sifts.missing_residues(pdb_id, a["acc"], chain)
+    except Exception as exc:  # noqa: BLE001 - recorded on the draft
+        blocking.append(f"SIFTS check of PDB {pdb_id} failed ({exc}): a curator must check the boundaries")
+        return rng
+    if found.get("status") != "ok":
+        blocking.append(f"SIFTS does not map PDB {pdb_id}{' chain ' + chain if chain else ''} to {a['acc']}: a curator must set the boundaries")
+        return rng
+    picked = next((c for c in found["chains"] if chain and c["chain"] == chain), None) or found.get("all_chains") or found["chains"][0]
+    segments = [(s["start"], s["end"]) for s in picked["unobserved"]]
+    coordinates["pdb"].update({"status": "ok", "chains_agree": found.get("chains_agree"),
+                               "rule": f"chain {picked['chain']}" if picked.get("chain") else "unobserved in every chain",
+                               "unobserved": [{"start": s, "end": e} for s, e in segments]})
+    if found.get("chains_agree") is False:
+        warnings.append(f"the chains of PDB {pdb_id} differ in which residues are unobserved: choose the chain the paper describes")
+    if rng is None:
+        blocking.append(f"no range to compare with the unobserved segments of PDB {pdb_id}")
+        return rng
+    if rng in segments or any(abs(s - rng[0]) <= 3 and abs(e - rng[1]) <= 3 for s, e in segments):
+        blocking[:] = [m for m in blocking if not m.startswith("missing-residue evidence without coordinates")]
+    if rng in segments:
+        coordinates.update(status="ok", method=f"SIFTS unobserved segment of PDB {pdb_id}")
+        return rng
+    near = [seg for seg in segments if abs(seg[0] - rng[0]) <= 3 and abs(seg[1] - rng[1]) <= 3]
+    if near:
+        warnings.append(f"{rng[0]}-{rng[1]} is within 3 residues of the SIFTS segment {near[0][0]}-{near[0][1]} of PDB {pdb_id}: check the ends")
+        return rng
+    blocking.append(f"{rng[0]}-{rng[1]} matches no unobserved segment of PDB {pdb_id} in SIFTS "
+                    f"({', '.join(f'{s}-{e}' for s, e in segments) or 'none'}): a curator must check it")
+    return rng
+
+
 def postprocess(work: Path, run_meta: dict, snapshot: Snapshot | None = None, vocab: Vocabulary | None = None) -> dict:
     """Write drafts.jsonl and checks.json in `work`; return a summary."""
     output = json.loads((work / "output.json").read_text())
@@ -136,7 +178,7 @@ def postprocess(work: Path, run_meta: dict, snapshot: Snapshot | None = None, vo
         schema = json.loads(DRAFT_SCHEMA.read_text())
         proteins = {p["acc"]: p for p in output.get("proteins", [])}
         created = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-        sha = skill_sha256()
+        sha = run_meta.get("skill_sha256") or skill_sha256()
         for check, a in zip(report["annotations"], output["annotations"]):
             blocking, warnings = list(check["blocking"]), list(check["warnings"])
             stated = a["as_stated"]
@@ -168,7 +210,7 @@ def postprocess(work: Path, run_meta: dict, snapshot: Snapshot | None = None, vo
                 except Exception as exc:  # noqa: BLE001 - recorded on the draft
                     warnings.append(f"code mapping failed: {exc}")
             if a.get("pdb_missing_residues"):
-                coordinates["pdb"] = a["pdb_missing_residues"]
+                rng = check_missing_residues(a, rng, coordinates, blocking, warnings)
             if rng and a["term_namespace"] in FUNCTION_NAMESPACES and rng[1] - rng[0] + 1 < FUNCTION_MIN:
                 wide = widen(rng[0], rng[1], lengths.get(a["acc"]))
                 warnings.append(f"widened from {rng[0]}-{rng[1]} to {wide[0]}-{wide[1]} (DisProt minimum {FUNCTION_MIN} residues for functions)")

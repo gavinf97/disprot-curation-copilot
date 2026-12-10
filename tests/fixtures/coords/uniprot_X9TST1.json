@@ -1,0 +1,17 @@
+{
+ "entryType": "UniProtKB reviewed (Swiss-Prot)",
+ "primaryAccession": "X9TST1",
+ "secondaryAccessions": ["X9TST9"],
+ "uniProtkbId": "TST1_SYNTH",
+ "entryAudit": {"entryVersion": 1, "sequenceVersion": 1},
+ "organism": {"scientificName": "synthetic construct", "taxonId": 32630},
+ "proteinDescription": {"recommendedName": {"fullName": {"value": "Synthetic test protein 1"}}},
+ "genes": [{"geneName": {"value": "tst1"}}],
+ "features": [
+  {"type": "Signal", "location": {"start": {"value": 1, "modifier": "EXACT"}, "end": {"value": 5, "modifier": "EXACT"}}, "description": ""},
+  {"type": "Propeptide", "location": {"start": {"value": 6, "modifier": "EXACT"}, "end": {"value": 8, "modifier": "EXACT"}}, "description": "Activation peptide"},
+  {"type": "Chain", "location": {"start": {"value": 9, "modifier": "EXACT"}, "end": {"value": 30, "modifier": "EXACT"}}, "description": "Synthetic test protein 1"},
+  {"type": "Helix", "location": {"start": {"value": 20, "modifier": "EXACT"}, "end": {"value": 26, "modifier": "EXACT"}}, "description": ""}
+ ],
+ "sequence": {"value": "MKLLVAYSTRPEDGHWNQCFIKLMPRSTVE", "length": 30}
+}

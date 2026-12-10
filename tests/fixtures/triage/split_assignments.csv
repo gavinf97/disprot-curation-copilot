@@ -1,0 +1,7 @@
+split,PMID,group,source,neg_kind,strata
+train,90000999,pos,MEDLINE,pos,pos_MEDLINE
+test,90000101,pos,MEDLINE,pos,pos_MEDLINE
+test,90000102,pos,PMC,pos,pos_PMC
+test,90000201,neg,MEDLINE,neg,neg_MEDLINE
+test,90000202,neg,PMC,neg,neg_PMC
+test,90000301,far_neg,MEDLINE,far_neg,far_neg_MEDLINE

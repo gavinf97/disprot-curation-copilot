@@ -166,6 +166,7 @@ def run_paper(pmid: str, run_id: str, provider: str, model: str, claude: str, cl
         run_json.write_text(json.dumps(meta, indent=2) + "\n")
         return meta
 
+    meta["skill_sha256"] = skill_sha256()  # before the agent starts: the version it actually read
     prompt = (CLOSED_BOOK_PROMPT if closed_book else PROMPT).format(
         pmid=pmid, skill=SKILL_DIR, run=RUN_SCRIPT, source=paper.get("text_source"),
         title=paper.get("title") or "", journal=paper.get("journal") or "", year=paper.get("year") or "")
@@ -204,7 +205,6 @@ def run_paper(pmid: str, run_id: str, provider: str, model: str, claude: str, cl
         meta.update(exit_status="no_output", returncode=code, error=(result.get("result") or stderr or "")[-2000:])
         run_json.write_text(json.dumps(meta, indent=2) + "\n")
         return meta
-    meta["skill_sha256"] = skill_sha256()
     try:
         summary = postprocess(work, meta)
         meta.update(exit_status="ok", verdict=summary["verdict"], drafts=summary["drafts"],

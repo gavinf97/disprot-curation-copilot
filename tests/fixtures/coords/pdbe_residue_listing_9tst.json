@@ -1,0 +1,73 @@
+{"9tst": {"molecules": [
+ {"entity_id": 1, "chains": [
+  {"struct_asym_id": "A", "chain_id": "A", "residues": [
+   {"residue_number": 1, "residue_name": "GLY", "author_residue_number": -2, "author_insertion_code": "", "observed_ratio": 0.0},
+   {"residue_number": 2, "residue_name": "SER", "author_residue_number": -1, "author_insertion_code": "", "observed_ratio": 0.0},
+   {"residue_number": 3, "residue_name": "HIS", "author_residue_number": 0, "author_insertion_code": "", "observed_ratio": 0.0},
+   {"residue_number": 4, "residue_name": "ALA", "author_residue_number": 1, "author_insertion_code": "", "observed_ratio": 0.0},
+   {"residue_number": 5, "residue_name": "TYR", "author_residue_number": 2, "author_insertion_code": "", "observed_ratio": 0.0},
+   {"residue_number": 6, "residue_name": "SER", "author_residue_number": 3, "author_insertion_code": "", "observed_ratio": 0.0},
+   {"residue_number": 7, "residue_name": "THR", "author_residue_number": 4, "author_insertion_code": "", "observed_ratio": 0.0},
+   {"residue_number": 8, "residue_name": "ARG", "author_residue_number": 5, "author_insertion_code": "", "observed_ratio": 0.0},
+   {"residue_number": 9, "residue_name": "PRO", "author_residue_number": 6, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 10, "residue_name": "GLU", "author_residue_number": 7, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 11, "residue_name": "ASP", "author_residue_number": 8, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 12, "residue_name": "GLY", "author_residue_number": 9, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 13, "residue_name": "HIS", "author_residue_number": 10, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 14, "residue_name": "TRP", "author_residue_number": 11, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 15, "residue_name": "ASN", "author_residue_number": 12, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 16, "residue_name": "GLN", "author_residue_number": 13, "author_insertion_code": "", "observed_ratio": 0.0},
+   {"residue_number": 17, "residue_name": "CYS", "author_residue_number": 14, "author_insertion_code": "", "observed_ratio": 0.0},
+   {"residue_number": 18, "residue_name": "ALA", "author_residue_number": 15, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 19, "residue_name": "ILE", "author_residue_number": 16, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 20, "residue_name": "LYS", "author_residue_number": 17, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 21, "residue_name": "LEU", "author_residue_number": 18, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 22, "residue_name": "MET", "author_residue_number": 19, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 23, "residue_name": "PRO", "author_residue_number": 20, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 24, "residue_name": "ARG", "author_residue_number": 21, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 25, "residue_name": "SER", "author_residue_number": 22, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 26, "residue_name": "THR", "author_residue_number": 23, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 27, "residue_name": "VAL", "author_residue_number": 24, "author_insertion_code": "", "observed_ratio": 0.0},
+   {"residue_number": 28, "residue_name": "GLU", "author_residue_number": 25, "author_insertion_code": "", "observed_ratio": 0.0}
+  ]},
+  {"struct_asym_id": "B", "chain_id": "B", "residues": [
+   {"residue_number": 1, "residue_name": "GLY", "author_residue_number": 3, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 2, "residue_name": "SER", "author_residue_number": 4, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 3, "residue_name": "HIS", "author_residue_number": 5, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 4, "residue_name": "ALA", "author_residue_number": 6, "author_insertion_code": "", "observed_ratio": 0.0},
+   {"residue_number": 5, "residue_name": "TYR", "author_residue_number": 7, "author_insertion_code": "", "observed_ratio": 0.0},
+   {"residue_number": 6, "residue_name": "SER", "author_residue_number": 8, "author_insertion_code": "", "observed_ratio": 0.0},
+   {"residue_number": 7, "residue_name": "THR", "author_residue_number": 9, "author_insertion_code": "", "observed_ratio": 0.0},
+   {"residue_number": 8, "residue_name": "ARG", "author_residue_number": 10, "author_insertion_code": "", "observed_ratio": 0.0},
+   {"residue_number": 9, "residue_name": "PRO", "author_residue_number": 11, "author_insertion_code": "", "observed_ratio": 0.0},
+   {"residue_number": 10, "residue_name": "GLU", "author_residue_number": 12, "author_insertion_code": "", "observed_ratio": 0.0},
+   {"residue_number": 11, "residue_name": "ASP", "author_residue_number": 13, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 12, "residue_name": "GLY", "author_residue_number": 14, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 13, "residue_name": "HIS", "author_residue_number": 15, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 14, "residue_name": "TRP", "author_residue_number": 16, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 15, "residue_name": "ASN", "author_residue_number": 17, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 16, "residue_name": "GLN", "author_residue_number": 18, "author_insertion_code": "", "observed_ratio": 0.0},
+   {"residue_number": 17, "residue_name": "CYS", "author_residue_number": 19, "author_insertion_code": "", "observed_ratio": 0.0},
+   {"residue_number": 18, "residue_name": "PHE", "author_residue_number": 20, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 19, "residue_name": "ILE", "author_residue_number": 21, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 20, "residue_name": "LYS", "author_residue_number": 22, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 21, "residue_name": "LEU", "author_residue_number": 23, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 22, "residue_name": "MET", "author_residue_number": 24, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 23, "residue_name": "PRO", "author_residue_number": 25, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 24, "residue_name": "ARG", "author_residue_number": 26, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 25, "residue_name": "SER", "author_residue_number": 27, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 26, "residue_name": "THR", "author_residue_number": 28, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 27, "residue_name": "VAL", "author_residue_number": 29, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 28, "residue_name": "GLU", "author_residue_number": 30, "author_insertion_code": "", "observed_ratio": 1.0}
+  ]}
+ ]},
+ {"entity_id": 2, "chains": [
+  {"struct_asym_id": "C", "chain_id": "C", "residues": [
+   {"residue_number": 1, "residue_name": "TRP", "author_residue_number": 1, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 2, "residue_name": "LYS", "author_residue_number": 2, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 3, "residue_name": "ASP", "author_residue_number": 3, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 4, "residue_name": "GLU", "author_residue_number": 4, "author_insertion_code": "", "observed_ratio": 1.0},
+   {"residue_number": 5, "residue_name": "TYR", "author_residue_number": 5, "author_insertion_code": "", "observed_ratio": 1.0}
+  ]}
+ ]}
+]}}

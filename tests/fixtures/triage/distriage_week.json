@@ -1,0 +1,48 @@
+[
+  {
+    "_id": "90000002",
+    "document": {"title": "Second invented paper on a flexible linker.", "abstract": "smFRET shows the linker of kinase Xyz is an expanded chain.", "journal": "Invented Journal", "medline_ta": "Invent J", "pubyear": "2026", "publication_date": "2026-11-20", "entrez_date": "2026-12-01", "pmid": "90000002", "_id": "90000002", "pmcid": "", "doi": "10.0000/invented.2", "language": "eng", "publication_types": ["Journal Article"]},
+    "interpreted": {"document_type": "research_article"},
+    "stats": {"annotations": {"total": "3"}},
+    "annotations": [{"type": "protein", "concept_source": "invented", "concept_form": "Xyz"}],
+    "relations": [],
+    "score": 0.81,
+    "fulltext": "False"
+  },
+  {
+    "_id": "90000001",
+    "document": {"title": "First invented paper: NMR of a disordered region.", "abstract": "NMR and CD show residues 1-80 of Abc1 are disordered.", "journal": "Invented Journal", "medline_ta": "Invent J", "pubyear": "2026", "publication_date": "2026-11-30", "entrez_date": "2026-12-02", "pmid": "90000001", "_id": "90000001", "pmcid": "PMC9000001", "doi": "10.0000/invented.1", "language": "eng", "publication_types": ["Journal Article"]},
+    "interpreted": {"document_type": "research_article"},
+    "stats": {},
+    "annotations": [],
+    "relations": [],
+    "score": 0.97,
+    "fulltext": false
+  },
+  {
+    "_id": "90000003",
+    "document": {"title": "Erratum: an invented correction.", "abstract": "", "journal": "Other Invented Journal", "medline_ta": "", "pubyear": "", "publication_date": "2027-01-01", "entrez_date": "2026-12-03", "pmid": "90000003", "_id": "90000003", "pmcid": "", "doi": "", "language": "eng", "publication_types": ["Published Erratum"]},
+    "interpreted": {"document_type": "correction"},
+    "stats": {},
+    "annotations": [],
+    "relations": [],
+    "score": "0.42",
+    "fulltext": false
+  },
+  {
+    "_id": "90000002",
+    "document": {"title": "Second invented paper on a flexible linker (duplicate entry).", "abstract": "Duplicate.", "journal": "Invented Journal", "pubyear": "2026", "pmid": "90000002", "_id": "90000002", "pmcid": "", "doi": "", "publication_types": []},
+    "interpreted": {},
+    "stats": {},
+    "annotations": [],
+    "relations": [],
+    "score": 0.5,
+    "fulltext": false
+  },
+  {
+    "_id": "not-a-pmid",
+    "document": {"title": "No usable id.", "abstract": "", "pmid": ""},
+    "score": 0.99,
+    "fulltext": false
+  }
+]

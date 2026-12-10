@@ -1,0 +1,25 @@
+{
+  "version": "6.9",
+  "hitCount": 2,
+  "nextCursorMark": "AoE_invented",
+  "request": {"queryString": "(EXT_ID:90000001 OR EXT_ID:90000004) AND SRC:MED"},
+  "resultList": {"result": [
+    {
+      "id": "90000001", "source": "MED", "pmid": "90000001", "pmcid": "PMC9000001", "doi": "10.0000/invented.1",
+      "title": "First invented paper: NMR of a disordered region in prostaglandin E&lt;sub&gt;2&lt;/sub&gt; carrier.",
+      "abstractText": "<h4>Background</h4>NMR and <i>CD</i> show residues 1-80 of Abc1 are disordered (p &lt; 0.05 and q &gt; 1).",
+      "journalInfo": {"journal": {"title": "Invented Journal", "medlineAbbreviation": "Invent J"}},
+      "pubYear": "2026", "firstPublicationDate": "2026-11-30", "dateOfCreation": "2026-12-02",
+      "firstIndexDate": "2026-12-02", "isOpenAccess": "Y", "inPMC": "Y", "hasPDF": "Y",
+      "pubTypeList": {"pubType": ["research-article", "Journal Article"]}, "language": "eng"
+    },
+    {
+      "id": "90000004", "source": "MED", "pmid": "90000004",
+      "title": "A fourth invented paper without open access.",
+      "abstractText": "Crystal structure of invented dehydrogenase Def; residues 1-35 were not modelled.",
+      "journalInfo": {"journal": {"title": "Closed Invented Journal"}},
+      "pubYear": "2025", "firstPublicationDate": "2025-05-01", "dateOfCreation": "2025-04-28",
+      "isOpenAccess": "N", "pubTypeList": {"pubType": "Journal Article"}
+    }
+  ]}
+}

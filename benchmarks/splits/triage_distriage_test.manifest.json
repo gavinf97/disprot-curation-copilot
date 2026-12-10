@@ -1,0 +1,145 @@
+{
+  "name": "triage_distriage_test",
+  "created": "2026-12-09",
+  "description": "DisTriage's held-out test split (PubMedBERT fine-tuned for DisProt triage), frozen for comparing LLM triage with DisTriage on the same items. PMIDs and public labels only.",
+  "csv": "benchmarks/splits/triage_distriage_test.csv",
+  "csv_sha256": "e92b04e5ff0a55f6c7bd032027ccecba4ff901a8dd295bdec2288e1f6c525762",
+  "source": {
+    "repository": "https://github.com/bitem-heg-geneve/DisTriage-api",
+    "commit": "8ccdd69969242aa532d2bf957c65448a98b283af",
+    "commit_date": "2026-11-10T14:08:56Z",
+    "commit_message": "fix: /status projection must carry predictions for the degenerate-scores check (500 on IPBES)",
+    "license": "MIT (stated in the repository README)"
+  },
+  "source_files": {
+    "training_xlsx": {
+      "path": "experiment/data/pmid/DisProt Training Datasets.xlsx",
+      "bytes": 185433,
+      "sha256": "8b317899214c057fa50b5485a19fac42fac122cb9316ad79d0a8b9c14d2d8f41"
+    },
+    "split_assignments": {
+      "path": "experiment/model/split_assignments.csv",
+      "bytes": 346441,
+      "sha256": "08ba7fbc2fd21f9a9ef177fc219721d431e997e3fb84b0b5de1f659b3bfc3eba"
+    },
+    "test_predictions": {
+      "path": "experiment/model/test_predictions.csv",
+      "bytes": 3327073,
+      "sha256": "c2bbe928019e7a81daf2c42dcd12b041cda50a988c8ae8bab25a34ba537b71f6"
+    },
+    "summary": {
+      "path": "experiment/model/summary.json",
+      "bytes": 3999,
+      "sha256": "6af1326795d02852505dd9a089a73a1067ca3ed5f9705abd6527b530c6d72bcb"
+    }
+  },
+  "columns": {
+    "pmid": "PubMed id",
+    "label": "positive (a DisProt PMID) | negative (curated non-DisProt paper, hard) | far_negative (random MEDLINE record, easy)",
+    "split": "always 'test' (DisTriage's group-aware 15% hold-out)",
+    "distriage_score": "prob_pos from test_predictions.csv; DisTriage's own decision is score >= 0.5",
+    "distriage_text_source": "what DisTriage read: MEDLINE (title + abstract) or PMC (title + first 6,000 characters of full text). The LLM reads title + abstract only.",
+    "negative_comment": "the 'Comment' column of the 'Negative pmid' sheet ('borderline' or empty)",
+    "pub_year": "pubYear from Europe PMC, fetched on the manifest date; empty if not found"
+  },
+  "label_mapping": {
+    "pos": "positive",
+    "neg": "negative",
+    "far_neg": "far_negative"
+  },
+  "counts": {
+    "total": 1163,
+    "positive": 662,
+    "negative": 70,
+    "far_negative": 431,
+    "by_text_source": {
+      "MEDLINE": 817,
+      "PMC": 346
+    },
+    "negative_borderline": 7,
+    "pub_year_ge_2025": 16,
+    "pub_year_missing": 3,
+    "pub_year_range": [
+      1974,
+      2025
+    ]
+  },
+  "checks": {
+    "test_predictions_rows": 1163,
+    "split_assignments_test_rows": 1163,
+    "every_label_matches_split_assignments": true,
+    "positives_found_in_positive_sheet": 662,
+    "negatives_found_in_negative_sheet": 70,
+    "far_negatives_in_far_negative_sheet": 0,
+    "far_negative_note": "The test far-negatives are not in the xlsx 'Far-negative pmid' sheet: per the experiment README they were drawn at random from MEDLINE by sample_and_fetch.py."
+  },
+  "europe_pmc": {
+    "fetched_on": "2026-12-09",
+    "asked": 1163,
+    "found": 1160,
+    "not_found": [
+      "38895475",
+      "39253640",
+      "39463949"
+    ],
+    "with_abstract": 1152
+  },
+  "distriage_reported_test_metrics": {
+    "overall": {
+      "AP": 0.9972839087405548,
+      "F1": 0.974739970282318,
+      "P@200": 1.0,
+      "nDCG@full": 0.9996481153990474,
+      "WSS@95": 0.45485812553740324,
+      "pos_count": 662,
+      "neg_count": 501,
+      "WSS@95_max": 0.45915735167669824
+    },
+    "neg_context": {
+      "AP": 0.9997210982718174,
+      "F1": 0.9916855631141346,
+      "P@200": 1.0,
+      "nDCG@full": 0.9999653987669718,
+      "WSS@95": 0.1407103825136612,
+      "pos_count": 662,
+      "neg_count": 70,
+      "WSS@95_max": 0.1407103825136612
+    },
+    "far_neg_context": {
+      "AP": 0.9975392886465332,
+      "F1": 0.9783743475018642,
+      "P@200": 1.0,
+      "nDCG@full": 0.9996807744078495,
+      "WSS@95": 0.4199451052150046,
+      "pos_count": 662,
+      "neg_count": 431,
+      "WSS@95_max": 0.42451967063129004
+    }
+  },
+  "distriage_training_config": {
+    "model": "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext",
+    "max_len": 512,
+    "lr": 2e-05,
+    "epochs": 10,
+    "batch_train": 200,
+    "batch_eval": 200,
+    "accum_steps": 1,
+    "early_stop": true,
+    "es_patience": 3,
+    "es_threshold": 0.0,
+    "use_weighted_neg": true,
+    "w_neg": 10.0,
+    "w_far": 1.0,
+    "w_pos": 1.0,
+    "use_pmc_preference": true,
+    "pretrim_enable": true,
+    "pretrim_max_chars": 6000,
+    "random_state": 42,
+    "warmup_ratio": 0.06,
+    "weight_decay": 0.01,
+    "fp16": true,
+    "metric_for_best_model": "WSS95",
+    "test_size": 0.15,
+    "val_size": 0.15
+  }
+}
